@@ -6,6 +6,10 @@
 const destinationService = require("../services/destinationService");
 const activityLogService = require("../services/activityLogService");
 
+const {
+  stopForwardersByDestination,
+} = require("../services/streamForwarder");
+
 /* =========================================================
    ACTIVITY LOG HELPER
    ========================================================= */
@@ -22,6 +26,55 @@ const createActivityLog = (logData) => {
 };
 
 /* =========================================================
+   ERROR HANDLER HELPER
+   ========================================================= */
+
+const getErrorStatus = (error) => {
+  const message = String(error?.message || "").toLowerCase();
+
+  /* Validation errors */
+  if (
+    message.includes("required") ||
+    message.includes("invalid") ||
+    message.includes("unsupported") ||
+    message.includes("not supported") ||
+    message.includes("must") ||
+    message.includes("cannot") ||
+    message.includes("url") ||
+    message.includes("platform") ||
+    message.includes("status")
+  ) {
+    return 400;
+  }
+
+  /* Authorization errors */
+  if (
+    message.includes("unauthorized") ||
+    message.includes("forbidden") ||
+    message.includes("permission") ||
+    message.includes("access denied")
+  ) {
+    return 403;
+  }
+
+  return 500;
+};
+
+const getErrorResponseMessage = (error, statusCode) => {
+  if (statusCode === 400 || statusCode === 403) {
+    return error.message;
+  }
+
+  return "An internal server error occurred";
+};
+
+const getDestinationId = (id) => {
+  const parsedId = Number(id);
+
+  return Number.isFinite(parsedId) ? parsedId : null;
+};
+
+/* =========================================================
    GET ALL DESTINATIONS
    ========================================================= */
 
@@ -32,7 +85,7 @@ const getAllDestinations = (req, res) => {
         req.session.user
       );
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: "Destinations retrieved successfully",
       total: destinations.length,
@@ -44,10 +97,9 @@ const getAllDestinations = (req, res) => {
       error.message
     );
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Failed to retrieve destinations",
-      error: error.message,
     });
   }
 };
@@ -73,7 +125,7 @@ const getDestinationById = (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: "Destination retrieved successfully",
       data: destination,
@@ -84,10 +136,14 @@ const getDestinationById = (req, res) => {
       error.message
     );
 
-    res.status(500).json({
+    const statusCode = getErrorStatus(error);
+
+    return res.status(statusCode).json({
       success: false,
-      message: "Failed to retrieve destination",
-      error: error.message,
+      message:
+        statusCode === 403
+          ? "You are not allowed to access this destination"
+          : "Failed to retrieve destination",
     });
   }
 };
@@ -104,13 +160,18 @@ const createDestination = (req, res) => {
       status,
       streamKey,
       streamUrl,
-    } = req.body;
+    } = req.body || {};
 
     /* =====================================================
-       VALIDATION
+       BASIC VALIDATION
        ===================================================== */
 
-    if (!name || !platform) {
+    if (
+      typeof name !== "string" ||
+      !name.trim() ||
+      typeof platform !== "string" ||
+      !platform.trim()
+    ) {
       return res.status(400).json({
         success: false,
         message: "Name and platform are required",
@@ -124,8 +185,8 @@ const createDestination = (req, res) => {
     const newDestination =
       destinationService.createDestination(
         {
-          name,
-          platform,
+          name: name.trim(),
+          platform: platform.trim().toLowerCase(),
           status,
           streamKey,
           streamUrl,
@@ -155,7 +216,7 @@ const createDestination = (req, res) => {
        RESPONSE
        ===================================================== */
 
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       message: "Destination created successfully",
       data: newDestination,
@@ -177,10 +238,11 @@ const createDestination = (req, res) => {
       },
     });
 
-    res.status(500).json({
+    const statusCode = getErrorStatus(error);
+
+    return res.status(statusCode).json({
       success: false,
-      message: "Failed to create destination",
-      error: error.message,
+      message: getErrorResponseMessage(error, statusCode),
     });
   }
 };
@@ -196,7 +258,7 @@ const updateDestination = (req, res) => {
     const updatedDestination =
       destinationService.updateDestination(
         id,
-        req.body,
+        req.body || {},
         req.session.user
       );
 
@@ -205,6 +267,23 @@ const updateDestination = (req, res) => {
         success: false,
         message: "Destination not found",
       });
+    }
+
+    /* =====================================================
+       STOP FORWARDER WHEN DESTINATION IS DISABLED
+       ===================================================== */
+
+    if (updatedDestination.status === "disabled") {
+      try {
+        stopForwardersByDestination(
+          updatedDestination.id
+        );
+      } catch (error) {
+        console.error(
+          "[Destination Controller] Failed to stop forwarders:",
+          error.message
+        );
+      }
     }
 
     /* =====================================================
@@ -229,7 +308,7 @@ const updateDestination = (req, res) => {
        RESPONSE
        ===================================================== */
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: "Destination updated successfully",
       data: updatedDestination,
@@ -247,14 +326,15 @@ const updateDestination = (req, res) => {
       description: error.message,
       destination: `Destination ID ${req.params.id}`,
       metadata: {
-        destinationId: Number(req.params.id),
+        destinationId: getDestinationId(req.params.id),
       },
     });
 
-    res.status(500).json({
+    const statusCode = getErrorStatus(error);
+
+    return res.status(statusCode).json({
       success: false,
-      message: "Failed to update destination",
-      error: error.message,
+      message: getErrorResponseMessage(error, statusCode),
     });
   }
 };
@@ -281,6 +361,21 @@ const deleteDestination = (req, res) => {
     }
 
     /* =====================================================
+       STOP FORWARDER AFTER DESTINATION DELETION
+       ===================================================== */
+
+    try {
+      stopForwardersByDestination(
+        deletedDestination.id
+      );
+    } catch (error) {
+      console.error(
+        "[Destination Controller] Failed to stop forwarders:",
+        error.message
+      );
+    }
+
+    /* =====================================================
        ACTIVITY LOG
        ===================================================== */
 
@@ -302,7 +397,7 @@ const deleteDestination = (req, res) => {
        RESPONSE
        ===================================================== */
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: "Destination deleted successfully",
       data: deletedDestination,
@@ -320,14 +415,15 @@ const deleteDestination = (req, res) => {
       description: error.message,
       destination: `Destination ID ${req.params.id}`,
       metadata: {
-        destinationId: Number(req.params.id),
+        destinationId: getDestinationId(req.params.id),
       },
     });
 
-    res.status(500).json({
+    const statusCode = getErrorStatus(error);
+
+    return res.status(statusCode).json({
       success: false,
-      message: "Failed to delete destination",
-      error: error.message,
+      message: getErrorResponseMessage(error, statusCode),
     });
   }
 };

@@ -1,5 +1,2407 @@
 [
   {
+    "id": 1796053181079,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T15:39:07.456Z",
+      "currentStartedAt": "2026-11-30T15:39:40.732Z"
+    },
+    "timestamp": "2026-11-30T15:39:40.748Z",
+    "createdAt": "2026-11-30T15:39:40.748Z"
+  },
+  {
+    "id": 1796053148044,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T14:40:00.168Z",
+      "currentStartedAt": "2026-11-30T15:39:07.456Z"
+    },
+    "timestamp": "2026-11-30T15:39:07.485Z",
+    "createdAt": "2026-11-30T15:39:07.485Z"
+  },
+  {
+    "id": 1796049600232,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T14:39:33.559Z",
+      "currentStartedAt": "2026-11-30T14:40:00.168Z"
+    },
+    "timestamp": "2026-11-30T14:40:00.176Z",
+    "createdAt": "2026-11-30T14:40:00.176Z"
+  },
+  {
+    "id": 1796049574206,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T14:39:30.689Z",
+      "currentStartedAt": "2026-11-30T14:39:33.559Z"
+    },
+    "timestamp": "2026-11-30T14:39:33.568Z",
+    "createdAt": "2026-11-30T14:39:33.568Z"
+  },
+  {
+    "id": 1796049571418,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T14:39:26.475Z",
+      "currentStartedAt": "2026-11-30T14:39:30.689Z"
+    },
+    "timestamp": "2026-11-30T14:39:30.701Z",
+    "createdAt": "2026-11-30T14:39:30.701Z"
+  },
+  {
+    "id": 1796049567433,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T14:39:02.770Z",
+      "currentStartedAt": "2026-11-30T14:39:26.475Z"
+    },
+    "timestamp": "2026-11-30T14:39:26.481Z",
+    "createdAt": "2026-11-30T14:39:26.481Z"
+  },
+  {
+    "id": 1796049543148,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T14:38:57.295Z",
+      "currentStartedAt": "2026-11-30T14:39:02.770Z"
+    },
+    "timestamp": "2026-11-30T14:39:02.789Z",
+    "createdAt": "2026-11-30T14:39:02.789Z"
+  },
+  {
+    "id": 1796049538089,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T14:38:42.668Z",
+      "currentStartedAt": "2026-11-30T14:38:57.295Z"
+    },
+    "timestamp": "2026-11-30T14:38:57.309Z",
+    "createdAt": "2026-11-30T14:38:57.309Z"
+  },
+  {
+    "id": 1796049522771,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T14:38:38.320Z",
+      "currentStartedAt": "2026-11-30T14:38:42.668Z"
+    },
+    "timestamp": "2026-11-30T14:38:42.674Z",
+    "createdAt": "2026-11-30T14:38:42.674Z"
+  },
+  {
+    "id": 1796049518823,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T14:36:51.991Z",
+      "currentStartedAt": "2026-11-30T14:38:38.320Z"
+    },
+    "timestamp": "2026-11-30T14:38:38.327Z",
+    "createdAt": "2026-11-30T14:38:38.327Z"
+  },
+  {
+    "id": 1796049412766,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T14:36:44.059Z",
+      "currentStartedAt": "2026-11-30T14:36:51.991Z"
+    },
+    "timestamp": "2026-11-30T14:36:51.997Z",
+    "createdAt": "2026-11-30T14:36:51.997Z"
+  },
+  {
+    "id": 1796049404196,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T14:36:30.331Z",
+      "currentStartedAt": "2026-11-30T14:36:44.059Z"
+    },
+    "timestamp": "2026-11-30T14:36:44.067Z",
+    "createdAt": "2026-11-30T14:36:44.067Z"
+  },
+  {
+    "id": 1796049390446,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T14:36:22.651Z",
+      "currentStartedAt": "2026-11-30T14:36:30.331Z"
+    },
+    "timestamp": "2026-11-30T14:36:30.342Z",
+    "createdAt": "2026-11-30T14:36:30.342Z"
+  },
+  {
+    "id": 1796049382985,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T13:58:54.691Z",
+      "currentStartedAt": "2026-11-30T14:36:22.651Z"
+    },
+    "timestamp": "2026-11-30T14:36:22.663Z",
+    "createdAt": "2026-11-30T14:36:22.663Z"
+  },
+  {
+    "id": 1796047135006,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T13:58:35.544Z",
+      "currentStartedAt": "2026-11-30T13:58:54.691Z"
+    },
+    "timestamp": "2026-11-30T13:58:54.698Z",
+    "createdAt": "2026-11-30T13:58:54.698Z"
+  },
+  {
+    "id": 1796047115866,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T13:58:22.945Z",
+      "currentStartedAt": "2026-11-30T13:58:35.544Z"
+    },
+    "timestamp": "2026-11-30T13:58:35.551Z",
+    "createdAt": "2026-11-30T13:58:35.551Z"
+  },
+  {
+    "id": 1796047103491,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T13:58:15.653Z",
+      "currentStartedAt": "2026-11-30T13:58:22.945Z"
+    },
+    "timestamp": "2026-11-30T13:58:22.951Z",
+    "createdAt": "2026-11-30T13:58:22.951Z"
+  },
+  {
+    "id": 1796047096594,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T13:56:56.645Z",
+      "currentStartedAt": "2026-11-30T13:58:15.653Z"
+    },
+    "timestamp": "2026-11-30T13:58:15.660Z",
+    "createdAt": "2026-11-30T13:58:15.660Z"
+  },
+  {
+    "id": 1796047016710,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T13:54:40.340Z",
+      "currentStartedAt": "2026-11-30T13:56:56.645Z"
+    },
+    "timestamp": "2026-11-30T13:56:56.652Z",
+    "createdAt": "2026-11-30T13:56:56.652Z"
+  },
+  {
+    "id": 1796046881071,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T13:54:32.554Z",
+      "currentStartedAt": "2026-11-30T13:54:40.340Z"
+    },
+    "timestamp": "2026-11-30T13:54:40.348Z",
+    "createdAt": "2026-11-30T13:54:40.348Z"
+  },
+  {
+    "id": 1796046872613,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T13:37:17.512Z",
+      "currentStartedAt": "2026-11-30T13:54:32.554Z"
+    },
+    "timestamp": "2026-11-30T13:54:32.577Z",
+    "createdAt": "2026-11-30T13:54:32.577Z"
+  },
+  {
+    "id": 1796046159339,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test12 (youtube) was successfully updated.",
+    "destination": "test12",
+    "metadata": {
+      "destinationId": 50,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T13:42:38.512Z",
+    "createdAt": "2026-11-30T13:42:38.512Z"
+  },
+  {
+    "id": 1796046067860,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test12 (youtube) was successfully updated.",
+    "destination": "test12",
+    "metadata": {
+      "destinationId": 50,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T13:41:07.170Z",
+    "createdAt": "2026-11-30T13:41:07.170Z"
+  },
+  {
+    "id": 1796046066770,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test13 (youtube) was successfully updated.",
+    "destination": "test13",
+    "metadata": {
+      "destinationId": 51,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T13:41:06.110Z",
+    "createdAt": "2026-11-30T13:41:06.110Z"
+  },
+  {
+    "id": 1796046065025,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test14 (youtube) was successfully updated.",
+    "destination": "test14",
+    "metadata": {
+      "destinationId": 52,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T13:41:04.718Z",
+    "createdAt": "2026-11-30T13:41:04.718Z"
+  },
+  {
+    "id": 1796046022441,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test15 (youtube) was successfully updated.",
+    "destination": "test15",
+    "metadata": {
+      "destinationId": 53,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T13:40:21.735Z",
+    "createdAt": "2026-11-30T13:40:21.735Z"
+  },
+  {
+    "id": 1796046020494,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test16 (youtube) was successfully updated.",
+    "destination": "test16",
+    "metadata": {
+      "destinationId": 54,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T13:40:20.362Z",
+    "createdAt": "2026-11-30T13:40:20.362Z"
+  },
+  {
+    "id": 1796046016655,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test16 (youtube) was successfully updated.",
+    "destination": "test16",
+    "metadata": {
+      "destinationId": 54,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T13:40:16.522Z",
+    "createdAt": "2026-11-30T13:40:16.522Z"
+  },
+  {
+    "id": 1796045915860,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test15 (youtube) was successfully updated.",
+    "destination": "test15",
+    "metadata": {
+      "destinationId": 53,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T13:38:35.563Z",
+    "createdAt": "2026-11-30T13:38:35.563Z"
+  },
+  {
+    "id": 1796045877544,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test14 (youtube) was successfully updated.",
+    "destination": "test14",
+    "metadata": {
+      "destinationId": 52,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T13:37:57.144Z",
+    "createdAt": "2026-11-30T13:37:57.144Z"
+  },
+  {
+    "id": 1796045876023,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test13 (youtube) was successfully updated.",
+    "destination": "test13",
+    "metadata": {
+      "destinationId": 51,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T13:37:55.524Z",
+    "createdAt": "2026-11-30T13:37:55.524Z"
+  },
+  {
+    "id": 1796045874932,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test12 (youtube) was successfully updated.",
+    "destination": "test12",
+    "metadata": {
+      "destinationId": 50,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T13:37:54.426Z",
+    "createdAt": "2026-11-30T13:37:54.426Z"
+  },
+  {
+    "id": 1796045837847,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T12:57:03.447Z",
+      "currentStartedAt": "2026-11-30T13:37:17.512Z"
+    },
+    "timestamp": "2026-11-30T13:37:17.518Z",
+    "createdAt": "2026-11-30T13:37:17.518Z"
+  },
+  {
+    "id": 1796045185174,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test1 (youtube) was successfully updated.",
+    "destination": "test1",
+    "metadata": {
+      "destinationId": 37,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T13:26:24.823Z",
+    "createdAt": "2026-11-30T13:26:24.823Z"
+  },
+  {
+    "id": 1796045184007,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test1 (youtube) was successfully updated.",
+    "destination": "test1",
+    "metadata": {
+      "destinationId": 37,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T13:26:23.385Z",
+    "createdAt": "2026-11-30T13:26:23.385Z"
+  },
+  {
+    "id": 1796045183342,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test1 (youtube) was successfully updated.",
+    "destination": "test1",
+    "metadata": {
+      "destinationId": 37,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T13:26:22.741Z",
+    "createdAt": "2026-11-30T13:26:22.741Z"
+  },
+  {
+    "id": 1796045182360,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test1 (youtube) was successfully updated.",
+    "destination": "test1",
+    "metadata": {
+      "destinationId": 37,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T13:26:21.732Z",
+    "createdAt": "2026-11-30T13:26:21.732Z"
+  },
+  {
+    "id": 1796045177354,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test12 (youtube) was successfully updated.",
+    "destination": "test12",
+    "metadata": {
+      "destinationId": 50,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T13:26:17.164Z",
+    "createdAt": "2026-11-30T13:26:17.164Z"
+  },
+  {
+    "id": 1796045131003,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test12 (youtube) was successfully updated.",
+    "destination": "test12",
+    "metadata": {
+      "destinationId": 50,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T13:25:30.579Z",
+    "createdAt": "2026-11-30T13:25:30.579Z"
+  },
+  {
+    "id": 1796043424173,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T12:57:00.992Z",
+      "currentStartedAt": "2026-11-30T12:57:03.447Z"
+    },
+    "timestamp": "2026-11-30T12:57:03.455Z",
+    "createdAt": "2026-11-30T12:57:03.455Z"
+  },
+  {
+    "id": 1796043421260,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T12:50:01.151Z",
+      "currentStartedAt": "2026-11-30T12:57:00.992Z"
+    },
+    "timestamp": "2026-11-30T12:57:00.999Z",
+    "createdAt": "2026-11-30T12:57:00.999Z"
+  },
+  {
+    "id": 1796043001981,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T12:49:57.160Z",
+      "currentStartedAt": "2026-11-30T12:50:01.151Z"
+    },
+    "timestamp": "2026-11-30T12:50:01.163Z",
+    "createdAt": "2026-11-30T12:50:01.163Z"
+  },
+  {
+    "id": 1796042997881,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T12:45:22.785Z",
+      "currentStartedAt": "2026-11-30T12:49:57.160Z"
+    },
+    "timestamp": "2026-11-30T12:49:57.169Z",
+    "createdAt": "2026-11-30T12:49:57.169Z"
+  },
+  {
+    "id": 1796042723630,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T12:44:27.765Z",
+      "currentStartedAt": "2026-11-30T12:45:22.785Z"
+    },
+    "timestamp": "2026-11-30T12:45:22.794Z",
+    "createdAt": "2026-11-30T12:45:22.794Z"
+  },
+  {
+    "id": 1796042668729,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T12:32:31.239Z",
+      "currentStartedAt": "2026-11-30T12:44:27.765Z"
+    },
+    "timestamp": "2026-11-30T12:44:27.773Z",
+    "createdAt": "2026-11-30T12:44:27.773Z"
+  },
+  {
+    "id": 1796041951439,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T12:24:16.628Z",
+      "currentStartedAt": "2026-11-30T12:32:31.239Z"
+    },
+    "timestamp": "2026-11-30T12:32:31.246Z",
+    "createdAt": "2026-11-30T12:32:31.246Z"
+  },
+  {
+    "id": 1796041604332,
+    "userId": "user_1795709223413",
+    "type": "success",
+    "category": "source",
+    "title": "Source Added",
+    "description": "test14 was added to the source manager.",
+    "destination": "test14",
+    "metadata": {
+      "sourceId": "1796041603318",
+      "sourceType": "rtmp",
+      "action": "source_added"
+    },
+    "timestamp": "2026-11-30T12:26:43.409Z",
+    "createdAt": "2026-11-30T12:26:43.409Z"
+  },
+  {
+    "id": 1796041457140,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T12:03:02.208Z",
+      "currentStartedAt": "2026-11-30T12:24:16.628Z"
+    },
+    "timestamp": "2026-11-30T12:24:16.641Z",
+    "createdAt": "2026-11-30T12:24:16.641Z"
+  },
+  {
+    "id": 1796040359955,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Source renamed from \"test14\" to \"test12\".",
+    "destination": "test12",
+    "metadata": {
+      "sourceId": "1796040328986",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "rtmp://localhost:1935/live",
+      "oldName": "test14",
+      "newName": "test12"
+    },
+    "timestamp": "2026-11-30T12:05:59.501Z",
+    "createdAt": "2026-11-30T12:05:59.501Z"
+  },
+  {
+    "id": 1796040343678,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test14 were updated.",
+    "destination": "test14",
+    "metadata": {
+      "sourceId": "1796040328986",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "rtmp://localhost:1935/live",
+      "oldName": "test14",
+      "newName": "test14"
+    },
+    "timestamp": "2026-11-30T12:05:42.763Z",
+    "createdAt": "2026-11-30T12:05:42.763Z"
+  },
+  {
+    "id": 1796040342947,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Source renamed from \"rtmp://localhost:1935/live\" to \"test14\".",
+    "destination": "test14",
+    "metadata": {
+      "sourceId": "1796040328986",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "rtmp://localhost:1935/live",
+      "oldName": "rtmp://localhost:1935/live",
+      "newName": "test14"
+    },
+    "timestamp": "2026-11-30T12:05:41.959Z",
+    "createdAt": "2026-11-30T12:05:41.959Z"
+  },
+  {
+    "id": 1796040329286,
+    "userId": "user_1795709223413",
+    "type": "success",
+    "category": "source",
+    "title": "Source Added",
+    "description": "rtmp://localhost:1935/live was added to the source manager.",
+    "destination": "rtmp://localhost:1935/live",
+    "metadata": {
+      "sourceId": "1796040328986",
+      "sourceType": "rtmp",
+      "action": "source_added"
+    },
+    "timestamp": "2026-11-30T12:05:29.117Z",
+    "createdAt": "2026-11-30T12:05:29.117Z"
+  },
+  {
+    "id": 1796040317885,
+    "userId": "user_1795709223413",
+    "type": "warning",
+    "category": "source",
+    "title": "Source Deleted",
+    "description": "test12 was removed from the source manager.",
+    "destination": "test12",
+    "metadata": {
+      "sourceId": "1796029171211",
+      "sourceType": "rtmp",
+      "action": "source_deleted"
+    },
+    "timestamp": "2026-11-30T12:05:17.160Z",
+    "createdAt": "2026-11-30T12:05:17.160Z"
+  },
+  {
+    "id": 1796040315797,
+    "userId": null,
+    "type": "warning",
+    "category": "destination",
+    "title": "Destination deleted",
+    "description": "test13 (youtube) was removed.",
+    "destination": "test13",
+    "metadata": {
+      "destinationId": 51,
+      "platform": "youtube",
+      "previousStatus": "connected"
+    },
+    "timestamp": "2026-11-30T12:05:15.156Z",
+    "createdAt": "2026-11-30T12:05:15.156Z"
+  },
+  {
+    "id": 1796040312751,
+    "userId": null,
+    "type": "warning",
+    "category": "destination",
+    "title": "Destination deleted",
+    "description": "test12 (youtube) was removed.",
+    "destination": "test12",
+    "metadata": {
+      "destinationId": 50,
+      "platform": "youtube",
+      "previousStatus": "connected"
+    },
+    "timestamp": "2026-11-30T12:05:12.440Z",
+    "createdAt": "2026-11-30T12:05:12.440Z"
+  },
+  {
+    "id": 1796040182395,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T09:16:57.767Z",
+      "currentStartedAt": "2026-11-30T12:03:02.208Z"
+    },
+    "timestamp": "2026-11-30T12:03:02.214Z",
+    "createdAt": "2026-11-30T12:03:02.214Z"
+  },
+  {
+    "id": 1796030217967,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T09:16:27.159Z",
+      "currentStartedAt": "2026-11-30T09:16:57.767Z"
+    },
+    "timestamp": "2026-11-30T09:16:57.773Z",
+    "createdAt": "2026-11-30T09:16:57.773Z"
+  },
+  {
+    "id": 1796030187222,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T09:16:24.371Z",
+      "currentStartedAt": "2026-11-30T09:16:27.159Z"
+    },
+    "timestamp": "2026-11-30T09:16:27.171Z",
+    "createdAt": "2026-11-30T09:16:27.171Z"
+  },
+  {
+    "id": 1796030184958,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T09:16:21.362Z",
+      "currentStartedAt": "2026-11-30T09:16:24.371Z"
+    },
+    "timestamp": "2026-11-30T09:16:24.379Z",
+    "createdAt": "2026-11-30T09:16:24.379Z"
+  },
+  {
+    "id": 1796030181939,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T09:14:06.183Z",
+      "currentStartedAt": "2026-11-30T09:16:21.362Z"
+    },
+    "timestamp": "2026-11-30T09:16:21.367Z",
+    "createdAt": "2026-11-30T09:16:21.367Z"
+  },
+  {
+    "id": 1796030046879,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T09:13:59.232Z",
+      "currentStartedAt": "2026-11-30T09:14:06.183Z"
+    },
+    "timestamp": "2026-11-30T09:14:06.189Z",
+    "createdAt": "2026-11-30T09:14:06.189Z"
+  },
+  {
+    "id": 1796030039863,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T09:13:38.249Z",
+      "currentStartedAt": "2026-11-30T09:13:59.232Z"
+    },
+    "timestamp": "2026-11-30T09:13:59.241Z",
+    "createdAt": "2026-11-30T09:13:59.241Z"
+  },
+  {
+    "id": 1796030018608,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T09:13:29.984Z",
+      "currentStartedAt": "2026-11-30T09:13:38.249Z"
+    },
+    "timestamp": "2026-11-30T09:13:38.255Z",
+    "createdAt": "2026-11-30T09:13:38.255Z"
+  },
+  {
+    "id": 1796030010746,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T09:10:47.517Z",
+      "currentStartedAt": "2026-11-30T09:13:29.984Z"
+    },
+    "timestamp": "2026-11-30T09:13:29.992Z",
+    "createdAt": "2026-11-30T09:13:29.992Z"
+  },
+  {
+    "id": 1796029848455,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T09:06:34.784Z",
+      "currentStartedAt": "2026-11-30T09:10:47.517Z"
+    },
+    "timestamp": "2026-11-30T09:10:47.526Z",
+    "createdAt": "2026-11-30T09:10:47.526Z"
+  },
+  {
+    "id": 1796029595727,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T09:02:04.859Z",
+      "currentStartedAt": "2026-11-30T09:06:34.784Z"
+    },
+    "timestamp": "2026-11-30T09:06:34.791Z",
+    "createdAt": "2026-11-30T09:06:34.791Z"
+  },
+  {
+    "id": 1796029325056,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T08:41:14.445Z",
+      "currentStartedAt": "2026-11-30T09:02:04.859Z"
+    },
+    "timestamp": "2026-11-30T09:02:04.870Z",
+    "createdAt": "2026-11-30T09:02:04.870Z"
+  },
+  {
+    "id": 1796029190442,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test12 were updated.",
+    "destination": "test12",
+    "metadata": {
+      "sourceId": "1796029171211",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "rtmp://localhost:1935/live",
+      "oldName": "test12",
+      "newName": "test12"
+    },
+    "timestamp": "2026-11-30T08:59:49.556Z",
+    "createdAt": "2026-11-30T08:59:49.556Z"
+  },
+  {
+    "id": 1796029188710,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test12 were updated.",
+    "destination": "test12",
+    "metadata": {
+      "sourceId": "1796029171211",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "rtmp://localhost:1935/live",
+      "oldName": "test12",
+      "newName": "test12"
+    },
+    "timestamp": "2026-11-30T08:59:47.990Z",
+    "createdAt": "2026-11-30T08:59:47.990Z"
+  },
+  {
+    "id": 1796029171697,
+    "userId": "user_1795709223413",
+    "type": "success",
+    "category": "source",
+    "title": "Source Added",
+    "description": "test12 was added to the source manager.",
+    "destination": "test12",
+    "metadata": {
+      "sourceId": "1796029171211",
+      "sourceType": "rtmp",
+      "action": "source_added"
+    },
+    "timestamp": "2026-11-30T08:59:31.298Z",
+    "createdAt": "2026-11-30T08:59:31.298Z"
+  },
+  {
+    "id": 1796029165566,
+    "userId": "user_1795709223413",
+    "type": "warning",
+    "category": "source",
+    "title": "Source Deleted",
+    "description": "test10 was removed from the source manager.",
+    "destination": "test10",
+    "metadata": {
+      "sourceId": "1796017740716",
+      "sourceType": "rtmp",
+      "action": "source_deleted"
+    },
+    "timestamp": "2026-11-30T08:59:25.309Z",
+    "createdAt": "2026-11-30T08:59:25.309Z"
+  },
+  {
+    "id": 1796029152405,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test11 (youtube) was successfully updated.",
+    "destination": "test11",
+    "metadata": {
+      "destinationId": 49,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T08:59:11.492Z",
+    "createdAt": "2026-11-30T08:59:11.492Z"
+  },
+  {
+    "id": 1796028581129,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test10 (youtube) was successfully updated.",
+    "destination": "test10",
+    "metadata": {
+      "destinationId": 48,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T08:49:40.932Z",
+    "createdAt": "2026-11-30T08:49:40.932Z"
+  },
+  {
+    "id": 1796028526080,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test6 (youtube) was successfully updated.",
+    "destination": "test6",
+    "metadata": {
+      "destinationId": 44,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T08:48:46.046Z",
+    "createdAt": "2026-11-30T08:48:46.046Z"
+  },
+  {
+    "id": 1796028490446,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test6 (youtube) was successfully updated.",
+    "destination": "test6",
+    "metadata": {
+      "destinationId": 44,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T08:48:09.859Z",
+    "createdAt": "2026-11-30T08:48:09.859Z"
+  },
+  {
+    "id": 1796028246901,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test9 (youtube) was successfully updated.",
+    "destination": "test9",
+    "metadata": {
+      "destinationId": 47,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T08:44:06.283Z",
+    "createdAt": "2026-11-30T08:44:06.283Z"
+  },
+  {
+    "id": 1796028213463,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test10 (youtube) was successfully updated.",
+    "destination": "test10",
+    "metadata": {
+      "destinationId": 48,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T08:43:32.556Z",
+    "createdAt": "2026-11-30T08:43:32.556Z"
+  },
+  {
+    "id": 1796028074975,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T06:03:11.136Z",
+      "currentStartedAt": "2026-11-30T08:41:14.445Z"
+    },
+    "timestamp": "2026-11-30T08:41:14.467Z",
+    "createdAt": "2026-11-30T08:41:14.467Z"
+  },
+  {
+    "id": 1796018592130,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T06:03:00.108Z",
+      "currentStartedAt": "2026-11-30T06:03:11.136Z"
+    },
+    "timestamp": "2026-11-30T06:03:11.142Z",
+    "createdAt": "2026-11-30T06:03:11.142Z"
+  },
+  {
+    "id": 1796018580544,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T06:02:58.534Z",
+      "currentStartedAt": "2026-11-30T06:03:00.108Z"
+    },
+    "timestamp": "2026-11-30T06:03:00.112Z",
+    "createdAt": "2026-11-30T06:03:00.112Z"
+  },
+  {
+    "id": 1796018578990,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T06:02:46.125Z",
+      "currentStartedAt": "2026-11-30T06:02:58.534Z"
+    },
+    "timestamp": "2026-11-30T06:02:58.540Z",
+    "createdAt": "2026-11-30T06:02:58.540Z"
+  },
+  {
+    "id": 1796018566131,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T05:47:41.603Z",
+      "currentStartedAt": "2026-11-30T06:02:46.125Z"
+    },
+    "timestamp": "2026-11-30T06:02:46.130Z",
+    "createdAt": "2026-11-30T06:02:46.130Z"
+  },
+  {
+    "id": 1796017750394,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test10 were updated.",
+    "destination": "test10",
+    "metadata": {
+      "sourceId": "1796017740716",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "rtmp://localhost:1935/live",
+      "oldName": "test10",
+      "newName": "test10"
+    },
+    "timestamp": "2026-11-30T05:49:09.456Z",
+    "createdAt": "2026-11-30T05:49:09.456Z"
+  },
+  {
+    "id": 1796017747905,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test10 were updated.",
+    "destination": "test10",
+    "metadata": {
+      "sourceId": "1796017740716",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "rtmp://localhost:1935/live",
+      "oldName": "test10",
+      "newName": "test10"
+    },
+    "timestamp": "2026-11-30T05:49:07.654Z",
+    "createdAt": "2026-11-30T05:49:07.654Z"
+  },
+  {
+    "id": 1796017741301,
+    "userId": "user_1795709223413",
+    "type": "success",
+    "category": "source",
+    "title": "Source Added",
+    "description": "test10 was added to the source manager.",
+    "destination": "test10",
+    "metadata": {
+      "sourceId": "1796017740716",
+      "sourceType": "rtmp",
+      "action": "source_added"
+    },
+    "timestamp": "2026-11-30T05:49:00.769Z",
+    "createdAt": "2026-11-30T05:49:00.769Z"
+  },
+  {
+    "id": 1796017703522,
+    "userId": "user_1795709223413",
+    "type": "warning",
+    "category": "source",
+    "title": "Source Deleted",
+    "description": "test9 was removed from the source manager.",
+    "destination": "test9",
+    "metadata": {
+      "sourceId": "1796016586078",
+      "sourceType": "rtmp",
+      "action": "source_deleted"
+    },
+    "timestamp": "2026-11-30T05:48:22.985Z",
+    "createdAt": "2026-11-30T05:48:22.985Z"
+  },
+  {
+    "id": 1796017661813,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T05:47:28.667Z",
+      "currentStartedAt": "2026-11-30T05:47:41.603Z"
+    },
+    "timestamp": "2026-11-30T05:47:41.614Z",
+    "createdAt": "2026-11-30T05:47:41.614Z"
+  },
+  {
+    "id": 1796017649249,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T05:05:11.868Z",
+      "currentStartedAt": "2026-11-30T05:47:28.667Z"
+    },
+    "timestamp": "2026-11-30T05:47:28.677Z",
+    "createdAt": "2026-11-30T05:47:28.677Z"
+  },
+  {
+    "id": 1796016622981,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test9 were updated.",
+    "destination": "test9",
+    "metadata": {
+      "sourceId": "1796016586078",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "rtmp://localhost:1935/live",
+      "oldName": "test9",
+      "newName": "test9"
+    },
+    "timestamp": "2026-11-30T05:30:22.648Z",
+    "createdAt": "2026-11-30T05:30:22.648Z"
+  },
+  {
+    "id": 1796016621780,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test9 were updated.",
+    "destination": "test9",
+    "metadata": {
+      "sourceId": "1796016586078",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "rtmp://localhost:1935/live",
+      "oldName": "test9",
+      "newName": "test9"
+    },
+    "timestamp": "2026-11-30T05:30:20.951Z",
+    "createdAt": "2026-11-30T05:30:20.951Z"
+  },
+  {
+    "id": 1796016594921,
+    "userId": "user_1795709223413",
+    "type": "error",
+    "category": "source",
+    "title": "Source Preview Failed",
+    "description": "test9: Please enter an RTMP URL.",
+    "destination": "test9",
+    "metadata": {
+      "sourceId": "1796016586078",
+      "sourceType": "rtmp",
+      "action": "preview_failed",
+      "errorName": "Error"
+    },
+    "timestamp": "2026-11-30T05:29:54.531Z",
+    "createdAt": "2026-11-30T05:29:54.531Z"
+  },
+  {
+    "id": 1796016586984,
+    "userId": "user_1795709223413",
+    "type": "success",
+    "category": "source",
+    "title": "Source Added",
+    "description": "test9 was added to the source manager.",
+    "destination": "test9",
+    "metadata": {
+      "sourceId": "1796016586078",
+      "sourceType": "rtmp",
+      "action": "source_added"
+    },
+    "timestamp": "2026-11-30T05:29:46.215Z",
+    "createdAt": "2026-11-30T05:29:46.215Z"
+  },
+  {
+    "id": 1796016577422,
+    "userId": "user_1795709223413",
+    "type": "warning",
+    "category": "source",
+    "title": "Source Deleted",
+    "description": "test8 was removed from the source manager.",
+    "destination": "test8",
+    "metadata": {
+      "sourceId": "1796015255795",
+      "sourceType": "rtmp",
+      "action": "source_deleted"
+    },
+    "timestamp": "2026-11-30T05:29:36.878Z",
+    "createdAt": "2026-11-30T05:29:36.878Z"
+  },
+  {
+    "id": 1796016389253,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test8 (youtube) was successfully updated.",
+    "destination": "test8",
+    "metadata": {
+      "destinationId": 46,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T05:26:28.343Z",
+    "createdAt": "2026-11-30T05:26:28.343Z"
+  },
+  {
+    "id": 1796016386051,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test7 (youtube) was successfully updated.",
+    "destination": "test7",
+    "metadata": {
+      "destinationId": 45,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T05:26:25.908Z",
+    "createdAt": "2026-11-30T05:26:25.908Z"
+  },
+  {
+    "id": 1796016383000,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test6 (youtube) was successfully updated.",
+    "destination": "test6",
+    "metadata": {
+      "destinationId": 44,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T05:26:22.337Z",
+    "createdAt": "2026-11-30T05:26:22.337Z"
+  },
+  {
+    "id": 1796016378161,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test5 (youtube) was successfully updated.",
+    "destination": "test5",
+    "metadata": {
+      "destinationId": 43,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-30T05:26:17.581Z",
+    "createdAt": "2026-11-30T05:26:17.581Z"
+  },
+  {
+    "id": 1796015353980,
+    "userId": "user_1795709223413",
+    "type": "warning",
+    "category": "source",
+    "title": "Source Deleted",
+    "description": "test3 was removed from the source manager.",
+    "destination": "test3",
+    "metadata": {
+      "sourceId": "1795917220203",
+      "sourceType": "rtmp",
+      "action": "source_deleted"
+    },
+    "timestamp": "2026-11-30T05:09:13.490Z",
+    "createdAt": "2026-11-30T05:09:13.490Z"
+  },
+  {
+    "id": 1796015346288,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test8 were updated.",
+    "destination": "test8",
+    "metadata": {
+      "sourceId": "1796015255795",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "multistream_1e810eb124cd4607a3aa1b7bb6385ba1",
+      "oldName": "test8",
+      "newName": "test8"
+    },
+    "timestamp": "2026-11-30T05:09:05.557Z",
+    "createdAt": "2026-11-30T05:09:05.557Z"
+  },
+  {
+    "id": 1796015344592,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test8 were updated.",
+    "destination": "test8",
+    "metadata": {
+      "sourceId": "1796015255795",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "multistream_1e810eb124cd4607a3aa1b7bb6385ba1",
+      "oldName": "test8",
+      "newName": "test8"
+    },
+    "timestamp": "2026-11-30T05:09:04.217Z",
+    "createdAt": "2026-11-30T05:09:04.217Z"
+  },
+  {
+    "id": 1796015324003,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test8 were updated.",
+    "destination": "test8",
+    "metadata": {
+      "sourceId": "1796015255795",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "multistream_1e810eb124cd4607a3aa1b7bb6385ba1",
+      "oldName": "test8",
+      "newName": "test8"
+    },
+    "timestamp": "2026-11-30T05:08:43.718Z",
+    "createdAt": "2026-11-30T05:08:43.718Z"
+  },
+  {
+    "id": 1796015322978,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test8 were updated.",
+    "destination": "test8",
+    "metadata": {
+      "sourceId": "1796015255795",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "multistream_1e810eb124cd4607a3aa1b7bb6385ba1",
+      "oldName": "test8",
+      "newName": "test8"
+    },
+    "timestamp": "2026-11-30T05:08:42.014Z",
+    "createdAt": "2026-11-30T05:08:42.014Z"
+  },
+  {
+    "id": 1796015316991,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test8 were updated.",
+    "destination": "test8",
+    "metadata": {
+      "sourceId": "1796015255795",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "RTMP Input",
+      "oldName": "test8",
+      "newName": "test8"
+    },
+    "timestamp": "2026-11-30T05:08:36.756Z",
+    "createdAt": "2026-11-30T05:08:36.756Z"
+  },
+  {
+    "id": 1796015271770,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test8 were updated.",
+    "destination": "test8",
+    "metadata": {
+      "sourceId": "1796015255795",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "RTMP Input",
+      "oldName": "test8",
+      "newName": "test8"
+    },
+    "timestamp": "2026-11-30T05:07:51.622Z",
+    "createdAt": "2026-11-30T05:07:51.622Z"
+  },
+  {
+    "id": 1796015265444,
+    "userId": "user_1795709223413",
+    "type": "error",
+    "category": "source",
+    "title": "Source Preview Failed",
+    "description": "test8: Please enter an RTMP URL.",
+    "destination": "test8",
+    "metadata": {
+      "sourceId": "1796015255795",
+      "sourceType": "rtmp",
+      "action": "preview_failed",
+      "errorName": "Error"
+    },
+    "timestamp": "2026-11-30T05:07:45.321Z",
+    "createdAt": "2026-11-30T05:07:45.321Z"
+  },
+  {
+    "id": 1796015256264,
+    "userId": "user_1795709223413",
+    "type": "success",
+    "category": "source",
+    "title": "Source Added",
+    "description": "test8 was added to the source manager.",
+    "destination": "test8",
+    "metadata": {
+      "sourceId": "1796015255795",
+      "sourceType": "rtmp",
+      "action": "source_added"
+    },
+    "timestamp": "2026-11-30T05:07:35.888Z",
+    "createdAt": "2026-11-30T05:07:35.888Z"
+  },
+  {
+    "id": 1796015249606,
+    "userId": "user_1795709223413",
+    "type": "warning",
+    "category": "source",
+    "title": "Source Deleted",
+    "description": "test5 was removed from the source manager.",
+    "destination": "test5",
+    "metadata": {
+      "sourceId": "1795924228144",
+      "sourceType": "rtmp",
+      "action": "source_deleted"
+    },
+    "timestamp": "2026-11-30T05:07:28.677Z",
+    "createdAt": "2026-11-30T05:07:28.677Z"
+  },
+  {
+    "id": 1796015244074,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test5 were updated.",
+    "destination": "test5",
+    "metadata": {
+      "sourceId": "1795924228144",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "RTMP Input",
+      "oldName": "test5",
+      "newName": "test5"
+    },
+    "timestamp": "2026-11-30T05:07:23.341Z",
+    "createdAt": "2026-11-30T05:07:23.341Z"
+  },
+  {
+    "id": 1796015112811,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T05:05:09.370Z",
+      "currentStartedAt": "2026-11-30T05:05:11.868Z"
+    },
+    "timestamp": "2026-11-30T05:05:11.877Z",
+    "createdAt": "2026-11-30T05:05:11.877Z"
+  },
+  {
+    "id": 1796015110349,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T05:05:02.133Z",
+      "currentStartedAt": "2026-11-30T05:05:09.370Z"
+    },
+    "timestamp": "2026-11-30T05:05:09.376Z",
+    "createdAt": "2026-11-30T05:05:09.376Z"
+  },
+  {
+    "id": 1796015102570,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T05:04:49.761Z",
+      "currentStartedAt": "2026-11-30T05:05:02.133Z"
+    },
+    "timestamp": "2026-11-30T05:05:02.138Z",
+    "createdAt": "2026-11-30T05:05:02.138Z"
+  },
+  {
+    "id": 1796015090174,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T05:04:43.378Z",
+      "currentStartedAt": "2026-11-30T05:04:49.761Z"
+    },
+    "timestamp": "2026-11-30T05:04:49.766Z",
+    "createdAt": "2026-11-30T05:04:49.766Z"
+  },
+  {
+    "id": 1796015083546,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T05:04:21.150Z",
+      "currentStartedAt": "2026-11-30T05:04:43.378Z"
+    },
+    "timestamp": "2026-11-30T05:04:43.384Z",
+    "createdAt": "2026-11-30T05:04:43.384Z"
+  },
+  {
+    "id": 1796015061598,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-30T04:16:21.277Z",
+      "currentStartedAt": "2026-11-30T05:04:21.150Z"
+    },
+    "timestamp": "2026-11-30T05:04:21.155Z",
+    "createdAt": "2026-11-30T05:04:21.155Z"
+  },
+  {
+    "id": 1796014520588,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test7 (youtube) was successfully updated.",
+    "destination": "test7",
+    "metadata": {
+      "destinationId": 45,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T04:55:19.925Z",
+    "createdAt": "2026-11-30T04:55:19.925Z"
+  },
+  {
+    "id": 1796014388194,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test6 (youtube) was successfully updated.",
+    "destination": "test6",
+    "metadata": {
+      "destinationId": 44,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T04:53:07.724Z",
+    "createdAt": "2026-11-30T04:53:07.724Z"
+  },
+  {
+    "id": 1796014343517,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test5 (youtube) was successfully updated.",
+    "destination": "test5",
+    "metadata": {
+      "destinationId": 43,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-30T04:52:23.045Z",
+    "createdAt": "2026-11-30T04:52:23.045Z"
+  },
+  {
+    "id": 1796012181810,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T16:23:45.629Z",
+      "currentStartedAt": "2026-11-30T04:16:21.277Z"
+    },
+    "timestamp": "2026-11-30T04:16:21.315Z",
+    "createdAt": "2026-11-30T04:16:21.315Z"
+  },
+  {
+    "id": 1795969426228,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T15:24:03.794Z",
+      "currentStartedAt": "2026-11-29T16:23:45.629Z"
+    },
+    "timestamp": "2026-11-29T16:23:45.635Z",
+    "createdAt": "2026-11-29T16:23:45.635Z"
+  },
+  {
+    "id": 1795965843877,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T15:15:04.122Z",
+      "currentStartedAt": "2026-11-29T15:24:03.794Z"
+    },
+    "timestamp": "2026-11-29T15:24:03.801Z",
+    "createdAt": "2026-11-29T15:24:03.801Z"
+  },
+  {
+    "id": 1795965304320,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T15:13:38.016Z",
+      "currentStartedAt": "2026-11-29T15:15:04.122Z"
+    },
+    "timestamp": "2026-11-29T15:15:04.130Z",
+    "createdAt": "2026-11-29T15:15:04.130Z"
+  },
+  {
+    "id": 1795965218598,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T14:36:34.083Z",
+      "currentStartedAt": "2026-11-29T15:13:38.016Z"
+    },
+    "timestamp": "2026-11-29T15:13:38.025Z",
+    "createdAt": "2026-11-29T15:13:38.025Z"
+  },
+  {
+    "id": 1795962994158,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T14:34:06.096Z",
+      "currentStartedAt": "2026-11-29T14:36:34.083Z"
+    },
+    "timestamp": "2026-11-29T14:36:34.089Z",
+    "createdAt": "2026-11-29T14:36:34.089Z"
+  },
+  {
+    "id": 1795962847018,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T14:24:52.829Z",
+      "currentStartedAt": "2026-11-29T14:34:06.096Z"
+    },
+    "timestamp": "2026-11-29T14:34:06.104Z",
+    "createdAt": "2026-11-29T14:34:06.104Z"
+  },
+  {
+    "id": 1795962293550,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T14:21:48.574Z",
+      "currentStartedAt": "2026-11-29T14:24:52.829Z"
+    },
+    "timestamp": "2026-11-29T14:24:52.838Z",
+    "createdAt": "2026-11-29T14:24:52.838Z"
+  },
+  {
+    "id": 1795962108656,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T14:15:25.151Z",
+      "currentStartedAt": "2026-11-29T14:21:48.574Z"
+    },
+    "timestamp": "2026-11-29T14:21:48.581Z",
+    "createdAt": "2026-11-29T14:21:48.581Z"
+  },
+  {
+    "id": 1795961725815,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T14:15:19.286Z",
+      "currentStartedAt": "2026-11-29T14:15:25.151Z"
+    },
+    "timestamp": "2026-11-29T14:15:25.157Z",
+    "createdAt": "2026-11-29T14:15:25.157Z"
+  },
+  {
+    "id": 1795961719725,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T13:53:51.887Z",
+      "currentStartedAt": "2026-11-29T14:15:19.286Z"
+    },
+    "timestamp": "2026-11-29T14:15:19.314Z",
+    "createdAt": "2026-11-29T14:15:19.314Z"
+  },
+  {
+    "id": 1795960431990,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T13:14:29.903Z",
+      "currentStartedAt": "2026-11-29T13:53:51.887Z"
+    },
+    "timestamp": "2026-11-29T13:53:51.894Z",
+    "createdAt": "2026-11-29T13:53:51.894Z"
+  },
+  {
+    "id": 1795958070432,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T04:30:32.708Z",
+      "currentStartedAt": "2026-11-29T13:14:29.903Z"
+    },
+    "timestamp": "2026-11-29T13:14:29.930Z",
+    "createdAt": "2026-11-29T13:14:29.930Z"
+  },
+  {
+    "id": 1795926633655,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T03:41:54.748Z",
+      "currentStartedAt": "2026-11-29T04:30:32.708Z"
+    },
+    "timestamp": "2026-11-29T04:30:32.716Z",
+    "createdAt": "2026-11-29T04:30:32.716Z"
+  },
+  {
+    "id": 1795924331134,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test5 (youtube) was successfully updated.",
+    "destination": "test5",
+    "metadata": {
+      "destinationId": 43,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-29T03:52:10.192Z",
+    "createdAt": "2026-11-29T03:52:10.192Z"
+  },
+  {
+    "id": 1795924315524,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test5 (youtube) was successfully updated.",
+    "destination": "test5",
+    "metadata": {
+      "destinationId": 43,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-29T03:51:55.503Z",
+    "createdAt": "2026-11-29T03:51:55.503Z"
+  },
+  {
+    "id": 1795924303698,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test5 (youtube) was successfully updated.",
+    "destination": "test5",
+    "metadata": {
+      "destinationId": 43,
+      "platform": "youtube",
+      "status": "connected"
+    },
+    "timestamp": "2026-11-29T03:51:43.459Z",
+    "createdAt": "2026-11-29T03:51:43.459Z"
+  },
+  {
+    "id": 1795924279854,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test5 were updated.",
+    "destination": "test5",
+    "metadata": {
+      "sourceId": "1795924228144",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "RTMP Input",
+      "oldName": "test5",
+      "newName": "test5"
+    },
+    "timestamp": "2026-11-29T03:51:19.318Z",
+    "createdAt": "2026-11-29T03:51:19.318Z"
+  },
+  {
+    "id": 1795924239966,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Source renamed from \"RTMP Input 8113\" to \"test5\".",
+    "destination": "test5",
+    "metadata": {
+      "sourceId": "1795924228144",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "RTMP Input",
+      "oldName": "RTMP Input 8113",
+      "newName": "test5"
+    },
+    "timestamp": "2026-11-29T03:50:39.527Z",
+    "createdAt": "2026-11-29T03:50:39.527Z"
+  },
+  {
+    "id": 1795924228617,
+    "userId": "user_1795709223413",
+    "type": "success",
+    "category": "source",
+    "title": "Source Added",
+    "description": "RTMP Input 8113 was added to the source manager.",
+    "destination": "RTMP Input 8113",
+    "metadata": {
+      "sourceId": "1795924228144",
+      "sourceType": "rtmp",
+      "action": "source_added"
+    },
+    "timestamp": "2026-11-29T03:50:28.194Z",
+    "createdAt": "2026-11-29T03:50:28.194Z"
+  },
+  {
+    "id": 1795924133253,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test2 (youtube) was successfully updated.",
+    "destination": "test2",
+    "metadata": {
+      "destinationId": 38,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-29T03:48:53.039Z",
+    "createdAt": "2026-11-29T03:48:53.039Z"
+  },
+  {
+    "id": 1795924132609,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test1 (youtube) was successfully updated.",
+    "destination": "test1",
+    "metadata": {
+      "destinationId": 37,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-29T03:48:52.104Z",
+    "createdAt": "2026-11-29T03:48:52.104Z"
+  },
+  {
+    "id": 1795924130734,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test4 (youtube) was successfully updated.",
+    "destination": "test4",
+    "metadata": {
+      "destinationId": 42,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-29T03:48:49.903Z",
+    "createdAt": "2026-11-29T03:48:49.903Z"
+  },
+  {
+    "id": 1795924129099,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test3 (youtube) was successfully updated.",
+    "destination": "test3",
+    "metadata": {
+      "destinationId": 41,
+      "platform": "youtube",
+      "status": "disabled"
+    },
+    "timestamp": "2026-11-29T03:48:48.616Z",
+    "createdAt": "2026-11-29T03:48:48.616Z"
+  },
+  {
+    "id": 1795923715065,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T03:41:52.827Z",
+      "currentStartedAt": "2026-11-29T03:41:54.748Z"
+    },
+    "timestamp": "2026-11-29T03:41:54.754Z",
+    "createdAt": "2026-11-29T03:41:54.754Z"
+  },
+  {
+    "id": 1795923713016,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T01:49:27.317Z",
+      "currentStartedAt": "2026-11-29T03:41:52.827Z"
+    },
+    "timestamp": "2026-11-29T03:41:52.837Z",
+    "createdAt": "2026-11-29T03:41:52.837Z"
+  },
+  {
+    "id": 1795917801303,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test3 were updated.",
+    "destination": "test3",
+    "metadata": {
+      "sourceId": "1795917220203",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "RTMP Input",
+      "oldName": "test3",
+      "newName": "test3"
+    },
+    "timestamp": "2026-11-29T02:03:20.750Z",
+    "createdAt": "2026-11-29T02:03:20.750Z"
+  },
+  {
+    "id": 1795917766391,
+    "userId": "user_1795709223413",
+    "type": "info",
+    "category": "source",
+    "title": "Source Settings Updated",
+    "description": "Settings for test3 were updated.",
+    "destination": "test3",
+    "metadata": {
+      "sourceId": "1795917220203",
+      "sourceType": "rtmp",
+      "action": "settings_updated",
+      "device": "RTMP Input",
+      "oldName": "test3",
+      "newName": "test3"
+    },
+    "timestamp": "2026-11-29T02:02:45.893Z",
+    "createdAt": "2026-11-29T02:02:45.893Z"
+  },
+  {
+    "id": 1795917220426,
+    "userId": "user_1795709223413",
+    "type": "success",
+    "category": "source",
+    "title": "Source Added",
+    "description": "test3 was added to the source manager.",
+    "destination": "test3",
+    "metadata": {
+      "sourceId": "1795917220203",
+      "sourceType": "rtmp",
+      "action": "source_added"
+    },
+    "timestamp": "2026-11-29T01:53:40.254Z",
+    "createdAt": "2026-11-29T01:53:40.254Z"
+  },
+  {
+    "id": 1795916967809,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T01:38:38.778Z",
+      "currentStartedAt": "2026-11-29T01:49:27.317Z"
+    },
+    "timestamp": "2026-11-29T01:49:27.330Z",
+    "createdAt": "2026-11-29T01:49:27.330Z"
+  },
+  {
+    "id": 1795916319071,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T01:28:21.958Z",
+      "currentStartedAt": "2026-11-29T01:38:38.778Z"
+    },
+    "timestamp": "2026-11-29T01:38:38.785Z",
+    "createdAt": "2026-11-29T01:38:38.785Z"
+  },
+  {
+    "id": 1795915702872,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-29T01:19:50.597Z",
+      "currentStartedAt": "2026-11-29T01:28:21.958Z"
+    },
+    "timestamp": "2026-11-29T01:28:21.971Z",
+    "createdAt": "2026-11-29T01:28:21.971Z"
+  },
+  {
+    "id": 1795915190691,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-28T14:56:42.992Z",
+      "currentStartedAt": "2026-11-29T01:19:50.597Z"
+    },
+    "timestamp": "2026-11-29T01:19:50.607Z",
+    "createdAt": "2026-11-29T01:19:50.607Z"
+  },
+  {
+    "id": 1795877803664,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-11-28T14:50:29.617Z",
+      "currentStartedAt": "2026-11-28T14:56:42.992Z"
+    },
+    "timestamp": "2026-11-28T14:56:43.006Z",
+    "createdAt": "2026-11-28T14:56:43.006Z"
+  },
+  {
     "id": 1795877429989,
     "userId": null,
     "type": "warning",

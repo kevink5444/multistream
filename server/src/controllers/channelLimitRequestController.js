@@ -7,6 +7,10 @@ const channelLimitRequestService = require(
   "../services/channelLimitRequestService"
 );
 
+const channelLimitGrantService = require(
+  "../services/channelLimitGrantService"
+);
+
 /* =========================================================
    GET AUTHENTICATED USER
    ========================================================= */
@@ -35,8 +39,7 @@ const createRequest = (req, res) => {
     if (!authenticatedUser) {
       return res.status(401).json({
         success: false,
-        message:
-          "Authentication required.",
+        message: "Authentication required.",
       });
     }
 
@@ -89,8 +92,7 @@ const getMyRequests = (req, res) => {
     if (!authenticatedUser) {
       return res.status(401).json({
         success: false,
-        message:
-          "Authentication required.",
+        message: "Authentication required.",
       });
     }
 
@@ -133,29 +135,71 @@ const getMyStatus = (req, res) => {
     if (!authenticatedUser) {
       return res.status(401).json({
         success: false,
-        message:
-          "Authentication required.",
+        message: "Authentication required.",
       });
     }
 
     const userId =
       authenticatedUser.id;
 
-    const currentLimit =
-      channelLimitRequestService.getUserCurrentLimit(
+    /*
+     * CHANNEL LIMIT DETAILS
+     *
+     * Mengambil limit dasar, channel tambahan,
+     * effective limit, dan grant milik user.
+     */
+
+    const channelLimitDetails =
+      channelLimitGrantService.getUserChannelLimitDetails(
         userId
       );
+
+    /*
+     * CURRENT LIMIT
+     *
+     * currentLimit dipertahankan untuk kompatibilitas
+     * dengan frontend yang masih menggunakan field lama.
+     */
+
+    const currentLimit =
+      channelLimitDetails.effectiveLimit;
+
+    /*
+     * ACTIVE REQUEST
+     */
 
     const activeRequest =
       channelLimitRequestService.getActiveUserRequest(
         userId
       );
 
+    /*
+     * RESPONSE
+     */
+
     return res.json({
       success: true,
 
       data: {
+        baseLimit:
+          channelLimitDetails.baseLimit,
+
+        additionalChannels:
+          channelLimitDetails.additionalChannels,
+
+        effectiveLimit:
+          channelLimitDetails.effectiveLimit,
+
         currentLimit,
+
+        unlimited:
+          channelLimitDetails.unlimited,
+
+        grants:
+          channelLimitDetails.grants,
+
+        activeGrants:
+          channelLimitDetails.activeGrants,
 
         activeRequest:
           activeRequest || null,
@@ -188,8 +232,7 @@ const getAllRequests = (req, res) => {
     if (!authenticatedUser) {
       return res.status(401).json({
         success: false,
-        message:
-          "Authentication required.",
+        message: "Authentication required.",
       });
     }
 
@@ -246,8 +289,7 @@ const approveRequest = (req, res) => {
     if (!authenticatedUser) {
       return res.status(401).json({
         success: false,
-        message:
-          "Authentication required.",
+        message: "Authentication required.",
       });
     }
 
@@ -269,10 +311,24 @@ const approveRequest = (req, res) => {
     const adminUser =
       authenticatedUser;
 
+    /*
+     * CHANNEL GRANT DURATION
+     *
+     * Admin menentukan durasi tambahan channel
+     * ketika menyetujui request.
+     */
+
+    const {
+      duration,
+      durationDays,
+    } = req.body || {};
+
     const result =
       channelLimitRequestService.approveRequest({
         requestId,
         adminUser,
+        duration,
+        durationDays,
       });
 
     return res.json({
@@ -309,8 +365,7 @@ const rejectRequest = (req, res) => {
     if (!authenticatedUser) {
       return res.status(401).json({
         success: false,
-        message:
-          "Authentication required.",
+        message: "Authentication required.",
       });
     }
 
@@ -386,8 +441,7 @@ const cancelRequest = (req, res) => {
     if (!authenticatedUser) {
       return res.status(401).json({
         success: false,
-        message:
-          "Authentication required.",
+        message: "Authentication required.",
       });
     }
 

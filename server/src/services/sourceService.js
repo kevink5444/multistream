@@ -1,3 +1,4 @@
+
 /* =========================================================
    SOURCE SERVICE
    ========================================================= */
@@ -5,6 +6,8 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+
+const channelLimitGrantService = require("./channelLimitGrantService");
 
 /* =========================================================
    DATA STORAGE
@@ -259,6 +262,65 @@ const createSource = (data, user) => {
     throw new Error("Authentication required");
   }
 
+  /*
+   * =====================================================
+   * CHANNEL LIMIT VALIDATION
+   * =====================================================
+   *
+   * Admin bypasses channel limit.
+   *
+   * Regular users:
+   * - Base channel limit remains unchanged.
+   * - Active grants increase effective channel limit.
+   * - Expired grants are not counted.
+   * - Existing Sources are never deleted.
+   */
+
+  if (user?.role !== "admin") {
+    const userSources = sources.filter(
+      (source) =>
+        String(source.userId) === String(userId)
+    );
+
+    const sourceCount = userSources.length;
+
+    const baseLimit =
+      channelLimitGrantService.getUserBaseLimit(userId);
+
+    const additionalChannels =
+      channelLimitGrantService.getUserAdditionalChannels(
+        userId
+      );
+
+    const effectiveLimit =
+      channelLimitGrantService.getEffectiveChannelLimit(
+        userId
+      );
+
+    /*
+     * User tidak boleh membuat Source baru
+     * jika jumlah Source sudah mencapai limit.
+     */
+
+    if (sourceCount >= effectiveLimit) {
+      const error = new Error(
+        `Channel limit reached. You currently have ${sourceCount} Sources and your effective channel limit is ${effectiveLimit}.`
+      );
+
+      error.code = "CHANNEL_LIMIT_REACHED";
+      error.statusCode = 409;
+
+      error.details = {
+        sourceCount,
+        baseLimit,
+        additionalChannels,
+        effectiveLimit,
+      };
+
+      throw error;
+    }
+  }
+
   const settings = {
     ...(data.settings || {}),
   };
@@ -456,6 +518,39 @@ const deleteSource = (id, user) => {
 
   return true;
 };
+/* =========================================================
+   SET SOURCE RUNTIME STATUS
+   ========================================================= */
+
+const setSourceStatus = (id, status) => {
+  if (!id || typeof status !== "string") {
+    return null;
+  }
+
+  const sources = readSources();
+  const index = sources.findIndex(
+    (source) => String(source.id) === String(id)
+  );
+
+  if (index === -1) {
+    return null;
+  }
+
+  const normalizedStatus = status.trim().toLowerCase();
+
+  sources[index] = {
+    ...sources[index],
+    status: normalizedStatus,
+    wasActive:
+      normalizedStatus === "active"
+        ? true
+        : sources[index].wasActive || false,
+    updatedAt: new Date().toISOString(),
+  };
+
+  saveSources(sources);
+  return sources[index];
+};
 
 /* =========================================================
    EXPORT SERVICE
@@ -468,4 +563,5 @@ module.exports = {
   createSource,
   updateSource,
   deleteSource,
+  setSourceStatus,
 };

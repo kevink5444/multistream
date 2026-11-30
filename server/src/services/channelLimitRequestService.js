@@ -1,4 +1,3 @@
-
 /* =========================================================
    CHANNEL LIMIT REQUEST SERVICE
    ========================================================= */
@@ -9,6 +8,7 @@ const path = require("path");
 const authService = require("./authService");
 const activityLogService = require("./activityLogService");
 const notificationService = require("./notificationService");
+const channelLimitGrantService = require("./channelLimitGrantService");
 
 /* =========================================================
    DATA FILE
@@ -82,12 +82,6 @@ const getAllRequests = () => {
 const saveRequests = (requests) => {
   ensureRequestsFile();
 
-  /*
-   * Gunakan nama temporary file yang unik
-   * untuk mengurangi risiko konflik ketika
-   * terdapat proses penyimpanan bersamaan.
-   */
-
   const temporaryFile =
     `${REQUESTS_FILE}.${process.pid}.` +
     `${Date.now()}.` +
@@ -105,11 +99,6 @@ const saveRequests = (requests) => {
       REQUESTS_FILE
     );
   } catch (error) {
-    /*
-     * Cleanup temporary file tidak boleh
-     * menutupi error utama.
-     */
-
     try {
       if (
         fs.existsSync(temporaryFile)
@@ -217,11 +206,6 @@ const createChannelLimitActivityLog = ({
       metadata,
     });
   } catch (error) {
-    /*
-     * Activity logging should not undo
-     * a successfully completed request action.
-     */
-
     console.error(
       "[Channel Limit Activity Log] Error:",
       error.message
@@ -258,11 +242,6 @@ const createChannelLimitNotification = ({
       targetRole,
     });
   } catch (error) {
-    /*
-     * Notification failure must not undo
-     * a successfully completed request action.
-     */
-
     console.error(
       "[Channel Limit Notification] Error:",
       error.message
@@ -295,21 +274,8 @@ const getUserCurrentLimit = (userId) => {
     return null;
   }
 
-  const channelLimit = Number(
-    user.channelLimit
-  );
-
-  if (
-    !Number.isInteger(channelLimit) ||
-    channelLimit < 1 ||
-    channelLimit > 100
-  ) {
-    throw new Error(
-      "Invalid user channel limit."
-    );
-  }
-
-  return channelLimit;
+  return channelLimitGrantService
+    .getEffectiveChannelLimit(userId);
 };
 
 /* =========================================================
@@ -398,11 +364,13 @@ const createRequest = ({
     );
   }
 
-  /* CURRENT LIMIT VALIDATION */
+  /* =======================================================
+     CURRENT EFFECTIVE LIMIT VALIDATION
+     ======================================================= */
 
-  const currentLimit = Number(
-    user.channelLimit
-  );
+  const currentLimit =
+    channelLimitGrantService
+      .getEffectiveChannelLimit(userId);
 
   if (
     !Number.isInteger(currentLimit) ||
@@ -414,7 +382,9 @@ const createRequest = ({
     );
   }
 
-  /* REQUESTED LIMIT VALIDATION */
+  /* =======================================================
+     REQUESTED LIMIT VALIDATION
+     ======================================================= */
 
   const normalizedRequestedLimit = Number(
     requestedLimit
@@ -435,7 +405,7 @@ const createRequest = ({
     currentLimit
   ) {
     throw new Error(
-      `Requested limit must be greater than your current limit of ${currentLimit}.`
+      `Requested limit must be greater than your current effective limit of ${currentLimit}.`
     );
   }
 
@@ -447,7 +417,9 @@ const createRequest = ({
     );
   }
 
-  /* REASON VALIDATION */
+  /* =======================================================
+     REASON VALIDATION
+     ======================================================= */
 
   if (
     typeof reason !== "string" ||
@@ -476,7 +448,9 @@ const createRequest = ({
     );
   }
 
-  /* DUPLICATE PENDING VALIDATION */
+  /* =======================================================
+     DUPLICATE PENDING VALIDATION
+     ======================================================= */
 
   const requests = getAllRequests();
 
@@ -493,7 +467,9 @@ const createRequest = ({
     );
   }
 
-  /* CREATE REQUEST */
+  /* =======================================================
+     CREATE REQUEST
+     ======================================================= */
 
   const now = new Date().toISOString();
 
@@ -522,6 +498,16 @@ const createRequest = ({
     reviewedBy: null,
 
     reviewedAt: null,
+
+    grantId: null,
+
+    additionalChannels: null,
+
+    grantDuration: null,
+
+    grantDurationDays: null,
+
+    grantExpiresAt: null,
 
     createdAt: now,
 
@@ -576,8 +562,12 @@ const createRequest = ({
 const approveRequest = ({
   requestId,
   adminUser,
+  duration,
+  durationDays,
 }) => {
-  /* REQUEST ID VALIDATION */
+  /* =======================================================
+     REQUEST ID VALIDATION
+     ======================================================= */
 
   if (!requestId) {
     throw new Error(
@@ -585,7 +575,9 @@ const approveRequest = ({
     );
   }
 
-  /* ADMIN VALIDATION */
+  /* =======================================================
+     ADMIN VALIDATION
+     ======================================================= */
 
   if (
     !adminUser ||
@@ -596,7 +588,9 @@ const approveRequest = ({
     );
   }
 
-  /* FIND REQUEST */
+  /* =======================================================
+     FIND REQUEST
+     ======================================================= */
 
   const requests = getAllRequests();
 
@@ -613,11 +607,15 @@ const approveRequest = ({
 
   const request = requests[requestIndex];
 
-  /* REQUEST STRUCTURE VALIDATION */
+  /* =======================================================
+     REQUEST STRUCTURE VALIDATION
+     ======================================================= */
 
   validateRequestStructure(request);
 
-  /* REQUEST STATUS VALIDATION */
+  /* =======================================================
+     REQUEST STATUS VALIDATION
+     ======================================================= */
 
   if (request.status !== "pending") {
     throw new Error(
@@ -625,7 +623,9 @@ const approveRequest = ({
     );
   }
 
-  /* USER VALIDATION */
+  /* =======================================================
+     USER VALIDATION
+     ======================================================= */
 
   const user = authService.findUserById(
     request.userId
@@ -649,7 +649,9 @@ const approveRequest = ({
     );
   }
 
-  /* REQUESTED LIMIT VALIDATION */
+  /* =======================================================
+     REQUESTED LIMIT VALIDATION
+     ======================================================= */
 
   const requestedLimit = Number(
     request.requestedLimit
@@ -665,11 +667,13 @@ const approveRequest = ({
     );
   }
 
-  /* CURRENT USER LIMIT VALIDATION */
+  /* =======================================================
+     CURRENT EFFECTIVE LIMIT
+     ======================================================= */
 
-  const currentLimit = Number(
-    user.channelLimit
-  );
+  const currentLimit =
+    channelLimitGrantService
+      .getEffectiveChannelLimit(user.id);
 
   if (
     !Number.isInteger(currentLimit) ||
@@ -677,35 +681,69 @@ const approveRequest = ({
     currentLimit > 100
   ) {
     throw new Error(
-      "User has an invalid channel limit."
+      "User has an invalid effective channel limit."
     );
   }
 
-  /* LIMIT COMPARISON */
+  /* =======================================================
+     LIMIT COMPARISON
+     ======================================================= */
 
   if (
     requestedLimit <= currentLimit
   ) {
     throw new Error(
-      "Requested limit must be greater than the user's current limit."
+      `Requested limit (${requestedLimit}) must be greater than the user's current effective limit (${currentLimit}).`
     );
   }
 
   /* =======================================================
-     UPDATE USER CHANNEL LIMIT
+     CALCULATE ADDITIONAL CHANNELS
      ======================================================= */
 
-  const updatedUser =
-    authService.updateUserChannelLimit(
-      user.id,
-      requestedLimit
-    );
+  const additionalChannels =
+    requestedLimit - currentLimit;
 
-  if (!updatedUser) {
+  if (
+    !Number.isInteger(additionalChannels) ||
+    additionalChannels < 1
+  ) {
     throw new Error(
-      "Failed to update user channel limit."
+      "Invalid additional channel calculation."
     );
   }
+
+  /* =======================================================
+     VALIDATE DURATION
+     ======================================================= */
+
+  if (!duration) {
+    throw new Error(
+      "Grant duration is required."
+    );
+  }
+
+  /* =======================================================
+     CREATE TEMPORARY GRANT
+     ======================================================= */
+
+  const grant =
+    channelLimitGrantService.createGrant({
+      requestId: request.id,
+
+      userId: user.id,
+
+      additionalChannels,
+
+      approvedBy:
+        adminUser.id ||
+        adminUser._id ||
+        null,
+
+      duration,
+
+      durationDays,
+    });
 
   /* =======================================================
      UPDATE REQUEST STATUS
@@ -718,12 +756,21 @@ const approveRequest = ({
 
     status: "approved",
 
-    /*
-     * Simpan current limit terbaru
-     * sebelum proses approval.
-     */
-
     currentLimit,
+
+    requestedLimit,
+
+    additionalChannels,
+
+    grantId: grant.id,
+
+    grantDuration: grant.duration,
+
+    grantDurationDays:
+      grant.durationDays,
+
+    grantExpiresAt:
+      grant.expiresAt,
 
     adminNote: null,
 
@@ -750,36 +797,36 @@ const approveRequest = ({
     /*
      * COMPENSATING ROLLBACK
      *
-     * Jika request gagal disimpan setelah
-     * user channel limit berhasil diperbarui,
-     * coba kembalikan channel limit ke nilai
-     * sebelum approval.
+     * Grant sudah berhasil dibuat tetapi
+     * request gagal disimpan.
+     *
+     * Coba revoke grant agar tidak terjadi
+     * grant aktif tanpa request approval.
      */
 
     try {
-      authService.updateUserChannelLimit(
-        user.id,
-        currentLimit
-      );
+      channelLimitGrantService.revokeGrant({
+        grantId: grant.id,
+
+        revokedBy:
+          adminUser.id ||
+          adminUser._id ||
+          null,
+      });
 
       console.error(
-        "[Channel Limit Approval] User limit rollback successful.",
+        "[Channel Limit Approval] Grant rollback successful.",
         {
+          grantId: grant.id,
+
+          requestId: request.id,
+
           userId: user.id,
-
-          previousLimit: currentLimit,
-
-          requestedLimit,
         }
       );
     } catch (rollbackError) {
-      /*
-       * Jika rollback juga gagal,
-       * catat kedua error untuk investigasi.
-       */
-
       console.error(
-        "[Channel Limit Approval] Rollback failed.",
+        "[Channel Limit Approval] Grant rollback failed.",
         {
           saveError:
             saveError.message,
@@ -787,20 +834,34 @@ const approveRequest = ({
           rollbackError:
             rollbackError.message,
 
+          grantId: grant.id,
+
+          requestId: request.id,
+
           userId: user.id,
-
-          previousLimit: currentLimit,
-
-          requestedLimit,
         }
       );
 
       throw new Error(
-        "Approval failed and user channel limit rollback also failed. Manual data verification is required."
+        "Approval failed and grant rollback also failed. Manual data verification is required."
       );
     }
 
     throw saveError;
+  }
+
+  /* =======================================================
+     GRANT DESCRIPTION
+     ======================================================= */
+
+  let durationDescription;
+
+  if (grant.duration === "unlimited") {
+    durationDescription =
+      "without expiration";
+  } else {
+    durationDescription =
+      `for ${grant.durationDays} days`;
   }
 
   /* =======================================================
@@ -816,15 +877,35 @@ const approveRequest = ({
 
     description:
       `Your channel limit request has been approved. ` +
-      `Your channel limit has been increased from ` +
-      `${currentLimit} to ${requestedLimit} channels.`,
+      `${additionalChannels} additional channels have been granted ` +
+      `${durationDescription}. Your effective channel limit is now ` +
+      `${requestedLimit} channels.`,
 
     metadata: {
       requestId: request.id,
 
-      previousLimit: currentLimit,
+      grantId: grant.id,
 
-      newLimit: requestedLimit,
+      baseLimit:
+        channelLimitGrantService
+          .getUserBaseLimit(user.id),
+
+      previousEffectiveLimit:
+        currentLimit,
+
+      additionalChannels,
+
+      newEffectiveLimit:
+        requestedLimit,
+
+      grantDuration:
+        grant.duration,
+
+      grantDurationDays:
+        grant.durationDays,
+
+      grantExpiresAt:
+        grant.expiresAt,
 
       reviewedBy:
         adminUser.id ||
@@ -852,23 +933,64 @@ const approveRequest = ({
 
     description:
       `Your channel limit request has been approved. ` +
-      `Your channel limit is now ${requestedLimit} channels.`,
+      `${additionalChannels} additional channels are available ` +
+      `${durationDescription}. Your effective limit is now ` +
+      `${requestedLimit} channels.`,
 
     metadata: {
       requestId: request.id,
 
-      previousLimit: currentLimit,
+      grantId: grant.id,
 
-      newLimit: requestedLimit,
+      previousEffectiveLimit:
+        currentLimit,
+
+      additionalChannels,
+
+      newEffectiveLimit:
+        requestedLimit,
+
+      grantDuration:
+        grant.duration,
+
+      grantDurationDays:
+        grant.durationDays,
+
+      grantExpiresAt:
+        grant.expiresAt,
 
       status: "approved",
     },
   });
 
+  /* =======================================================
+     RETURN RESULT
+     ======================================================= */
+
   return {
     request: approvedRequest,
 
-    user: updatedUser,
+    grant,
+
+    user: {
+      id: user.id,
+
+      name: user.name,
+
+      email: user.email,
+
+      baseLimit:
+        channelLimitGrantService
+          .getUserBaseLimit(user.id),
+
+      additionalChannels:
+        channelLimitGrantService
+          .getUserAdditionalChannels(user.id),
+
+      effectiveLimit:
+        channelLimitGrantService
+          .getEffectiveChannelLimit(user.id),
+    },
   };
 };
 

@@ -2,7 +2,7 @@
    YOUTUBE LIVE CONTROLLER
    ========================================================= */
 
-const youtubeLiveService = require("../services/youtubeLiveService");
+const youtubeLiveService = require("../services/youtubeliveservice");
 const destinationService = require("../services/destinationService");
 
 /* =========================================================
@@ -140,7 +140,7 @@ const createLiveConfiguration = async (req, res) => {
         {
             name: title.trim(),
             platform: "youtube",
-            status: "pending",
+            status: "connected",
             streamUrl:
                 configuration.rtmp.serverUrl,
             streamKey:

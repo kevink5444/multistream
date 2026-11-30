@@ -22,7 +22,14 @@ function getAllForwarderStatuses(req, res) {
       stoppedAt: forwarder.stoppedAt,
       updatedAt: forwarder.updatedAt,
 
-      lastError: forwarder.lastError,
+      // Sanitasi tambahan untuk error yang dikirim ke frontend
+      lastError: forwarder.lastError
+        ? String(forwarder.lastError).replace(
+            /(?:rtmp|rtmps|srt|https?):\/\/[^\s"'<>]+/gi,
+            "[STREAM_URL_REDACTED]"
+          )
+        : null,
+
       exitCode: forwarder.exitCode,
       signal: forwarder.signal,
     }));

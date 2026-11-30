@@ -1,4 +1,3 @@
-
 /* =========================================================
    DESTINATION SERVICE
    ========================================================= */
@@ -13,12 +12,34 @@ const path = require("path");
 const dataPath = path.join(__dirname, "../data/destinations.json");
 
 /* =========================================================
+   SUPPORTED PLATFORMS
+   ========================================================= */
+
+const SUPPORTED_PLATFORMS = [
+  "youtube",
+  "facebook",
+  "instagram",
+  "tiktok",
+  "custom",
+];
+
+const ALLOWED_STATUSES = [
+  "connected",
+  "pending",
+  "disabled",
+];
+
+/* =========================================================
    READ DESTINATIONS
    ========================================================= */
 
 const readDestinations = () => {
   if (!fs.existsSync(dataPath)) {
-    fs.writeFileSync(dataPath, JSON.stringify([], null, 2), "utf8");
+    fs.writeFileSync(
+      dataPath,
+      JSON.stringify([], null, 2),
+      "utf8"
+    );
   }
 
   const data = fs.readFileSync(dataPath, "utf8");
@@ -55,6 +76,63 @@ const getUserId = (user) => {
   return user?.id ?? user?._id ?? null;
 };
 
+const normalizeString = (value, fallback = "") => {
+  if (typeof value !== "string") {
+    return fallback;
+  }
+
+  return value.trim();
+};
+
+/* =========================================================
+   PLATFORM VALIDATION
+   ========================================================= */
+
+const normalizePlatform = (value) => {
+  return normalizeString(value).toLowerCase();
+};
+
+const isSupportedPlatform = (platform) => {
+  return SUPPORTED_PLATFORMS.includes(
+    normalizePlatform(platform)
+  );
+};
+
+/* =========================================================
+   STATUS VALIDATION
+   ========================================================= */
+
+const normalizeStatus = (value, fallback = "pending") => {
+  const status = normalizeString(value).toLowerCase();
+
+  if (ALLOWED_STATUSES.includes(status)) {
+    return status;
+  }
+
+  return fallback;
+};
+
+/* =========================================================
+   RTMP URL VALIDATION
+   ========================================================= */
+
+const isValidRtmpUrl = (value) => {
+  if (!value) {
+    return false;
+  }
+
+  try {
+    const url = new URL(value);
+
+    return (
+      ["rtmp:", "rtmps:"].includes(url.protocol) &&
+      Boolean(url.hostname)
+    );
+  } catch {
+    return false;
+  }
+};
+
 /* =========================================================
    GET ALL DESTINATIONS
    ========================================================= */
@@ -62,7 +140,6 @@ const getUserId = (user) => {
 const getAllDestinations = (user) => {
   const destinations = readDestinations();
 
-  // Admin dapat melihat semua destination
   if (isAdmin(user)) {
     return destinations;
   }
@@ -73,7 +150,6 @@ const getAllDestinations = (user) => {
     throw new Error("Authentication required.");
   }
 
-  // User hanya dapat melihat destination miliknya
   return destinations.filter(
     (destination) =>
       String(destination.userId) === String(userId)
@@ -88,21 +164,19 @@ const getDestinationById = (id, user) => {
   const destinations = readDestinations();
 
   const destination = destinations.find(
-    (item) => item.id === Number(id)
+    (item) => String(item.id) === String(id)
   );
 
   if (!destination) {
     return null;
   }
 
-  // Admin dapat mengakses semua destination
   if (isAdmin(user)) {
     return destination;
   }
 
   const userId = getUserId(user);
 
-  // User hanya boleh mengakses destination miliknya
   if (
     !userId ||
     String(destination.userId) !== String(userId)
@@ -126,25 +200,72 @@ const createDestination = (data, user) => {
     throw new Error("Authentication required.");
   }
 
+  const cleanName = normalizeString(data.name);
+  const cleanPlatform = normalizePlatform(data.platform);
+  const cleanStreamKey = normalizeString(data.streamKey);
+  const cleanStreamUrl = normalizeString(data.streamUrl).replace(
+    /\/+$/,
+    ""
+  );
+
+  /* NAME VALIDATION */
+
+  if (!cleanName) {
+    throw new Error("Destination name is required.");
+  }
+
+  /* PLATFORM VALIDATION */
+
+  if (!isSupportedPlatform(cleanPlatform)) {
+    throw new Error(
+      `Unsupported platform: ${cleanPlatform}`
+    );
+  }
+
+  /* STREAM URL VALIDATION */
+
+  if (cleanStreamUrl && !isValidRtmpUrl(cleanStreamUrl)) {
+    throw new Error(
+      "Invalid RTMP or RTMPS server URL."
+    );
+  }
+
+  /* STATUS */
+
+  const rawStatus = normalizeStatus(
+    data.status,
+    "pending"
+  );
+
+  const hasStreamConfiguration =
+    Boolean(cleanStreamUrl && cleanStreamKey);
+
+  const finalStatus =
+    rawStatus === "connected" && !hasStreamConfiguration
+      ? "pending"
+      : rawStatus;
+
+  /* ID GENERATION */
+
+  const nextId =
+    destinations.length > 0
+      ? Math.max(
+          ...destinations.map((destination) =>
+            Number(destination.id) || 0
+          )
+        ) + 1
+      : 1;
+
+  /* CREATE */
+
   const newDestination = {
-    id:
-      destinations.length > 0
-        ? Math.max(
-            ...destinations.map((destination) =>
-              Number(destination.id) || 0
-            )
-          ) + 1
-        : 1,
-
-    // Ownership berasal dari session backend
+    id: nextId,
     userId,
-
-    name: data.name,
-    platform: data.platform,
-    status: data.status || "pending",
-    streamKey: data.streamKey || "",
-    streamUrl: data.streamUrl || "",
-
+    name: cleanName,
+    platform: cleanPlatform,
+    status: finalStatus,
+    streamKey: cleanStreamKey,
+    streamUrl: cleanStreamUrl,
     createdAt: new Date().toISOString(),
   };
 
@@ -163,7 +284,8 @@ const updateDestination = (id, data, user) => {
   const destinations = readDestinations();
 
   const destinationIndex = destinations.findIndex(
-    (destination) => destination.id === Number(id)
+    (destination) =>
+      String(destination.id) === String(id)
   );
 
   if (destinationIndex === -1) {
@@ -173,7 +295,8 @@ const updateDestination = (id, data, user) => {
   const existingDestination =
     destinations[destinationIndex];
 
-  // User tidak boleh mengubah destination milik orang lain
+  /* OWNERSHIP VALIDATION */
+
   if (!isAdmin(user)) {
     const userId = getUserId(user);
 
@@ -185,35 +308,171 @@ const updateDestination = (id, data, user) => {
     }
   }
 
-  // Hanya field yang diperbolehkan
-  const allowedFields = [
-    "name",
-    "platform",
-    "status",
-    "streamKey",
-    "streamUrl",
-  ];
-
   const sanitizedData = {};
 
-  allowedFields.forEach((field) => {
-    if (Object.prototype.hasOwnProperty.call(data, field)) {
-      sanitizedData[field] = data[field];
+  /* NAME */
+
+  if (
+    Object.prototype.hasOwnProperty.call(data, "name")
+  ) {
+    const cleanName = normalizeString(data.name);
+
+    if (!cleanName) {
+      throw new Error("Destination name is required.");
     }
-  });
+
+    sanitizedData.name = cleanName;
+  }
+
+  /* PLATFORM */
+
+  if (
+    Object.prototype.hasOwnProperty.call(data, "platform")
+  ) {
+    const cleanPlatform = normalizePlatform(data.platform);
+
+    if (!isSupportedPlatform(cleanPlatform)) {
+      throw new Error(
+        `Unsupported platform: ${cleanPlatform}`
+      );
+    }
+
+    sanitizedData.platform = cleanPlatform;
+  }
+
+  /* STATUS */
+
+  if (
+    Object.prototype.hasOwnProperty.call(data, "status")
+  ) {
+    sanitizedData.status = normalizeStatus(
+      data.status,
+      existingDestination.status || "pending"
+    );
+  }
+
+  /* STREAM KEY */
+
+  if (
+    Object.prototype.hasOwnProperty.call(data, "streamKey")
+  ) {
+    sanitizedData.streamKey = normalizeString(
+      data.streamKey
+    );
+  }
+
+  /* STREAM URL */
+
+  if (
+    Object.prototype.hasOwnProperty.call(data, "streamUrl")
+  ) {
+    const cleanStreamUrl = normalizeString(
+      data.streamUrl
+    ).replace(/\/+$/, "");
+
+    if (
+      cleanStreamUrl &&
+      !isValidRtmpUrl(cleanStreamUrl)
+    ) {
+      throw new Error(
+        "Invalid RTMP or RTMPS server URL."
+      );
+    }
+
+    sanitizedData.streamUrl = cleanStreamUrl;
+  }
+
+  /* FINAL CONFIGURATION CHECK */
+
+  const finalStreamKey =
+    sanitizedData.streamKey ??
+    existingDestination.streamKey ??
+    "";
+
+  const finalStreamUrl =
+    sanitizedData.streamUrl ??
+    existingDestination.streamUrl ??
+    "";
+
+  const finalStatus =
+    sanitizedData.status ??
+    existingDestination.status ??
+    "pending";
+
+  if (
+    finalStatus === "connected" &&
+    (!finalStreamKey || !finalStreamUrl)
+  ) {
+    sanitizedData.status = "pending";
+  }
+
+  /* UPDATE */
 
   destinations[destinationIndex] = {
     ...existingDestination,
     ...sanitizedData,
-
-    // ID dan owner tidak boleh diubah melalui request
     id: existingDestination.id,
     userId: existingDestination.userId,
+    updatedAt: new Date().toISOString(),
   };
 
   saveDestinations(destinations);
 
   return destinations[destinationIndex];
+};
+
+/* =========================================================
+   DISABLE PREVIOUS CONNECTED DESTINATIONS FOR USER
+   ========================================================= */
+
+const disablePreviousDestinations = (
+  userId,
+  excludeId = null
+) => {
+  if (!userId) {
+    return 0;
+  }
+
+  const destinations = readDestinations();
+
+  let updatedCount = 0;
+
+  const updatedDestinations = destinations.map(
+    (destination) => {
+      const isSameOwner =
+        String(destination.userId) === String(userId);
+
+      const isExcluded =
+        excludeId !== null &&
+        String(destination.id) === String(excludeId);
+
+      const isCurrentlyConnected =
+        String(destination.status || "").toLowerCase() ===
+        "connected";
+
+      if (
+        isSameOwner &&
+        !isExcluded &&
+        isCurrentlyConnected
+      ) {
+        updatedCount += 1;
+
+        return {
+          ...destination,
+          status: "disabled",
+          updatedAt: new Date().toISOString(),
+        };
+      }
+
+      return destination;
+    }
+  );
+
+  if (updatedCount > 0) {
+    saveDestinations(updatedDestinations);
+  }
+
+  return updatedCount;
 };
 
 /* =========================================================
@@ -224,17 +483,18 @@ const deleteDestination = (id, user) => {
   const destinations = readDestinations();
 
   const destinationIndex = destinations.findIndex(
-    (destination) => destination.id === Number(id)
+    (destination) =>
+      String(destination.id) === String(id)
   );
 
   if (destinationIndex === -1) {
     return null;
   }
 
-  const destination =
-    destinations[destinationIndex];
+  const destination = destinations[destinationIndex];
 
-  // User tidak boleh menghapus destination milik orang lain
+  /* OWNERSHIP VALIDATION */
+
   if (!isAdmin(user)) {
     const userId = getUserId(user);
 
@@ -264,5 +524,6 @@ module.exports = {
   getDestinationById,
   createDestination,
   updateDestination,
+  disablePreviousDestinations,
   deleteDestination,
 };

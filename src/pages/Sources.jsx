@@ -18,7 +18,6 @@ import {
   Play,
   Square,
   RefreshCw,
-  Copy,
 } from "lucide-react";
 
   // =====================================================
@@ -52,16 +51,6 @@ import {
       );
     }
   }
-
-async function copyToClipboard(text, label = "Text") {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch (error) {
-    console.error(`[Sources] Failed to copy ${label}:`, error);
-    return false;
-  }
-}
 /* =========================================================
    SOURCE TYPES
 ========================================================= */
@@ -255,11 +244,15 @@ function SourceCard({
 function AddSourceModal({ onClose, onAdd }) {
   const [sourceType, setSourceType] = useState("camera");
   const [sourceName, setSourceName] = useState("");
+  const [submitError, setSubmitError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const config = sourceTypes[sourceType];
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setSubmitError("");
+    setIsSubmitting(true);
 
     const newSource = {
       id: Date.now(),
@@ -274,9 +267,14 @@ function AddSourceModal({ onClose, onAdd }) {
       settings: {},
     };
 
-    onAdd(newSource)
-      .then(() => onClose())
-      .catch((error) => console.error("Failed to add source:", error));
+    try {
+      await onAdd(newSource);
+      onClose();
+    } catch (error) {
+      setSubmitError(error.message || "Failed to add source.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -346,6 +344,14 @@ function AddSourceModal({ onClose, onAdd }) {
             </p>
           </div>
 
+          {submitError && (
+            <div className="rounded-lg border border-red-500/10 bg-red-500/5 p-3">
+              <p className="text-xs leading-relaxed text-red-400">
+                {submitError}
+              </p>
+            </div>
+          )}
+
           <div className="flex gap-2 pt-2">
 
             <button
@@ -358,10 +364,15 @@ function AddSourceModal({ onClose, onAdd }) {
 
             <button
               type="submit"
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-xs font-medium text-white transition hover:bg-violet-500"
+              disabled={isSubmitting}
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-xs font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <Plus size={14} />
-              Add Source
+              {isSubmitting ? (
+                <RefreshCw size={14} className="animate-spin" />
+              ) : (
+                <Plus size={14} />
+              )}
+              {isSubmitting ? "Creating..." : "Add Source"}
             </button>
 
           </div>
@@ -400,27 +411,6 @@ function SourceSettingsModal({
   const [error, setError] = useState("");
   const [loadingDevices, setLoadingDevices] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
-  const [copiedField, setCopiedField] = useState("");
-
-  const inputStreamKey = source.inputStreamKey || "";
-  const rtmpServerUrl = `rtmp://${window.location.hostname}:1935/live`;
-
-  async function handleCopy(value, label) {
-    if (!value) {
-      setError(`${label} is not available.`);
-      return;
-    }
-
-    const success = await copyToClipboard(value, label);
-
-    if (success) {
-      setCopiedField(label);
-      window.setTimeout(() => setCopiedField(""), 2000);
-    } else {
-      setError(`Failed to copy ${label}.`);
-    }
-  }
-
 
   const videoRef = useRef(null);
   const audioRef = useRef(null);
@@ -493,7 +483,7 @@ function SourceSettingsModal({
             ? devices.find((device) => device.deviceId === deviceId)?.label || "Selected device"
             : source.type === "video"
               ? file?.name || source.settings?.fileName || "No video selected"
-              : "RTMP Input",
+              : rtmpUrl || "RTMP Input",
       });
 
       setSaveMessage("Settings saved successfully.");
@@ -799,100 +789,32 @@ function SourceSettingsModal({
             </>
           )}
 
-          {/* RTMP INPUT */}
+          {/* RTMP */}
           {source.type === "rtmp" && (
-            <div className="space-y-4">
+            <>
               <div>
                 <label className="mb-2 block text-xs font-medium text-slate-400">
-                  RTMP Server URL
+                  RTMP Input URL
                 </label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={rtmpServerUrl}
-                    readOnly
-                    className="min-w-0 flex-1 rounded-lg border border-white/10 bg-[#1c1c27] px-3 py-2.5 text-sm text-white outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(rtmpServerUrl, "Server URL")}
-                    className="flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-xs font-medium text-slate-300 transition hover:bg-white/[0.07]"
-                  >
-                    {copiedField === "Server URL" ? (
-                      <CheckCircle2 size={14} className="text-emerald-400" />
-                    ) : (
-                      <Copy size={14} />
-                    )}
-                    {copiedField === "Server URL" ? "Copied" : "Copy"}
-                  </button>
-                </div>
+
+                <input
+                  type="text"
+                  value={rtmpUrl}
+                  onChange={(event) => setRtmpUrl(event.target.value)}
+                  placeholder="rtmp://localhost:1935/live/stream"
+                  className="w-full rounded-lg border border-white/10 bg-[#1c1c27] px-3 py-2.5 text-sm text-white outline-none placeholder:text-slate-600 focus:border-violet-500/50"
+                />
               </div>
 
-              <div>
-                <label className="mb-2 block text-xs font-medium text-slate-400">
-                  Input Stream Key
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={inputStreamKey}
-                    readOnly
-                    placeholder="Stream key is not available"
-                    className="min-w-0 flex-1 rounded-lg border border-white/10 bg-[#1c1c27] px-3 py-2.5 font-mono text-xs text-white outline-none"
-                  />
-                  <button
-                    type="button"
-                    disabled={!inputStreamKey}
-                    onClick={() => handleCopy(inputStreamKey, "Stream Key")}
-                    className="flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-xs font-medium text-slate-300 transition hover:bg-white/[0.07] disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    {copiedField === "Stream Key" ? (
-                      <CheckCircle2 size={14} className="text-emerald-400" />
-                    ) : (
-                      <Copy size={14} />
-                    )}
-                    {copiedField === "Stream Key" ? "Copied" : "Copy"}
-                  </button>
-                </div>
-              </div>
-
-              <div className="rounded-lg border border-rose-500/10 bg-rose-500/5 p-4">
-                <div className="flex items-center gap-2">
-                  <Radio size={16} className="text-rose-400" />
-                  <h3 className="text-sm font-medium text-white">
-                    RTMP Connection
-                  </h3>
-                </div>
-                <div className="mt-3 space-y-2 text-xs leading-relaxed text-slate-400">
-                  <p>Configure your streaming software using the Server URL and Stream Key above.</p>
-                  <div className="rounded-md bg-black/20 p-3">
-                    <p className="font-medium text-slate-300">OBS Studio Configuration</p>
-                    <ol className="mt-2 list-decimal space-y-1.5 pl-4">
-                      <li>Open OBS Studio.</li>
-                      <li>Go to Settings → Stream.</li>
-                      <li>Select Custom as the service.</li>
-                      <li>Paste the RTMP Server URL.</li>
-                      <li>Paste the Input Stream Key.</li>
-                      <li>Click Apply and start streaming.</li>
-                    </ol>
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-lg border border-amber-500/10 bg-amber-500/5 p-3">
-                <p className="text-xs leading-relaxed text-amber-400">
-                  Keep your Input Stream Key private. Anyone with this key may be able to publish a stream to this source.
+              <div className="rounded-lg border border-rose-500/10 bg-rose-500/5 p-3">
+                <p className="text-xs leading-relaxed text-slate-400">
+                  The RTMP server currently accepts incoming streams
+                  through the backend. This field stores the input
+                  configuration, but automatic stream detection and
+                  media preview have not been connected yet.
                 </p>
               </div>
-
-              {!inputStreamKey && (
-                <div className="rounded-lg border border-amber-500/10 bg-amber-500/5 p-3">
-                  <p className="text-xs text-amber-400">
-                    Stream Key has not been returned by the backend. Refresh the source list or check sourceService.js.
-                  </p>
-                </div>
-              )}
-            </div>
+            </>
           )}
 
           {loadingDevices && (
@@ -926,26 +848,24 @@ function SourceSettingsModal({
               Save Settings
             </button>
 
-            {source.type !== "rtmp" && (
-              source.status === "active" ? (
-                <button
-                  type="button"
-                  onClick={handleStopPreview}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-xs font-medium text-white transition hover:bg-red-500"
-                >
-                  <Square size={14} />
-                  Stop
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handlePreview}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-xs font-medium text-white transition hover:bg-violet-500"
-                >
-                  <Play size={14} />
-                  Start Preview
-                </button>
-              )
+            {source.status === "active" ? (
+              <button
+                type="button"
+                onClick={handleStopPreview}
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-xs font-medium text-white transition hover:bg-red-500"
+              >
+                <Square size={14} />
+                Stop
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handlePreview}
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-xs font-medium text-white transition hover:bg-violet-500"
+              >
+                <Play size={14} />
+                Start Preview
+              </button>
             )}
 
           </div>
@@ -968,6 +888,10 @@ function Sources() {
   const [loadingSources, setLoadingSources] = useState(true);
   const [sourcesError, setSourcesError] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const [channelLimitStatus, setChannelLimitStatus] = useState(null);
+  const [loadingChannelLimit, setLoadingChannelLimit] = useState(true);
+  const [channelLimitError, setChannelLimitError] = useState("");
 
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [selectedSource, setSelectedSource] = useState(null);
@@ -1006,8 +930,39 @@ function Sources() {
     }
   }
 
+  /* =====================================================
+     LOAD CHANNEL LIMIT STATUS
+  ===================================================== */
+
+  async function loadChannelLimitStatus() {
+    try {
+      setLoadingChannelLimit(true);
+      setChannelLimitError("");
+
+      const response = await api.getChannelLimitStatus();
+
+      if (!response?.success || !response?.data) {
+        throw new Error(
+          response?.message || "Failed to load channel limit information."
+        );
+      }
+
+      setChannelLimitStatus(response.data);
+      return response.data;
+    } catch (error) {
+      console.error("[Sources] Failed to load channel limit:", error);
+      setChannelLimitError(
+        error.message || "Failed to load channel limit information."
+      );
+      return null;
+    } finally {
+      setLoadingChannelLimit(false);
+    }
+  }
+
   useEffect(() => {
     loadSources();
+    loadChannelLimitStatus();
   }, []);
   const activeSources = sources.filter(
     (source) => source.status === "active"
@@ -1016,6 +971,37 @@ function Sources() {
   const inactiveSources = sources.filter(
     (source) => source.status !== "active"
   );
+
+  /* =====================================================
+     CHANNEL CAPACITY CALCULATIONS
+  ===================================================== */
+
+  const sourceCount = sources.length;
+  const isUnlimited =
+    channelLimitStatus?.unlimited === true ||
+    (channelLimitStatus &&
+      channelLimitStatus.baseLimit === null &&
+      channelLimitStatus.currentLimit === null &&
+      channelLimitStatus.effectiveLimit === null);
+  const baseLimit = channelLimitStatus?.baseLimit ?? channelLimitStatus?.currentLimit ?? null;
+  const additionalChannels = Number(channelLimitStatus?.additionalChannels ?? 0);
+  const effectiveLimit = channelLimitStatus?.effectiveLimit ?? channelLimitStatus?.currentLimit ?? null;
+  const hasChannelLimit =
+    !isUnlimited &&
+    effectiveLimit !== null &&
+    effectiveLimit !== undefined &&
+    Number.isInteger(Number(effectiveLimit)) &&
+    Number(effectiveLimit) > 0;
+  const remainingChannels = hasChannelLimit
+    ? Math.max(Number(effectiveLimit) - sourceCount, 0)
+    : null;
+  const isChannelLimitReached = hasChannelLimit && sourceCount >= Number(effectiveLimit);
+  const channelUsagePercentage = hasChannelLimit && Number(effectiveLimit) > 0
+    ? Math.min((sourceCount / Number(effectiveLimit)) * 100, 100)
+    : 0;
+  // If status loading fails, allow the UI action; backend remains authoritative.
+  const canAddSource = !loadingChannelLimit &&
+    (channelLimitError || isUnlimited || !isChannelLimitReached);
 
   const filteredSources = sources.filter((source) =>
     `${source.name} ${source.type} ${source.device}`
@@ -1045,6 +1031,7 @@ function Sources() {
         wasActive: false,
       };
       setSources((previous) => [...previous, createdSource]);
+      await loadChannelLimitStatus();
 
       logSourceActivity({
         type: "success",
@@ -1056,6 +1043,7 @@ function Sources() {
       return createdSource;
     } catch (error) {
       console.error("[Sources] Create failed:", error);
+      await loadChannelLimitStatus();
       setSourcesError(error.message || "Failed to create source.");
       throw error;
     }
@@ -1595,11 +1583,13 @@ useEffect(() => {
 
         <button
           type="button"
+          disabled={!canAddSource}
+          title={isChannelLimitReached ? "Channel capacity reached" : undefined}
           onClick={() => setAddModalOpen(true)}
-          className="flex items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-violet-500"
+          className="flex items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-violet-600"
         >
           <Plus size={16} />
-          Add Source
+          {loadingChannelLimit ? "Checking Limit..." : isChannelLimitReached ? "Channel Limit Reached" : "Add Source"}
         </button>
 
       </div>
@@ -1629,6 +1619,51 @@ useEffect(() => {
           Browser Input Manager
         </span>
 
+      </div>
+
+      {/* Channel Capacity */}
+      <div className="rounded-2xl border border-white/5 bg-[#111118] p-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h2 className="text-sm font-semibold text-white">Channel Capacity</h2>
+            <p className="mt-1 text-xs text-slate-500">Monitor your available source capacity.</p>
+          </div>
+          {loadingChannelLimit ? (
+            <span className="flex items-center gap-2 text-xs text-slate-400"><RefreshCw size={13} className="animate-spin" />Loading limit...</span>
+          ) : channelLimitError ? (
+            <span className="rounded-lg border border-amber-500/10 bg-amber-500/5 px-3 py-1.5 text-xs text-amber-400">Limit information unavailable</span>
+          ) : isUnlimited ? (
+            <span className="rounded-lg border border-emerald-500/10 bg-emerald-500/5 px-3 py-1.5 text-xs text-emerald-400">Unlimited Capacity</span>
+          ) : isChannelLimitReached ? (
+            <span className="rounded-lg border border-amber-500/10 bg-amber-500/5 px-3 py-1.5 text-xs text-amber-400">Capacity Reached</span>
+          ) : (
+            <span className="rounded-lg border border-emerald-500/10 bg-emerald-500/5 px-3 py-1.5 text-xs text-emerald-400">Capacity Available</span>
+          )}
+        </div>
+
+        {channelLimitError ? (
+          <div className="mt-4 rounded-lg border border-amber-500/10 bg-amber-500/5 p-3">
+            <p className="text-xs text-amber-400">{channelLimitError}</p>
+            <button type="button" onClick={loadChannelLimitStatus} className="mt-2 flex items-center gap-2 text-xs text-violet-400 hover:text-violet-300"><RefreshCw size={13} />Retry</button>
+          </div>
+        ) : loadingChannelLimit ? (
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {[1, 2, 3].map((item) => <div key={item} className="h-20 animate-pulse rounded-xl border border-white/5 bg-white/[0.02]" />)}
+          </div>
+        ) : (
+          <>
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-white/5 bg-[#15151e] p-4"><p className="text-xs text-slate-500">Base Limit</p><p className="mt-2 text-2xl font-semibold text-white">{isUnlimited ? "∞" : baseLimit ?? "—"}</p><p className="mt-1 text-xs text-slate-500">Default account capacity</p></div>
+              <div className="rounded-xl border border-white/5 bg-[#15151e] p-4"><p className="text-xs text-slate-500">Additional Channels</p><p className="mt-2 text-2xl font-semibold text-emerald-400">{isUnlimited ? "∞" : `+${additionalChannels}`}</p><p className="mt-1 text-xs text-slate-500">Active channel grants</p></div>
+              <div className="rounded-xl border border-white/5 bg-[#15151e] p-4"><p className="text-xs text-slate-500">Effective Limit</p><p className="mt-2 text-2xl font-semibold text-violet-400">{isUnlimited ? "∞" : effectiveLimit ?? "—"}</p><p className="mt-1 text-xs text-slate-500">Total available capacity</p></div>
+            </div>
+            <div className="mt-5">
+              <div className="mb-2 flex items-center justify-between gap-3"><span className="text-xs text-slate-400">Sources Used</span><span className="text-xs font-medium text-white">{sourceCount} / {isUnlimited ? "∞" : effectiveLimit ?? "—"}</span></div>
+              <div className="h-2 overflow-hidden rounded-full bg-white/5"><div className={`h-full rounded-full transition-all duration-500 ${isChannelLimitReached ? "bg-amber-500" : "bg-violet-500"}`} style={{ width: isUnlimited ? "0%" : `${channelUsagePercentage}%` }} /></div>
+              <p className="mt-2 text-xs text-slate-500">{isUnlimited ? "Your account has unlimited source capacity." : !hasChannelLimit ? "Channel limit data is not available." : isChannelLimitReached ? "You have reached your channel capacity." : `${remainingChannels} ${remainingChannels === 1 ? "channel" : "channels"} remaining.`}</p>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Statistics */}
@@ -1738,8 +1773,9 @@ useEffect(() => {
               <button
                 key={type}
                 type="button"
+                disabled={!canAddSource}
                 onClick={() => setAddModalOpen(true)}
-                className="flex flex-col items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-4 text-center transition hover:border-violet-500/20 hover:bg-violet-500/5"
+                className="flex flex-col items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-4 text-center transition hover:border-violet-500/20 hover:bg-violet-500/5 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${config.background}`}>
                   <Icon size={20} className={config.color} />
@@ -1837,8 +1873,9 @@ useEffect(() => {
             {sources.length === 0 && (
               <button
                 type="button"
+                disabled={!canAddSource}
                 onClick={() => setAddModalOpen(true)}
-                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-violet-500"
+                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Plus size={14} />
                 Add Source

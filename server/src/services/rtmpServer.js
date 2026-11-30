@@ -1,5 +1,6 @@
 /* =========================================================
    MULTISTREAM RTMP SERVER
+   Compatible with Node Media Server 4.4.6
    ========================================================= */
 
 const NodeMediaServer = require("node-media-server");
@@ -14,7 +15,7 @@ const sourceService = require("./sourceService");
 
 /* =========================================================
    RTMP SERVER CONFIGURATION
-   ========================================================= */
+========================================================= */
 
 const config = {
   rtmp: {
@@ -24,6 +25,7 @@ const config = {
     ping: 30,
     ping_timeout: 60,
   },
+
   logType: 3,
 };
 
@@ -31,70 +33,364 @@ const nms = new NodeMediaServer(config);
 
 /* =========================================================
    SUPPORTED PLATFORMS
-   ========================================================= */
+========================================================= */
 
 const SUPPORTED_PLATFORMS = [
   "youtube",
   "facebook",
   "instagram",
+  "tiktok",
+  "custom",
 ];
 
 /* =========================================================
    STREAM TRACKING
-   ========================================================= */
+========================================================= */
 
-// Prevent the same publisher session from being processed twice.
 const processedStreams = new Set();
-
-// Only sessions validated in prePublish may continue to postPublish.
-// Map: sessionId -> authenticated Source object
 const authorizedStreams = new Map();
+const rejectedSessions = new Set();
+const activeSourceSessions = new Map();
 
 /* =========================================================
-   HELPERS
-   ========================================================= */
+   HELPER FUNCTIONS
+========================================================= */
 
-/**
- * Extract the incoming key from an RTMP stream path.
- *
- * Expected path:
- * /live/ms_live_<random-key>
- */
+/* =========================================================
+   GET SESSION ID
+========================================================= */
+
+const getSessionId = (sessionOrId) => {
+  if (
+    sessionOrId &&
+    typeof sessionOrId === "object"
+  ) {
+    return sessionOrId.id
+      ? String(sessionOrId.id)
+      : null;
+  }
+
+  if (
+    sessionOrId !== undefined &&
+    sessionOrId !== null
+  ) {
+    return String(sessionOrId);
+  }
+
+  return null;
+};
+
+/* =========================================================
+   GET STREAM PATH
+========================================================= */
+
+const getStreamPath = (session) => {
+  if (
+    session &&
+    typeof session === "object" &&
+    typeof session.streamPath === "string"
+  ) {
+    return session.streamPath;
+  }
+
+  return null;
+};
+
+/* =========================================================
+   EXTRACT STREAM KEY
+========================================================= */
+
 const extractStreamKey = (streamPath) => {
   if (typeof streamPath !== "string") {
     return null;
   }
 
-  const parts = streamPath.split("/").filter(Boolean);
+  const parts = streamPath
+    .split("/")
+    .filter(Boolean);
 
-  // Require the configured RTMP application and one stream name.
-  if (parts.length !== 2 || parts[0] !== "live") {
+  if (
+    parts.length !== 2 ||
+    parts[0] !== "live"
+  ) {
     return null;
   }
 
   return parts[1] || null;
 };
 
-/**
- * Reject an RTMP publishing session safely.
- */
-const rejectSession = (sessionId, reason) => {
-  const session = nms.getSession(sessionId);
+/* =========================================================
+   SANITIZE STREAM PATH
+========================================================= */
 
-  console.warn(`[RTMP] Publish rejected: ${reason}`);
+const sanitizeStreamPath = (streamPath) => {
+  if (typeof streamPath !== "string") {
+    return "Unknown";
+  }
 
-  if (session && typeof session.reject === "function") {
-    session.reject();
+  const parts = streamPath
+    .split("/")
+    .filter(Boolean);
+
+  if (
+    parts.length === 2 &&
+    parts[0] === "live"
+  ) {
+    return "/live/[STREAM_KEY_REDACTED]";
+  }
+
+  return streamPath;
+};
+
+/* =========================================================
+   SANITIZE URL FOR LOGS
+========================================================= */
+
+const sanitizeUrl = (value) => {
+  if (!value) {
+    return "[URL_REDACTED]";
+  }
+
+  return String(value).replace(
+    /(?:rtmp|rtmps|srt|https?):\/\/[^\s"'<>]+/gi,
+    "[STREAM_URL_REDACTED]"
+  );
+};
+
+/* =========================================================
+   GET SOURCE ID
+========================================================= */
+
+const getSourceId = (source) => {
+  return source?.id || source?._id || null;
+};
+
+/* =========================================================
+   UPDATE SOURCE RUNTIME STATUS
+========================================================= */
+
+const updateSourceRuntimeStatus = (
+  source,
+  status
+) => {
+  const sourceId = getSourceId(source);
+
+  if (
+    !sourceId ||
+    typeof sourceService.setSourceStatus !== "function"
+  ) {
+    return;
+  }
+
+  try {
+    sourceService.setSourceStatus(
+      sourceId,
+      status
+    );
+  } catch (error) {
+    console.error(
+      `[RTMP] Failed to update source status (${sourceId}):`,
+      error.message
+    );
   }
 };
 
-/**
- * Get only destinations owned by the Source owner.
- *
- * destinationService ownership filtering is reused here.
- */
+/* =========================================================
+   RELEASE SOURCE SESSION LOCK
+========================================================= */
+
+const releaseSourceSession = (
+  sourceId,
+  sessionId
+) => {
+  if (!sourceId || !sessionId) {
+    return;
+  }
+
+  const currentSession =
+    activeSourceSessions.get(sourceId);
+
+  if (
+    currentSession === String(sessionId)
+  ) {
+    activeSourceSessions.delete(sourceId);
+  }
+};
+
+/* =========================================================
+   CLEANUP SESSION
+========================================================= */
+
+const cleanupSession = (sessionId) => {
+  if (!sessionId) {
+    return;
+  }
+
+  const source =
+    authorizedStreams.get(sessionId);
+
+  const sourceId = source
+    ? getSourceId(source)
+    : null;
+
+  try {
+    stopForwardersByStream(sessionId);
+  } catch (error) {
+    console.error(
+      "[Forwarder] Cleanup failed:",
+      error.message
+    );
+  }
+
+  if (source) {
+    const currentSession =
+      activeSourceSessions.get(sourceId);
+
+    /*
+      Only mark source inactive if this session
+      still owns the source publishing lock.
+    */
+
+    if (
+      currentSession === sessionId ||
+      !currentSession
+    ) {
+      updateSourceRuntimeStatus(
+        source,
+        "inactive"
+      );
+    }
+  }
+
+  processedStreams.delete(sessionId);
+  authorizedStreams.delete(sessionId);
+  rejectedSessions.delete(sessionId);
+
+  releaseSourceSession(
+    sourceId,
+    sessionId
+  );
+};
+
+/* =========================================================
+   BIND SOCKET CLEANUP
+========================================================= */
+
+const bindSocketCleanup = (
+  session,
+  sessionId
+) => {
+  if (
+    !session?.socket ||
+    session.socket._multistreamCleanupBound
+  ) {
+    return;
+  }
+
+  session.socket._multistreamCleanupBound = true;
+
+  session.socket.on("close", () => {
+    console.log(
+      `[RTMP] Socket closed. Session: ${sessionId}`
+    );
+
+    cleanupSession(sessionId);
+  });
+
+  session.socket.on("error", (err) => {
+    console.warn(
+      `[RTMP] Session socket error (${sessionId}): ${err.message}`
+    );
+
+    cleanupSession(sessionId);
+  });
+};
+
+/* =========================================================
+   REJECT SESSION
+========================================================= */
+
+function rejectSession(
+  session,
+  reason = "Unauthorized publish"
+) {
+  const sessionId =
+    getSessionId(session);
+
+  if (!sessionId) {
+    console.error(
+      "[RTMP] Cannot reject invalid session"
+    );
+
+    return;
+  }
+
+  rejectedSessions.add(sessionId);
+
+  authorizedStreams.delete(sessionId);
+  processedStreams.delete(sessionId);
+
+  /*
+    Release any source lock belonging
+    to the rejected session.
+  */
+
+  for (
+    const [
+      sourceId,
+      lockedSessionId,
+    ] of activeSourceSessions.entries()
+  ) {
+    if (
+      lockedSessionId === sessionId
+    ) {
+      activeSourceSessions.delete(sourceId);
+    }
+  }
+
+  console.warn("------------------------------------");
+  console.warn("[RTMP] PUBLISH REJECTED");
+  console.warn(`Session ID: ${sessionId}`);
+  console.warn(`Reason: ${reason}`);
+  console.warn("------------------------------------");
+
+  try {
+    if (
+      session?.socket &&
+      !session.socket.destroyed
+    ) {
+      session.socket.end();
+      return;
+    }
+
+    if (
+      session &&
+      typeof session.close === "function"
+    ) {
+      session.close();
+      return;
+    }
+
+    console.warn(
+      "[RTMP] No socket or close method available"
+    );
+  } catch (error) {
+    console.error(
+      "[RTMP] Failed to close session:",
+      error.message
+    );
+  }
+}
+
+/* =========================================================
+   GET OWNER DESTINATIONS
+========================================================= */
+
 const getOwnerDestinations = (source) => {
-  if (!source || !source.userId) {
+  if (
+    !source ||
+    !source.userId
+  ) {
     return [];
   }
 
@@ -104,89 +400,352 @@ const getOwnerDestinations = (source) => {
 };
 
 /* =========================================================
-   RTMP CONNECTION
-   ========================================================= */
+   BUILD DESTINATION RTMP URL
+========================================================= */
+
+const buildDestinationUrl = (
+  streamUrl,
+  streamKey
+) => {
+  const cleanStreamUrl =
+    String(streamUrl || "").trim();
+
+  const cleanStreamKey =
+    String(streamKey || "").trim();
+
+  if (
+    !cleanStreamUrl ||
+    !cleanStreamKey
+  ) {
+    throw new Error(
+      "Destination URL or stream key is missing"
+    );
+  }
+
+  let parsedUrl;
+
+  try {
+    parsedUrl = new URL(cleanStreamUrl);
+  } catch {
+    throw new Error(
+      "Destination server URL is invalid"
+    );
+  }
+
+  const protocol =
+    parsedUrl.protocol.toLowerCase();
+
+  if (
+    protocol !== "rtmp:" &&
+    protocol !== "rtmps:"
+  ) {
+    throw new Error(
+      "Destination must use RTMP or RTMPS protocol"
+    );
+  }
+
+  if (!parsedUrl.hostname) {
+    throw new Error(
+      "Destination hostname is missing"
+    );
+  }
+
+  /*
+    Remove trailing slash from pathname.
+  */
+
+  let pathname =
+    parsedUrl.pathname.replace(/\/+$/, "");
+
+  /*
+    Prevent accidental duplicate stream key
+    when the supplied server URL already
+    contains the stream key at its end.
+  */
+
+  const encodedStreamKey =
+    encodeURIComponent(cleanStreamKey);
+
+  const decodedLastSegment = pathname
+    .split("/")
+    .filter(Boolean)
+    .pop();
+
+  if (
+    decodedLastSegment === cleanStreamKey
+  ) {
+    /*
+      Stream key is already included.
+      Keep existing path.
+    */
+  } else {
+    pathname =
+      `${pathname}/${encodedStreamKey}`;
+  }
+
+  parsedUrl.pathname = pathname || "/";
+
+  /*
+    Preserve query parameters.
+    Example:
+    rtmps://server/live?token=123
+
+    Becomes:
+    rtmps://server/live/streamkey?token=123
+  */
+
+  return parsedUrl.toString();
+};
+
+/* =========================================================
+   VALIDATE DESTINATION
+========================================================= */
+
+const validateDestination = (destination) => {
+  if (!destination) {
+    return {
+      valid: false,
+      reason: "Destination is missing",
+    };
+  }
+
+  const platform = String(
+    destination.platform || ""
+  )
+    .toLowerCase()
+    .trim();
+
+  if (
+    !SUPPORTED_PLATFORMS.includes(platform)
+  ) {
+    return {
+      valid: false,
+      reason: "Unsupported destination platform",
+    };
+  }
+
+  const status = String(
+    destination.status || ""
+  )
+    .toLowerCase()
+    .trim();
+
+  if (status !== "connected") {
+    return {
+      valid: false,
+      reason: "Destination is not enabled",
+    };
+  }
+
+  if (
+    typeof destination.streamUrl !== "string" ||
+    !destination.streamUrl.trim()
+  ) {
+    return {
+      valid: false,
+      reason: "Destination server URL is missing",
+    };
+  }
+
+  if (
+    typeof destination.streamKey !== "string" ||
+    !destination.streamKey.trim()
+  ) {
+    return {
+      valid: false,
+      reason: "Destination stream key is missing",
+    };
+  }
+
+  try {
+    buildDestinationUrl(
+      destination.streamUrl,
+      destination.streamKey
+    );
+  } catch (error) {
+    return {
+      valid: false,
+      reason: error.message,
+    };
+  }
+
+  return {
+    valid: true,
+    platform,
+  };
+};
+
+/* =========================================================
+   RTMP CONNECTION EVENTS
+========================================================= */
 
 nms.on("preConnect", (id) => {
-  console.log(`[RTMP] Client connecting. Session: ${id}`);
+  console.log(
+    `[RTMP] Client connecting. Session: ${id}`
+  );
 });
 
 nms.on("postConnect", (id) => {
-  console.log(`[RTMP] Client connected. Session: ${id}`);
+  console.log(
+    `[RTMP] Client connected. Session: ${id}`
+  );
 });
 
 /* =========================================================
    STREAM AUTHENTICATION
-   ========================================================= */
+========================================================= */
 
-nms.on("prePublish", (id, streamPath, args) => {
-  console.log(`[RTMP] Publish attempt. Session: ${id}`);
-  console.log(`[RTMP] Stream path: ${streamPath}`);
+nms.on("prePublish", (session) => {
+  const sessionId =
+    getSessionId(session);
 
-  const streamKey = extractStreamKey(streamPath);
+  const streamPath =
+    getStreamPath(session);
 
-  /* ---------------------------------------------------------
-     VALIDATE RTMP PATH
-  --------------------------------------------------------- */
+  if (!sessionId) {
+    console.error(
+      "[RTMP] Invalid session received in prePublish"
+    );
 
-  if (!streamKey) {
     rejectSession(
-      id,
-      "Invalid RTMP application or stream path."
+      session,
+      "Invalid session"
     );
 
     return;
   }
 
-  /* ---------------------------------------------------------
-     LOOKUP SOURCE BY STREAM KEY
-  --------------------------------------------------------- */
+  bindSocketCleanup(
+    session,
+    sessionId
+  );
 
-  let source;
+  console.log("------------------------------------");
+  console.log("[RTMP] Publish attempt");
+  console.log(`Session ID: ${sessionId}`);
+  console.log(
+    `Stream Path: ${sanitizeStreamPath(streamPath)}`
+  );
+  console.log("------------------------------------");
+
+  /* =====================================================
+     STREAM PATH VALIDATION
+  ===================================================== */
+
+  const streamKey =
+    extractStreamKey(streamPath);
+
+  if (!streamKey) {
+    rejectSession(
+      session,
+      "Invalid RTMP application or stream path"
+    );
+
+    return;
+  }
+
+  /* =====================================================
+     SOURCE AUTHENTICATION
+  ===================================================== */
+
+  let source = null;
 
   try {
-    source = sourceService.getSourceByStreamKey(streamKey);
+    source =
+      sourceService.getSourceByStreamKey(
+        streamKey
+      );
   } catch (error) {
     console.error(
       "[RTMP] Source lookup failed:",
       error.message
     );
 
-    rejectSession(id, "Source validation failed.");
+    rejectSession(
+      session,
+      "Source lookup failed"
+    );
 
     return;
   }
-
-  /* ---------------------------------------------------------
-     INVALID STREAM KEY
-  --------------------------------------------------------- */
 
   if (!source) {
-    rejectSession(id, "Invalid Input Stream Key.");
+    rejectSession(
+      session,
+      "Invalid Input Stream Key"
+    );
 
     return;
   }
 
-  /* ---------------------------------------------------------
-     VALIDATE SOURCE OWNER
-  --------------------------------------------------------- */
+  /* =====================================================
+     SOURCE ID VALIDATION
+  ===================================================== */
+
+  const sourceId =
+    getSourceId(source);
+
+  if (!sourceId) {
+    rejectSession(
+      session,
+      "Source ID is missing"
+    );
+
+    return;
+  }
+
+  /* =====================================================
+     OWNER VALIDATION
+  ===================================================== */
 
   if (!source.userId) {
-    rejectSession(id, "Source has no owner.");
+    rejectSession(
+      session,
+      "Source owner is missing"
+    );
 
     return;
   }
 
-  /* ---------------------------------------------------------
-     AUTHORIZE SESSION
-  --------------------------------------------------------- */
+  /* =====================================================
+     PREVENT DUPLICATE SOURCE PUBLISHING
+  ===================================================== */
 
-  authorizedStreams.set(String(id), source);
+  const existingSession =
+    activeSourceSessions.get(sourceId);
+
+  if (
+    existingSession &&
+    existingSession !== sessionId
+  ) {
+    rejectSession(
+      session,
+      "Source is already publishing"
+    );
+
+    return;
+  }
+
+  /* =====================================================
+     AUTHORIZE SESSION
+  ===================================================== */
+
+  authorizedStreams.set(
+    sessionId,
+    source
+  );
+
+  activeSourceSessions.set(
+    sourceId,
+    sessionId
+  );
+
+  rejectedSessions.delete(sessionId);
 
   console.log("------------------------------------");
   console.log("[RTMP] Stream Key authenticated");
-  console.log(`Session ID: ${id}`);
-  console.log(`Source ID: ${source.id}`);
+  console.log(`Session ID: ${sessionId}`);
+  console.log(`Source ID: ${sourceId}`);
   console.log(
     `Source Name: ${source.name || "Unnamed Source"}`
   );
@@ -196,247 +755,305 @@ nms.on("prePublish", (id, streamPath, args) => {
 
 /* =========================================================
    STREAM PUBLISHED
-   ========================================================= */
+========================================================= */
 
-nms.on("postPublish", (id, streamPath, args) => {
-  const streamId = String(id);
+nms.on("postPublish", (session) => {
+  const sessionId =
+    getSessionId(session);
 
-  /* ---------------------------------------------------------
-     GET AUTHENTICATED SOURCE
-  --------------------------------------------------------- */
+  const streamPath =
+    getStreamPath(session);
 
-  const source = authorizedStreams.get(streamId);
-
-  // Defensive check:
-  // Only an authenticated session may be relayed.
-  if (!source) {
-    rejectSession(id, "Session was not authenticated.");
-
-    return;
-  }
-
-  /* ---------------------------------------------------------
-     PREVENT DUPLICATE PROCESSING
-  --------------------------------------------------------- */
-
-  if (processedStreams.has(streamId)) {
-    console.warn(
-      `[RTMP] Stream already processed: ${streamId}`
+  if (!sessionId) {
+    console.error(
+      "[RTMP] Invalid session in postPublish"
     );
 
     return;
   }
 
-  processedStreams.add(streamId);
+  bindSocketCleanup(
+    session,
+    sessionId
+  );
 
-  /* ---------------------------------------------------------
-     STREAM INFORMATION
-  --------------------------------------------------------- */
+  /* =====================================================
+     REJECTED SESSION CHECK
+  ===================================================== */
+
+  if (
+    rejectedSessions.has(sessionId)
+  ) {
+    console.warn(
+      `[RTMP] Ignoring rejected session: ${sessionId}`
+    );
+
+    try {
+      if (
+        session?.socket &&
+        !session.socket.destroyed
+      ) {
+        session.socket.end();
+      }
+    } catch (error) {
+      console.error(
+        "[RTMP] Failed closing rejected session:",
+        error.message
+      );
+    }
+
+    return;
+  }
+
+  /* =====================================================
+     AUTHORIZATION CHECK
+  ===================================================== */
+
+  const source =
+    authorizedStreams.get(sessionId);
+
+  if (!source) {
+    rejectSession(
+      session,
+      "Session was not authenticated"
+    );
+
+    return;
+  }
+
+  const sourceId =
+    getSourceId(source);
+
+  /* =====================================================
+     DUPLICATE PROCESS CHECK
+  ===================================================== */
+
+  if (
+    processedStreams.has(sessionId)
+  ) {
+    console.warn(
+      `[RTMP] Session already processed: ${sessionId}`
+    );
+
+    return;
+  }
+
+  processedStreams.add(sessionId);
+
+  updateSourceRuntimeStatus(
+    source,
+    "active"
+  );
 
   console.log("------------------------------------");
   console.log("[RTMP] Stream published");
-  console.log(`Session ID: ${streamId}`);
-  console.log(`Stream Path: ${streamPath}`);
-  console.log(`Source ID: ${source.id}`);
+  console.log(`Session ID: ${sessionId}`);
+  console.log(
+    `Stream Path: ${sanitizeStreamPath(streamPath)}`
+  );
+  console.log(`Source ID: ${sourceId}`);
   console.log(`Owner ID: ${source.userId}`);
   console.log("------------------------------------");
 
-  /* ---------------------------------------------------------
+  /* =====================================================
      SOURCE URL
-  --------------------------------------------------------- */
+  ===================================================== */
 
   const sourceUrl =
     `rtmp://127.0.0.1:1935${streamPath}`;
 
-  /* =========================================================
-     GET OWNER DESTINATIONS
-  ========================================================= */
+  /* =====================================================
+     RETRIEVE OWNER DESTINATIONS
+  ===================================================== */
 
   let destinations = [];
 
   try {
-    destinations = getOwnerDestinations(source) || [];
+    destinations =
+      getOwnerDestinations(source) || [];
   } catch (error) {
     console.error(
-      "[Forwarder] Failed to retrieve owner's destinations:",
+      "[Forwarder] Failed to retrieve destinations:",
       error.message
     );
 
-    processedStreams.delete(streamId);
+    processedStreams.delete(sessionId);
 
     return;
   }
 
-  /* =========================================================
-     FILTER ACTIVE DESTINATIONS
-  ========================================================= */
+  /* =====================================================
+     VALIDATE DESTINATIONS
+  ===================================================== */
 
-  const activeDestinations = destinations.filter(
-    (destination) => {
-      const platform = String(
-        destination.platform || ""
-      )
-        .toLowerCase()
-        .trim();
+  const activeDestinations = [];
 
-      const isSupported =
-        SUPPORTED_PLATFORMS.includes(platform);
+  destinations.forEach((destination) => {
+    const validation =
+      validateDestination(destination);
 
-      const isEnabled =
-        destination.status !== "disabled";
+    if (!validation.valid) {
+      const destinationName =
+        destination?.name ||
+        destination?.id ||
+        "Unknown Destination";
 
-      const hasStreamKey =
-        typeof destination.streamKey === "string" &&
-        destination.streamKey.trim() !== "";
-
-      const hasStreamUrl =
-        typeof destination.streamUrl === "string" &&
-        destination.streamUrl.trim() !== "";
-
-      return (
-        isSupported &&
-        isEnabled &&
-        hasStreamKey &&
-        hasStreamUrl
+      console.log(
+        `[Forwarder] Destination skipped (${destinationName}): ${validation.reason}`
       );
+
+      return;
     }
-  );
 
-  /* =========================================================
+    activeDestinations.push({
+      destination,
+      platform: validation.platform,
+    });
+  });
+
+  /* =====================================================
      NO ACTIVE DESTINATION
-  ========================================================= */
+  ===================================================== */
 
-  if (activeDestinations.length === 0) {
+  if (
+    activeDestinations.length === 0
+  ) {
+    const ownerStatuses =
+      destinations.map((destination) => {
+        const name =
+          destination?.name ||
+          destination?.id ||
+          "Unknown";
+
+        const status =
+          destination?.status ||
+          "unknown";
+
+        return `${name}:${status}`;
+      });
+
     console.log(
-      `[Forwarder] No active destination for owner ${source.userId}.`
+      `[Forwarder] No active destination for owner ${source.userId}${
+        ownerStatuses.length > 0
+          ? ` (found: ${ownerStatuses.join(", ")})`
+          : ""
+      }`
     );
 
     return;
   }
 
-  /* =========================================================
-     DESTINATION INFORMATION
-  ========================================================= */
-
   console.log(
-    `[Forwarder] Found ${activeDestinations.length} active destination(s) for owner ${source.userId}.`
+    `[Forwarder] Found ${activeDestinations.length} active destination(s)`
   );
 
-  /* =========================================================
-     START FORWARDING
-  ========================================================= */
+  /* =====================================================
+     START DESTINATION FORWARDERS
+  ===================================================== */
 
   activeDestinations.forEach(
-    (destination, index) => {
+    ({ destination, platform }, index) => {
       try {
-        /* -----------------------------------------------------
-           PLATFORM
-        ----------------------------------------------------- */
+        /* ================================================
+           DESTINATION SERVER URL
+        ================================================ */
 
-        const platform = String(
-          destination.platform || ""
-        )
-          .toLowerCase()
-          .trim();
+        const streamUrl =
+          String(destination.streamUrl || "")
+            .trim();
 
-        /* -----------------------------------------------------
-           STREAM URL
-        ----------------------------------------------------- */
+        const streamKey =
+          String(destination.streamKey || "")
+            .trim();
 
-        const streamUrl = String(
-          destination.streamUrl || ""
-        )
-          .trim()
-          .replace(/\/+$/, "");
-
-        /* -----------------------------------------------------
-           STREAM KEY
-        ----------------------------------------------------- */
-
-        const streamKey = String(
-          destination.streamKey || ""
-        ).trim();
-
-        /* -----------------------------------------------------
-           DESTINATION URL
-        ----------------------------------------------------- */
+        /* ================================================
+           BUILD FINAL RTMP URL
+        ================================================ */
 
         const destinationUrl =
-          `${streamUrl}/${streamKey}`;
+          buildDestinationUrl(
+            streamUrl,
+            streamKey
+          );
 
-        /* -----------------------------------------------------
+        /* ================================================
            DESTINATION ID
-        ----------------------------------------------------- */
+        ================================================ */
 
         const destinationId =
-          destination.id ?? `${platform}_${index}`;
-
-        /* -----------------------------------------------------
-           FORWARDER ID
-        ----------------------------------------------------- */
+          destination.id ??
+          destination._id ??
+          `${platform}_${index}`;
 
         const forwarderId =
-          `${streamId}_destination_${destinationId}`;
+          `${sessionId}_destination_${destinationId}`;
 
-        /* -----------------------------------------------------
-           DESTINATION METADATA
-        ----------------------------------------------------- */
+        /* ================================================
+           METADATA
+        ================================================ */
 
         const metadata = {
-          streamId,
-          sourceId: source.id,
-          sourceName: source.name || "Unnamed Source",
+          streamId: sessionId,
+          sourceId,
+          sourceName:
+            source.name || "Unnamed Source",
           userId: source.userId,
-
           destinationId,
           platform,
-
           destinationName:
-            destination.name || "Unnamed",
+            destination.name ||
+            "Unnamed Destination",
 
-          destinationUrl: streamUrl,
+          /*
+            Store only the base server URL.
+            Never include the stream key in metadata.
+          */
+
+          destinationUrl: sanitizeUrl(
+            streamUrl
+          ),
         };
 
-        /* -----------------------------------------------------
+        /* ================================================
            LOG DESTINATION
-        ----------------------------------------------------- */
+        ================================================ */
 
         console.log("------------------------------------");
-        console.log("[Forwarder] Destination selected");
+        console.log(
+          "[Forwarder] Destination selected"
+        );
         console.log(`Platform: ${platform}`);
         console.log(
           `Channel: ${destination.name || "Unnamed"}`
         );
-        console.log(`Destination ID: ${destinationId}`);
-        console.log(`Owner ID: ${source.userId}`);
+        console.log(
+          `Destination ID: ${destinationId}`
+        );
+        console.log(
+          `Owner ID: ${source.userId}`
+        );
         console.log("------------------------------------");
 
-        /* -----------------------------------------------------
-           START RELAY
-        ----------------------------------------------------- */
+        /* ================================================
+           START FORWARDER
+        ================================================ */
 
-        const started = startForwarder(
-          forwarderId,
-          sourceUrl,
-          destinationUrl,
-          metadata
-        );
+        const started =
+          startForwarder(
+            forwarderId,
+            sourceUrl,
+            destinationUrl,
+            metadata
+          );
 
         if (!started) {
           console.warn(
-            `[Forwarder] Could not start destination: ${destinationId}`
+            `[Forwarder] Failed to start: ${destinationId}`
           );
         }
       } catch (error) {
-        /* -----------------------------------------------------
-           ERROR IN ONE DESTINATION
-
-           A failure on one destination must not block
-           the other destinations.
-        ----------------------------------------------------- */
-
         console.error(
-          `[Forwarder] Failed to process destination ${index}:`,
+          `[Forwarder] Destination processing error (${index}):`,
           error.message
         );
       }
@@ -446,88 +1063,112 @@ nms.on("postPublish", (id, streamPath, args) => {
 
 /* =========================================================
    STREAM STOP
-   ========================================================= */
+========================================================= */
 
-nms.on("donePublish", (id, streamPath, args) => {
-  const streamId = String(id);
+nms.on("donePublish", (session) => {
+  const sessionId =
+    getSessionId(session);
 
-  const source = authorizedStreams.get(streamId);
+  if (!sessionId) {
+    return;
+  }
 
-  /* ---------------------------------------------------------
-     STREAM INFORMATION
-  --------------------------------------------------------- */
+  const streamPath =
+    getStreamPath(session);
+
+  const source =
+    authorizedStreams.get(sessionId);
+
+  const sourceId =
+    source ? getSourceId(source) : null;
 
   console.log("------------------------------------");
   console.log("[RTMP] Stream unpublished");
-  console.log(`Session ID: ${streamId}`);
-  console.log(`Stream Path: ${streamPath || "Unknown"}`);
+  console.log(`Session ID: ${sessionId}`);
+  console.log(
+    `Stream Path: ${sanitizeStreamPath(streamPath)}`
+  );
 
   if (source) {
-    console.log(`Source ID: ${source.id}`);
+    console.log(`Source ID: ${sourceId}`);
     console.log(`Owner ID: ${source.userId}`);
   }
 
   console.log("------------------------------------");
 
-  /* =========================================================
-     STOP ALL FORWARDERS FOR THIS SESSION
-  ========================================================= */
+  try {
+    const stoppedCount =
+      stopForwardersByStream(sessionId);
 
-  const stoppedCount =
-    stopForwardersByStream(streamId);
+    console.log(
+      `[Forwarder] Stop requested for ${stoppedCount} destination(s)`
+    );
+  } catch (error) {
+    console.error(
+      "[Forwarder] Stop error:",
+      error.message
+    );
+  }
 
-  console.log(
-    `[Forwarder] Stop requested for ${stoppedCount} destination(s).`
-  );
-
-  /* =========================================================
-     CLEANUP
-  ========================================================= */
-
-  processedStreams.delete(streamId);
-
-  authorizedStreams.delete(streamId);
+  cleanupSession(sessionId);
 });
 
 /* =========================================================
-   CLIENT DISCONNECTED
-   ========================================================= */
+   CLIENT DISCONNECT
+========================================================= */
 
-nms.on("doneConnect", (id) => {
+nms.on("doneConnect", (sessionOrId) => {
+  const sessionId =
+    getSessionId(sessionOrId);
+
+  if (!sessionId) {
+    return;
+  }
+
   console.log(
-    `[RTMP] Client disconnected. Session: ${id}`
+    `[RTMP] Client disconnected. Session: ${sessionId}`
   );
 
-  /*
-   * Clean up authorization in case the client disconnected
-   * without completing a publish session.
-   */
-
-  authorizedStreams.delete(String(id));
+  cleanupSession(sessionId);
 });
 
 /* =========================================================
    START RTMP SERVER
-   ========================================================= */
+========================================================= */
 
 function startRTMPServer() {
-  nms.run();
+  try {
+    nms.run();
 
-  console.log("------------------------------------");
-  console.log("MultiStream RTMP Server Started");
-  console.log("RTMP Ingest: rtmp://localhost:1935/live");
-  console.log("Input Stream Key: required and validated");
-  console.log("Destination Routing: owner-isolated");
-  console.log("Supported Destinations:");
-  console.log("- YouTube Live");
-  console.log("- Facebook Live");
-  console.log("- Instagram Live");
-  console.log("------------------------------------");
+    console.log("------------------------------------");
+    console.log("MultiStream RTMP Server Started");
+    console.log(
+      "RTMP Ingest: rtmp://localhost:1935/live"
+    );
+    console.log(
+      "Input Stream Key: required and validated"
+    );
+    console.log(
+      "Destination Routing: owner-isolated"
+    );
+    console.log("Supported Destinations:");
+    console.log("- YouTube Live");
+    console.log("- Facebook Live");
+    console.log("- Instagram Live");
+    console.log("- TikTok Live");
+    console.log("- Custom RTMP");
+    console.log("------------------------------------");
+  } catch (error) {
+    console.error(
+      "[RTMP] Failed to start server:",
+      error.message
+    );
+  }
 }
 
 /* =========================================================
    EXPORT
-   ========================================================= */
+========================================================= */
 
 module.exports = {
   startRTMPServer,

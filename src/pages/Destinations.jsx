@@ -45,15 +45,8 @@ const platformConfig = {
     border: "border-red-500/20",
     icon: FaYoutube,
     serverUrl: "rtmp://a.rtmp.youtube.com/live2",
-  },
-
-  twitch: {
-    name: "Twitch",
-    color: "text-purple-400",
-    bg: "bg-purple-500/10",
-    border: "border-purple-500/20",
-    icon: FaTwitch,
-    serverUrl: "rtmp://live.twitch.tv/app",
+    serverPlaceholder: "rtmp://a.rtmp.youtube.com/live2",
+    manualHelp: "Gunakan Server URL dan Stream Key dari YouTube Studio > Go Live.",
   },
 
   facebook: {
@@ -63,6 +56,8 @@ const platformConfig = {
     border: "border-blue-500/20",
     icon: FaFacebook,
     serverUrl: "rtmps://live-api-s.facebook.com:443/rtmp",
+    serverPlaceholder: "rtmps://live-api-s.facebook.com:443/rtmp",
+    manualHelp: "Ambil Server URL dan Stream Key dari Facebook Live Producer. Jika Facebook memberikan URL khusus, gunakan URL tersebut.",
   },
 
   instagram: {
@@ -72,6 +67,8 @@ const platformConfig = {
     border: "border-pink-500/20",
     icon: FaInstagram,
     serverUrl: "",
+    serverPlaceholder: "Paste Instagram Live Server URL",
+    manualHelp: "Masukkan Server URL dan Stream Key yang diberikan Instagram Live Producer. Ketersediaan RTMP bergantung pada akun dan fitur Live yang tersedia.",
   },
 
   tiktok: {
@@ -81,15 +78,8 @@ const platformConfig = {
     border: "border-white/10",
     icon: FaTiktok,
     serverUrl: "",
-  },
-
-  kick: {
-    name: "Kick",
-    color: "text-green-400",
-    bg: "bg-green-500/10",
-    border: "border-green-500/20",
-    icon: Radio,
-    serverUrl: "rtmp://example.com/live",
+    serverPlaceholder: "Paste TikTok Live Server URL",
+    manualHelp: "Masukkan Server URL dan Stream Key dari TikTok LIVE Center atau fitur LIVE yang tersedia pada akun Anda. Jangan gunakan data dari akun lain.",
   },
 
   custom: {
@@ -99,6 +89,8 @@ const platformConfig = {
     border: "border-emerald-500/20",
     icon: Globe,
     serverUrl: "",
+    serverPlaceholder: "rtmp://server-address/app",
+    manualHelp: "Masukkan URL ingest RTMP/RTMPS dan stream key dari layanan streaming tujuan.",
   },
 };
 
@@ -132,23 +124,24 @@ const protocols = [
 
 const mapDestination = (destination) => {
   const streamKey = destination.streamKey || "";
+  const serverUrl = destination.streamUrl || "";
 
   const enabled = destination.status !== "disabled";
 
-  const ready = streamKey.trim() !== "";
+  const ready =
+    serverUrl.trim() !== "" &&
+    streamKey.trim() !== "" &&
+    destination.status === "connected";
 
   return {
     id: destination.id,
     name: destination.name,
     platform: destination.platform,
     connectionMethod: destination.connectionMethod || "manual",
-
-    serverUrl: destination.streamUrl || "",
+    serverUrl,
     streamKey,
-
     enabled,
     ready,
-
     status: destination.status,
     createdAt: destination.createdAt,
   };
@@ -158,32 +151,33 @@ const mapDestination = (destination) => {
    STATUS BADGE
 ===================================================== */
 
-function StatusBadge({ destination }) {
-  if (!destination.enabled) {
-    return (
-      <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-zinc-400">
-        <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" />
-        Disabled
-      </span>
-    );
-  }
+const StatusBadge = ({ destination }) => {
+  let label = "Not Configured";
+  let badgeClass =
+    "bg-gray-100 text-gray-600 border border-gray-200";
 
-  if (destination.ready) {
-    return (
-      <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-400">
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-        Ready
-      </span>
-    );
+  if (!destination.enabled) {
+    label = "Disabled";
+    badgeClass =
+      "bg-gray-100 text-gray-500 border border-gray-200";
+  } else if (destination.ready) {
+    label = "Ready";
+    badgeClass =
+      "bg-green-100 text-green-700 border border-green-200";
+  } else if (destination.status === "pending") {
+    label = "Pending";
+    badgeClass =
+      "bg-yellow-100 text-yellow-700 border border-yellow-200";
   }
 
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-yellow-500/20 bg-yellow-500/10 px-3 py-1.5 text-xs text-yellow-400">
-      <span className="h-1.5 w-1.5 rounded-full bg-yellow-400" />
-      Not Configured
+    <span
+      className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${badgeClass}`}
+    >
+      {label}
     </span>
   );
-}
+};
 
 /* =====================================================
    DESTINATION CARD
@@ -346,7 +340,9 @@ function DestinationModal({
 
   const [serverUrl, setServerUrl] = useState(
     destination?.serverUrl ||
-      platformConfig.youtube.serverUrl
+      destination?.streamUrl ||
+      platformConfig[destination?.platform || "youtube"]?.serverUrl ||
+      ""
   );
 
   const [streamKey, setStreamKey] = useState(
@@ -354,45 +350,150 @@ function DestinationModal({
   );
 
   const [showKey, setShowKey] = useState(false);
+
   const [connectionMethod, setConnectionMethod] = useState(
     destination?.connectionMethod || "manual"
   );
 
-  /* CHANGE PLATFORM */
+  const [error, setError] = useState("");
+
+  /* =====================================================
+     CHANGE PLATFORM
+  ===================================================== */
 
   const handlePlatformChange = (value) => {
     setPlatform(value);
     setConnectionMethod("manual");
     setServerUrl(platformConfig[value]?.serverUrl || "");
     setStreamKey("");
+    setError("");
   };
 
-  /* SUBMIT */
+  /* =====================================================
+     VALIDATE RTMP URL
+  ===================================================== */
+
+  const isValidRtmpUrl = (value) => {
+    try {
+      const url = new URL(value);
+
+      return (
+        ["rtmp:", "rtmps:"].includes(url.protocol) &&
+        Boolean(url.hostname)
+      );
+    } catch {
+      return false;
+    }
+  };
+
+  /* =====================================================
+     AUTOMATIC CONNECTION
+  ===================================================== */
+
+  const handleAutomatic = () => {
+    setError("");
+
+    if (platform !== "youtube") {
+      setError(
+        "Automatic connection is currently available for YouTube only."
+      );
+
+      return;
+    }
+
+    onAutomatic?.();
+  };
+
+  /* =====================================================
+     SUBMIT
+  ===================================================== */
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (connectionMethod === "automatic") {
-      if (platform === "youtube") {
-        onAutomatic?.();
-      }
+    setError("");
+
+    const trimmedName = name.trim();
+    const trimmedServerUrl = serverUrl.trim();
+    const trimmedStreamKey = streamKey.trim();
+
+    /* NAME VALIDATION */
+
+    if (!trimmedName) {
+      setError("Destination name is required.");
       return;
     }
 
+    /* AUTOMATIC VALIDATION */
+
+    if (connectionMethod === "automatic") {
+      if (platform !== "youtube") {
+        setError(
+          "Automatic connection is currently available for YouTube only."
+        );
+
+        return;
+      }
+
+      handleAutomatic();
+      return;
+    }
+
+    /* SERVER URL VALIDATION */
+
+    if (!trimmedServerUrl) {
+      setError("Server URL is required.");
+      return;
+    }
+
+    if (!isValidRtmpUrl(trimmedServerUrl)) {
+      setError(
+        "Please enter a valid RTMP or RTMPS server URL."
+      );
+
+      return;
+    }
+
+    /* STREAM KEY VALIDATION */
+
+    if (!trimmedStreamKey) {
+      setError("Stream key is required.");
+      return;
+    }
+
+    /* DESTINATION DATA */
+
     const destinationData = {
-      name,
+      name: trimmedName,
       platform,
       connectionMethod: "manual",
-      streamUrl: serverUrl.trim(),
-      streamKey: streamKey.trim(),
-
-      status: streamKey.trim()
-        ? "connected"
-        : "pending",
+      streamUrl: trimmedServerUrl,
+      streamKey: trimmedStreamKey,
+      status: "connected",
     };
 
-    await onSave(destinationData);
+    try {
+      await onSave(destinationData);
+    } catch (saveError) {
+      setError(
+        saveError?.message ||
+          "Failed to save destination. Please try again."
+      );
+    }
   };
+
+  /* =====================================================
+     PLATFORM CONFIG
+  ===================================================== */
+
+  const currentPlatformConfig =
+    platformConfig[platform] || platformConfig.custom;
+
+  const isAutomaticAvailable = platform === "youtube";
+
+  /* =====================================================
+     RENDER
+  ===================================================== */
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
@@ -416,9 +517,10 @@ function DestinationModal({
           </div>
 
           <button
+            type="button"
             onClick={onClose}
             disabled={saving}
-            className="rounded-lg p-2 text-zinc-400 hover:bg-white/5 hover:text-white"
+            className="rounded-lg p-2 text-zinc-400 transition hover:bg-white/5 hover:text-white disabled:opacity-50"
           >
             <X className="h-5 w-5" />
           </button>
@@ -442,10 +544,15 @@ function DestinationModal({
 
             <input
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                setError("");
+              }}
               placeholder="Example: YouTube Gaming"
               required
-              className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none focus:border-indigo-500/50"
+              disabled={saving}
+              maxLength={100}
+              className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-500/50 disabled:opacity-50"
             />
 
           </div>
@@ -463,91 +570,154 @@ function DestinationModal({
               onChange={(e) =>
                 handlePlatformChange(e.target.value)
               }
-              className="w-full rounded-xl border border-white/10 bg-[#1c1c26] px-4 py-3 text-sm text-white outline-none focus:border-indigo-500/50"
+              disabled={saving}
+              className="w-full rounded-xl border border-white/10 bg-[#1c1c26] px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-500/50 disabled:opacity-50"
             >
               <option value="youtube">YouTube</option>
-              <option value="twitch">Twitch</option>
-              <option value="facebook">Facebook</option>
+              <option value="facebook">Facebook Live</option>
               <option value="instagram">Instagram</option>
               <option value="tiktok">TikTok</option>
-              <option value="kick">Kick</option>
               <option value="custom">Custom RTMP</option>
             </select>
 
           </div>
+
           {/* CONNECTION METHOD */}
 
           <div>
+
             <label className="mb-2 block text-sm text-zinc-300">
               Connection Method
             </label>
 
-            {platform === "youtube" || platform === "facebook" ? (
+            {(platform === "youtube" ||
+              platform === "facebook") ? (
+
               <div className="grid grid-cols-2 gap-3">
+
                 {/* AUTOMATIC */}
+
                 <button
                   type="button"
-                  disabled={platform === "facebook"}
-                  onClick={() => {
-                    if (platform === "youtube") onAutomatic?.();
-                  }}
+                  disabled={!isAutomaticAvailable || saving}
+                  onClick={handleAutomatic}
                   className={`rounded-xl border p-4 text-left transition ${
-                    platform === "youtube"
+                    isAutomaticAvailable
                       ? "border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/15"
-                      : "border-white/10 bg-white/[0.02] opacity-60 cursor-not-allowed"
+                      : "cursor-not-allowed border-white/10 bg-white/[0.02] opacity-50"
                   }`}
                 >
+
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="h-5 w-5 text-indigo-400" />
-                    <span className="text-sm font-medium text-white">Automatic</span>
+
+                    <ShieldCheck
+                      className={`h-5 w-5 ${
+                        isAutomaticAvailable
+                          ? "text-indigo-400"
+                          : "text-zinc-500"
+                      }`}
+                    />
+
+                    <span className="text-sm font-medium text-white">
+                      Automatic
+                    </span>
+
                   </div>
 
                   <p className="mt-2 text-xs text-zinc-500">
-                    {platform === "youtube" ? "YouTube Integration" : "Facebook Integration"}
+                    {platform === "youtube"
+                      ? "YouTube Integration"
+                      : "Facebook Integration"}
                   </p>
 
-                  <span className={`mt-3 inline-block rounded-full px-2 py-1 text-[10px] ${
-                    platform === "youtube"
-                      ? "bg-emerald-500/10 text-emerald-400"
-                      : "bg-white/5 text-zinc-500"
-                  }`}>
-                    {platform === "youtube" ? "Available" : "Coming Soon"}
+                  <span
+                    className={`mt-3 inline-block rounded-full px-2 py-1 text-[10px] ${
+                      isAutomaticAvailable
+                        ? "bg-emerald-500/10 text-emerald-400"
+                        : "bg-white/5 text-zinc-500"
+                    }`}
+                  >
+                    {isAutomaticAvailable
+                      ? "Available"
+                      : "Coming Soon"}
                   </span>
+
                 </button>
 
                 {/* MANUAL */}
+
                 <button
                   type="button"
-                  onClick={() => setConnectionMethod("manual")}
+                  disabled={saving}
+                  onClick={() => {
+                    setConnectionMethod("manual");
+                    setError("");
+                  }}
                   className={`rounded-xl border p-4 text-left transition ${
                     connectionMethod === "manual"
                       ? "border-indigo-500/40 bg-indigo-500/10"
                       : "border-white/10 bg-white/[0.02] hover:bg-white/5"
                   }`}
                 >
+
                   <div className="flex items-center gap-2">
-                    <Server className={`h-5 w-5 ${connectionMethod === "manual" ? "text-indigo-400" : "text-zinc-400"}`} />
-                    <span className="text-sm font-medium text-white">Manual</span>
+
+                    <Server
+                      className={`h-5 w-5 ${
+                        connectionMethod === "manual"
+                          ? "text-indigo-400"
+                          : "text-zinc-400"
+                      }`}
+                    />
+
+                    <span className="text-sm font-medium text-white">
+                      Manual
+                    </span>
+
                   </div>
 
-                  <p className="mt-2 text-xs text-zinc-500">RTMP Configuration</p>
-                  <span className="mt-3 inline-block rounded-full bg-indigo-500/10 px-2 py-1 text-[10px] text-indigo-400">Available</span>
+                  <p className="mt-2 text-xs text-zinc-500">
+                    RTMP Configuration
+                  </p>
+
+                  <span className="mt-3 inline-block rounded-full bg-indigo-500/10 px-2 py-1 text-[10px] text-indigo-400">
+                    Available
+                  </span>
+
                 </button>
+
               </div>
+
             ) : (
+
               /* MANUAL-ONLY PLATFORMS */
+
               <div className="rounded-xl border border-indigo-500/40 bg-indigo-500/10 p-4">
+
                 <div className="flex items-center gap-2">
+
                   <Server className="h-5 w-5 text-indigo-400" />
-                  <span className="text-sm font-medium text-white">Manual RTMP</span>
+
+                  <span className="text-sm font-medium text-white">
+                    Manual RTMP
+                  </span>
+
                 </div>
+
                 <p className="mt-2 text-xs text-zinc-500">
                   Configure your server URL and stream key.
                 </p>
-                <span className="mt-3 inline-block rounded-full bg-indigo-500/10 px-2 py-1 text-[10px] text-indigo-400">Available</span>
+
+                <span className="mt-3 inline-block rounded-full bg-indigo-500/10 px-2 py-1 text-[10px] text-indigo-400">
+                  Available
+                </span>
+
               </div>
+
             )}
+
           </div>
+
           {/* SERVER URL */}
 
           <div>
@@ -558,11 +728,21 @@ function DestinationModal({
 
             <input
               value={serverUrl}
-              onChange={(e) => setServerUrl(e.target.value)}
-              placeholder="rtmp://server-address/app"
+              onChange={(e) => {
+                setServerUrl(e.target.value);
+                setError("");
+              }}
+              placeholder={currentPlatformConfig.serverPlaceholder || "rtmp://server-address/app"}
               required
-              className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none focus:border-indigo-500/50"
+              disabled={saving}
+              autoComplete="off"
+              className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-500/50 disabled:opacity-50"
             />
+
+            <p className="mt-2 text-xs leading-5 text-zinc-500">
+              {currentPlatformConfig.manualHelp ||
+                `${currentPlatformConfig.name} RTMP ingestion server.`}
+            </p>
 
           </div>
 
@@ -578,16 +758,23 @@ function DestinationModal({
 
               <input
                 value={streamKey}
-                onChange={(e) => setStreamKey(e.target.value)}
+                onChange={(e) => {
+                  setStreamKey(e.target.value);
+                  setError("");
+                }}
                 type={showKey ? "text" : "password"}
                 placeholder="Enter your stream key"
-                className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 pr-12 text-sm text-white outline-none focus:border-indigo-500/50"
+                required
+                disabled={saving}
+                autoComplete="off"
+                className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 pr-12 text-sm text-white outline-none transition focus:border-indigo-500/50 disabled:opacity-50"
               />
 
               <button
                 type="button"
-                onClick={() => setShowKey(!showKey)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white"
+                onClick={() => setShowKey((previous) => !previous)}
+                disabled={saving}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 transition hover:text-white disabled:opacity-50"
               >
                 {showKey ? (
                   <EyeOff className="h-4 w-4" />
@@ -598,11 +785,25 @@ function DestinationModal({
 
             </div>
 
-            <p className="mt-2 text-xs text-zinc-500">
-              Keep your stream key private.
+            <p className="mt-2 text-xs leading-5 text-zinc-500">
+              Stream key bersifat rahasia. Jangan membagikannya atau menampilkannya di log/screenshot.
             </p>
 
           </div>
+
+          {/* ERROR */}
+
+          {error && (
+
+            <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3">
+
+              <p className="text-sm text-red-400">
+                {error}
+              </p>
+
+            </div>
+
+          )}
 
           {/* ACTIONS */}
 
@@ -612,7 +813,7 @@ function DestinationModal({
               type="button"
               onClick={onClose}
               disabled={saving}
-              className="rounded-xl border border-white/10 px-4 py-2.5 text-sm text-zinc-400 hover:bg-white/5"
+              className="rounded-xl border border-white/10 px-4 py-2.5 text-sm text-zinc-400 transition hover:bg-white/5 disabled:opacity-50"
             >
               Cancel
             </button>
@@ -620,9 +821,13 @@ function DestinationModal({
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-600 disabled:opacity-50"
+              className="rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {saving ? "Saving..." : "Save Destination"}
+              {saving
+                ? "Saving..."
+                : destination
+                  ? "Update Destination"
+                  : "Save Destination"}
             </button>
 
           </div>
@@ -634,7 +839,6 @@ function DestinationModal({
     </div>
   );
 }
-
 /* =====================================================
    CREATE YOUTUBE LIVE MODAL
 ===================================================== */
@@ -1141,9 +1345,9 @@ const connectYouTube = () => {
 
   const totalCount = destinations.length;
 
-  const activeCount = destinations.filter(
-    (item) => item.enabled
-  ).length;
+ const activeCount = destinations.filter(
+  (item) => item.enabled && item.ready
+ ).length;
 
   const readyCount = destinations.filter(
     (item) => item.enabled && item.ready
@@ -1174,10 +1378,10 @@ const connectYouTube = () => {
       const newEnabled = !destination.enabled;
 
       const newStatus = newEnabled
-        ? destination.streamKey
-          ? "connected"
-          : "pending"
-        : "disabled";
+      ? destination.serverUrl?.trim() && destination.streamKey?.trim()
+      ? "connected"
+      : "pending"
+      : "disabled";
 
       await api.updateDestination(
         destination.id,
@@ -1477,7 +1681,7 @@ const connectYouTube = () => {
         <div className="rounded-2xl border border-white/10 bg-[#111118] p-5">
           <div className="flex items-center justify-between">
             <p className="text-sm text-zinc-500">
-              Active Channels
+              Enabled Channels
             </p>
 
             <Radio className="h-5 w-5 text-emerald-400" />

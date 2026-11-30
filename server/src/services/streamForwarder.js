@@ -6,42 +6,123 @@ const { spawn } = require("child_process");
 
 const FFMPEG_PATH = "C:\\ffmpeg\\bin\\ffmpeg.exe";
 
+const MAX_RETRIES = 3;
+const RETRY_DELAYS = [2000, 5000, 10000];
+const STOP_TIMEOUT_MS = 5000;
+
 /* =========================================================
    FORWARDER STORAGE
 ========================================================= */
 
-// Menyimpan proses FFmpeg aktif
 const activeForwarders = new Map();
-
-// Menyimpan status seluruh forwarder
 const forwarderStatuses = new Map();
-
-// Menyimpan konfigurasi relay untuk retry
 const forwarderConfigs = new Map();
-
-// Menyimpan timer retry
 const retryTimers = new Map();
-
-// Menyimpan jumlah retry
 const retryAttempts = new Map();
-
-// Maksimal retry otomatis
-const MAX_RETRIES = 3;
-
-// Interval retry: 2 detik, 5 detik, 10 detik
-const RETRY_DELAYS = [2000, 5000, 10000];
+const stopTimers = new Map();
 
 /* =========================================================
-   LOG URL SANITIZER
-
-   Melindungi stream key agar tidak tampil di terminal.
+   URL / ERROR SANITIZATION
 ========================================================= */
 
-function sanitizeLog(message) {
-    return String(message).replace(
+function sanitizeLog(message, secrets = []) {
+    let text = String(message ?? "");
+
+    // Hide RTMP / RTMPS / HTTP URLs from logs.
+    text = text.replace(
         /(?:rtmp|rtmps|srt|https?):\/\/[^\s"'<>]+/gi,
         "[STREAM_URL_REDACTED]"
     );
+
+    // Hide known stream keys.
+    for (const secret of secrets) {
+        if (!secret) continue;
+
+        text = text
+            .split(String(secret))
+            .join("[STREAM_KEY_REDACTED]");
+    }
+
+    return text;
+}
+
+/* =========================================================
+   EXTRACT SECRETS FROM DESTINATION URL
+========================================================= */
+
+function getSecretsFromUrl(url) {
+    const secrets = [];
+
+    try {
+        const parsed = new URL(String(url));
+
+        const pathParts = parsed.pathname
+            .split("/")
+            .filter(Boolean);
+
+        if (pathParts.length > 0) {
+            secrets.push(pathParts[pathParts.length - 1]);
+        }
+
+        for (const [, value] of parsed.searchParams.entries()) {
+            if (value) {
+                secrets.push(value);
+            }
+        }
+
+        if (parsed.username) {
+            secrets.push(parsed.username);
+        }
+
+        if (parsed.password) {
+            secrets.push(parsed.password);
+        }
+    } catch {
+        // Ignore invalid URLs during secret extraction.
+    }
+
+    return secrets.filter(Boolean);
+}
+
+/* =========================================================
+   GET FORWARDER SECRETS
+========================================================= */
+
+function getForwarderSecrets(streamId) {
+    const config = forwarderConfigs.get(streamId);
+
+    if (!config) {
+        return [];
+    }
+
+    return getSecretsFromUrl(config.destinationUrl);
+}
+
+/* =========================================================
+   SANITIZE STATUS DETAILS
+========================================================= */
+
+function sanitizeDetails(streamId, details = {}) {
+    const secrets = getForwarderSecrets(streamId);
+    const sanitized = {};
+
+    for (const [key, value] of Object.entries(details)) {
+        if (typeof value === "string") {
+            sanitized[key] = sanitizeLog(value, secrets);
+        } else if (Array.isArray(value)) {
+            sanitized[key] = value.map((item) => {
+                if (typeof item === "string") {
+                    return sanitizeLog(item, secrets);
+                }
+
+                return item;
+            });
+        } else {
+            sanitized[key] = value;
+        }
+    }
+
+    return sanitized;
 }
 
 /* =========================================================
@@ -49,14 +130,18 @@ function sanitizeLog(message) {
 ========================================================= */
 
 function updateStatus(streamId, status, details = {}) {
-    const previous = forwarderStatuses.get(streamId) || {};
+    const previous =
+        forwarderStatuses.get(streamId) || {};
+
+    const sanitizedDetails =
+        sanitizeDetails(streamId, details);
 
     const updated = {
         ...previous,
         streamId,
         status,
         updatedAt: new Date().toISOString(),
-        ...details,
+        ...sanitizedDetails,
     };
 
     forwarderStatuses.set(streamId, updated);
@@ -69,7 +154,7 @@ function updateStatus(streamId, status, details = {}) {
 }
 
 /* =========================================================
-   CLEAR RETRY TIMER
+   TIMER MANAGEMENT
 ========================================================= */
 
 function clearRetryTimer(streamId) {
@@ -81,27 +166,45 @@ function clearRetryTimer(streamId) {
     }
 }
 
+function clearStopTimer(streamId) {
+    const timer = stopTimers.get(streamId);
+
+    if (timer) {
+        clearTimeout(timer);
+        stopTimers.delete(streamId);
+    }
+}
+
+/* =========================================================
+   CLEANUP FORWARDER STATE
+========================================================= */
+
+function cleanupForwarderState(
+    streamId,
+    { removeConfig = true } = {}
+) {
+    clearRetryTimer(streamId);
+    clearStopTimer(streamId);
+
+    retryAttempts.delete(streamId);
+
+    if (removeConfig) {
+        forwarderConfigs.delete(streamId);
+    }
+}
+
 /* =========================================================
    SCHEDULE RETRY
-
-   Retry:
-   1. 2 detik
-   2. 5 detik
-   3. 10 detik
-
-   Jika seluruh retry gagal:
-   Status menjadi FAILED.
 ========================================================= */
 
 function scheduleRetry(streamId) {
-    // Hindari timer retry ganda
     if (retryTimers.has(streamId)) {
         return;
     }
 
-    const attempts = retryAttempts.get(streamId) || 0;
+    const attempts =
+        retryAttempts.get(streamId) || 0;
 
-    // Maksimal retry tercapai
     if (attempts >= MAX_RETRIES) {
         updateStatus(streamId, "failed", {
             retryAttempt: attempts,
@@ -109,15 +212,19 @@ function scheduleRetry(streamId) {
             lastError: "Maximum retry attempts reached",
         });
 
-        console.log(
+        console.warn(
             `[Forwarder] Retry limit reached: ${streamId}`
         );
 
+        // Configuration remains available for manual retry.
         return;
     }
 
     const nextAttempt = attempts + 1;
-    const delay = RETRY_DELAYS[attempts];
+
+    const delay =
+        RETRY_DELAYS[attempts] ??
+        RETRY_DELAYS[RETRY_DELAYS.length - 1];
 
     retryAttempts.set(streamId, nextAttempt);
 
@@ -133,10 +240,11 @@ function scheduleRetry(streamId) {
     const timer = setTimeout(() => {
         retryTimers.delete(streamId);
 
-        const config = forwarderConfigs.get(streamId);
+        const config =
+            forwarderConfigs.get(streamId);
 
         if (!config) {
-            console.log(
+            console.warn(
                 `[Forwarder] Retry cancelled: config not found for ${streamId}`
             );
 
@@ -146,7 +254,6 @@ function scheduleRetry(streamId) {
         const currentStatus =
             forwarderStatuses.get(streamId)?.status;
 
-        // Relay dihentikan secara manual
         if (
             currentStatus === "stopping" ||
             currentStatus === "stopped"
@@ -158,7 +265,6 @@ function scheduleRetry(streamId) {
             return;
         }
 
-        // Pastikan tidak ada proses FFmpeg lain
         if (activeForwarders.has(streamId)) {
             console.log(
                 `[Forwarder] Retry skipped: process already active for ${streamId}`
@@ -171,11 +277,10 @@ function scheduleRetry(streamId) {
             `[Forwarder] Retrying relay: ${streamId}`
         );
 
-        startForwarder(
+        launchForwarder(
             streamId,
-            config.sourceUrl,
-            config.destinationUrl,
-            config.metadata
+            config,
+            { isRetry: true }
         );
     }, delay);
 
@@ -183,47 +288,53 @@ function scheduleRetry(streamId) {
 }
 
 /* =========================================================
-   START FORWARDER
+   LAUNCH FFMPEG FORWARDER
 ========================================================= */
 
-function startForwarder(
+function launchForwarder(
     streamId,
-    sourceUrl,
-    destinationUrl,
-    metadata = {}
+    config,
+    { isRetry = false } = {}
 ) {
-    // Hindari menjalankan proses FFmpeg ganda
     if (activeForwarders.has(streamId)) {
-        console.log(
-            `[Forwarder] Forwarder already exists: ${streamId}`
+        console.warn(
+            `[Forwarder] Forwarder already active: ${streamId}`
         );
 
         return false;
     }
 
-    // Bersihkan timer retry yang mungkin masih ada
     clearRetryTimer(streamId);
+    clearStopTimer(streamId);
 
-    // Simpan konfigurasi untuk retry
-    forwarderConfigs.set(streamId, {
-        sourceUrl,
-        destinationUrl,
-        metadata,
-    });
+    const sourceUrl = config.sourceUrl;
+    const destinationUrl = config.destinationUrl;
+    const metadata = config.metadata || {};
 
-    console.log("------------------------------------");
-    console.log("[Forwarder] Starting relay");
-    console.log(`Forwarder ID: ${streamId}`);
-    console.log("------------------------------------");
+    const secrets =
+        getSecretsFromUrl(destinationUrl);
+
+    const previousStatus =
+        forwarderStatuses.get(streamId) || {};
 
     updateStatus(streamId, "connecting", {
         ...metadata,
-        startedAt: new Date().toISOString(),
+
+        startedAt:
+            isRetry && previousStatus.startedAt
+                ? previousStatus.startedAt
+                : new Date().toISOString(),
+
         connectedAt: null,
         stoppedAt: null,
         lastError: null,
         exitCode: null,
         signal: null,
+
+        retryAttempt:
+            retryAttempts.get(streamId) || 0,
+
+        maxRetries: MAX_RETRIES,
     });
 
     /* =====================================================
@@ -232,52 +343,53 @@ function startForwarder(
 
     const args = [
         "-hide_banner",
-
         "-loglevel",
         "info",
 
-        // Input stream
         "-i",
         sourceUrl,
 
-        // Copy video tanpa re-encoding
         "-c:v",
         "copy",
 
-        // Copy audio tanpa re-encoding
         "-c:a",
         "copy",
 
-        // Maximum muxing queue
         "-max_muxing_queue_size",
         "1024",
 
-        // Output format
         "-f",
         "flv",
 
-        // Destination
+        "-nostats",
+        "-progress",
+        "pipe:1",
+
         destinationUrl,
     ];
 
-    /* =====================================================
-       SPAWN FFMPEG
-    ===================================================== */
+    console.log("------------------------------------");
+    console.log("[Forwarder] Starting relay");
+    console.log(`Forwarder ID: ${streamId}`);
+    console.log("------------------------------------");
 
     let ffmpeg;
 
     try {
         ffmpeg = spawn(FFMPEG_PATH, args, {
             windowsHide: true,
-            stdio: ["ignore", "ignore", "pipe"],
+            stdio: ["ignore", "pipe", "pipe"],
         });
     } catch (error) {
+        const safeError =
+            sanitizeLog(error.message, secrets);
+
         console.error(
-            `[Forwarder] Failed to spawn FFmpeg: ${error.message}`
+            `[Forwarder] Failed to spawn FFmpeg (${streamId}): ${safeError}`
         );
 
         updateStatus(streamId, "failed", {
-            lastError: error.message,
+            lastError: safeError,
             stoppedAt: new Date().toISOString(),
         });
 
@@ -288,49 +400,53 @@ function startForwarder(
 
     activeForwarders.set(streamId, ffmpeg);
 
+    let stderrBuffer = "";
+    let stdoutBuffer = "";
+
+    let hasOutputError = false;
+    let processErrorHandled = false;
+    let closeHandled = false;
+    let hasConnected = false;
+
     /* =====================================================
-       FFMPEG STDERR
-
-       CONNECTED:
-       Ketika FFmpeg berhasil membuka output.
-
-       Output #0 menandakan output muxer berhasil dibuka.
+       HANDLE FFMPEG PROGRESS
     ===================================================== */
 
-    let stderrBuffer = "";
+    function handleProgressLine(rawLine) {
+        const line = String(rawLine || "").trim();
 
-    ffmpeg.stderr.on("data", (data) => {
-        stderrBuffer += data.toString();
+        if (!line) {
+            return;
+        }
 
-        const lines = stderrBuffer.split(/\r?\n/);
+        const [key, ...valueParts] =
+            line.split("=");
 
-        stderrBuffer = lines.pop() || "";
+        const value = valueParts.join("=").trim();
 
-        for (const rawLine of lines) {
-            const line = rawLine.trim();
+        if (!key || !value) {
+            return;
+        }
 
-            if (!line) {
-                continue;
-            }
+        /* ================================================
+           PROGRESS FRAME DETECTION
+        ================================================ */
 
-            const message = sanitizeLog(line);
-
-            console.log(
-                `[FFmpeg][${streamId}] ${message}`
-            );
-
-            /* ---------------------------------------------
-               CONNECTION SUCCESS DETECTION
-            --------------------------------------------- */
+        if (
+            key === "frame" &&
+            Number(value) > 0 &&
+            !hasOutputError
+        ) {
+            const currentStatus =
+                forwarderStatuses.get(streamId)?.status;
 
             if (
-                line.includes("Output #0") &&
-                forwarderStatuses.get(streamId)?.status === "connecting"
+                currentStatus === "connecting" &&
+                !hasConnected
             ) {
-                // Koneksi berhasil, reset retry
-                retryAttempts.delete(streamId);
+                hasConnected = true;
 
-                clearRetryTimer(streamId);
+                retryAttempts.delete(streamId);
 
                 updateStatus(streamId, "connected", {
                     connectedAt: new Date().toISOString(),
@@ -338,32 +454,124 @@ function startForwarder(
                     retryAttempt: 0,
                     maxRetries: MAX_RETRIES,
                 });
-            }
 
-            /* ---------------------------------------------
-               ERROR DETECTION
-            --------------------------------------------- */
-
-            if (
-                /error|failed|failure|refused|timed out|i\/o error/i.test(line)
-            ) {
-                const currentStatus =
-                    forwarderStatuses.get(streamId)?.status;
-
-                if (
-                    currentStatus === "connecting" ||
-                    currentStatus === "connected"
-                ) {
-                    updateStatus(streamId, currentStatus, {
-                        lastError: message,
-                    });
-                }
+                console.log(
+                    `[Forwarder] Output processing detected: ${streamId}`
+                );
             }
         }
+
+        /* ================================================
+           PROGRESS END
+        ================================================ */
+
+        if (key === "progress" && value === "end") {
+            console.log(
+                `[Forwarder] FFmpeg progress ended: ${streamId}`
+            );
+        }
+    }
+
+    ffmpeg.stdout.on("data", (data) => {
+        stdoutBuffer += data.toString();
+
+        const lines = stdoutBuffer.split(
+            /\r\n|\n|\r/
+        );
+
+        stdoutBuffer = lines.pop() || "";
+
+        lines.forEach(handleProgressLine);
+    });
+
+    ffmpeg.stdout.on("end", () => {
+        if (stdoutBuffer.trim()) {
+            handleProgressLine(stdoutBuffer);
+        }
+
+        stdoutBuffer = "";
     });
 
     /* =====================================================
-       FFMPEG SPAWN EVENT
+       HANDLE FFMPEG STDERR
+    ===================================================== */
+
+    function handleStderrLine(rawLine) {
+        const line = String(rawLine || "").trim();
+
+        if (!line) {
+            return;
+        }
+
+        const safeMessage =
+            sanitizeLog(line, secrets);
+
+        console.log(
+            `[FFmpeg][${streamId}] ${safeMessage}`
+        );
+
+        /* ================================================
+           OUTPUT / CONNECTION ERROR DETECTION
+        ================================================ */
+
+        const isOutputError =
+            /error opening output|i\/o error|connection refused|connection reset|broken pipe|timed out|timeout|failed to update header|could not write header|unable to connect|authentication failed|server error|error writing trailer|av_interleaved_write_frame.*error|failed to connect|invalid argument.*output|network is unreachable|host is unreachable/i
+                .test(line);
+
+        if (isOutputError) {
+            hasOutputError = true;
+
+            const currentStatus =
+                forwarderStatuses.get(streamId)?.status;
+
+            if (
+                currentStatus === "connecting" ||
+                currentStatus === "connected"
+            ) {
+                updateStatus(streamId, currentStatus, {
+                    lastError: safeMessage,
+                });
+            }
+
+            return;
+        }
+
+        /* ================================================
+           CONNECTION INFORMATION
+        ================================================ */
+
+        if (
+            /opening .* for writing|output #0.*flv/i
+                .test(line)
+        ) {
+            console.log(
+                `[Forwarder] FFmpeg output initialization detected: ${streamId}`
+            );
+        }
+    }
+
+    ffmpeg.stderr.on("data", (data) => {
+        stderrBuffer += data.toString();
+
+        const lines = stderrBuffer.split(
+            /\r\n|\n|\r/
+        );
+
+        stderrBuffer = lines.pop() || "";
+
+        lines.forEach(handleStderrLine);
+    });
+
+    ffmpeg.stderr.on("end", () => {
+        if (stderrBuffer.trim()) {
+            handleStderrLine(stderrBuffer);
+        }
+
+        stderrBuffer = "";
+    });
+
+    /* =====================================================
+       SPAWN EVENT
     ===================================================== */
 
     ffmpeg.on("spawn", () => {
@@ -373,31 +581,45 @@ function startForwarder(
     });
 
     /* =====================================================
-       FFMPEG ERROR EVENT
+       PROCESS ERROR
     ===================================================== */
 
     ffmpeg.on("error", (error) => {
+        processErrorHandled = true;
+
+        const safeError =
+            sanitizeLog(error.message, secrets);
+
         console.error(
-            `[Forwarder] Process error (${streamId}): ${error.message}`
+            `[Forwarder] Process error (${streamId}): ${safeError}`
         );
 
-        if (activeForwarders.get(streamId) === ffmpeg) {
+        if (
+            activeForwarders.get(streamId) === ffmpeg
+        ) {
             activeForwarders.delete(streamId);
         }
+
+        clearStopTimer(streamId);
 
         const currentStatus =
             forwarderStatuses.get(streamId)?.status;
 
-        // Jangan retry jika sedang dihentikan
         if (
             currentStatus === "stopping" ||
             currentStatus === "stopped"
         ) {
+            cleanupForwarderState(streamId);
+
+            updateStatus(streamId, "stopped", {
+                stoppedAt: new Date().toISOString(),
+            });
+
             return;
         }
 
         updateStatus(streamId, "failed", {
-            lastError: error.message,
+            lastError: safeError,
             stoppedAt: new Date().toISOString(),
         });
 
@@ -405,10 +627,16 @@ function startForwarder(
     });
 
     /* =====================================================
-       FFMPEG CLOSE EVENT
+       PROCESS CLOSE
     ===================================================== */
 
     ffmpeg.on("close", (code, signal) => {
+        if (closeHandled) {
+            return;
+        }
+
+        closeHandled = true;
+
         console.log(
             `[Forwarder] Process closed: ${streamId}`
         );
@@ -423,21 +651,26 @@ function startForwarder(
             );
         }
 
-        if (activeForwarders.get(streamId) === ffmpeg) {
+        if (
+            activeForwarders.get(streamId) === ffmpeg
+        ) {
             activeForwarders.delete(streamId);
         }
+
+        clearStopTimer(streamId);
 
         const currentStatus =
             forwarderStatuses.get(streamId)?.status;
 
-        /* ---------------------------------------------
-           INTENTIONALLY STOPPED
-        --------------------------------------------- */
+        /* ================================================
+           USER STOP
+        ================================================ */
 
-        if (currentStatus === "stopping") {
-            clearRetryTimer(streamId);
-
-            retryAttempts.delete(streamId);
+        if (
+            currentStatus === "stopping" ||
+            currentStatus === "stopped"
+        ) {
+            cleanupForwarderState(streamId);
 
             updateStatus(streamId, "stopped", {
                 stoppedAt: new Date().toISOString(),
@@ -449,14 +682,20 @@ function startForwarder(
             return;
         }
 
-        /* ---------------------------------------------
-           NORMAL TERMINATION
-        --------------------------------------------- */
+        /* ================================================
+           PROCESS ERROR ALREADY HANDLED
+        ================================================ */
 
-        if (code === 0) {
-            clearRetryTimer(streamId);
+        if (processErrorHandled) {
+            return;
+        }
 
-            retryAttempts.delete(streamId);
+        /* ================================================
+           NORMAL EXIT
+        ================================================ */
+
+        if (code === 0 && !hasOutputError) {
+            cleanupForwarderState(streamId);
 
             updateStatus(streamId, "stopped", {
                 stoppedAt: new Date().toISOString(),
@@ -467,25 +706,31 @@ function startForwarder(
             return;
         }
 
-        /* ---------------------------------------------
-           UNEXPECTED TERMINATION
-        --------------------------------------------- */
+        /* ================================================
+           UNEXPECTED EXIT
+        ================================================ */
+
+        const previousError =
+            forwarderStatuses.get(streamId)?.lastError;
+
+        const errorMessage =
+            hasOutputError && previousError
+                ? previousError
+                : code !== null
+                    ? `FFmpeg exited with code ${code}`
+                    : "FFmpeg terminated unexpectedly";
 
         updateStatus(streamId, "failed", {
             stoppedAt: new Date().toISOString(),
             exitCode: code,
             signal: signal || null,
-            lastError:
-                code !== null
-                    ? `FFmpeg exited with code ${code}`
-                    : "FFmpeg terminated unexpectedly",
+            lastError: errorMessage,
         });
 
         console.warn(
             `[Forwarder] Relay ended unexpectedly: ${streamId}`
         );
 
-        // Retry otomatis
         scheduleRetry(streamId);
     });
 
@@ -493,36 +738,171 @@ function startForwarder(
 }
 
 /* =========================================================
+   START FORWARDER
+========================================================= */
+
+function startForwarder(
+    streamId,
+    sourceUrl,
+    destinationUrl,
+    metadata = {}
+) {
+    const cleanSourceUrl =
+        String(sourceUrl || "").trim();
+
+    const cleanDestinationUrl =
+        String(destinationUrl || "").trim();
+
+    /* =====================================================
+       REQUIRED URL VALIDATION
+    ===================================================== */
+
+    if (
+        !cleanSourceUrl ||
+        !cleanDestinationUrl
+    ) {
+        updateStatus(streamId, "failed", {
+            lastError:
+                "Missing sourceUrl or destinationUrl",
+            stoppedAt: new Date().toISOString(),
+        });
+
+        return false;
+    }
+
+    /* =====================================================
+       PROTOCOL VALIDATION
+    ===================================================== */
+
+    if (
+        !/^rtmps?:\/\//i.test(cleanSourceUrl)
+    ) {
+        updateStatus(streamId, "failed", {
+            lastError:
+                "Source URL must use RTMP or RTMPS",
+            stoppedAt: new Date().toISOString(),
+        });
+
+        return false;
+    }
+
+    if (
+        !/^rtmps?:\/\//i.test(cleanDestinationUrl)
+    ) {
+        updateStatus(streamId, "failed", {
+            lastError:
+                "Destination URL must use RTMP or RTMPS",
+            stoppedAt: new Date().toISOString(),
+        });
+
+        return false;
+    }
+
+    /* =====================================================
+       DUPLICATE PROCESS PROTECTION
+    ===================================================== */
+
+    if (activeForwarders.has(streamId)) {
+        console.log(
+            `[Forwarder] Forwarder already active: ${streamId}`
+        );
+
+        return false;
+    }
+
+    clearRetryTimer(streamId);
+    clearStopTimer(streamId);
+
+    // A new manual start resets the retry counter.
+    retryAttempts.delete(streamId);
+
+    const config = {
+        sourceUrl: cleanSourceUrl,
+        destinationUrl: cleanDestinationUrl,
+        metadata,
+    };
+
+    forwarderConfigs.set(streamId, config);
+
+    return launchForwarder(
+        streamId,
+        config,
+        { isRetry: false }
+    );
+}
+
+/* =========================================================
+   MANUAL RETRY
+========================================================= */
+
+function retryForwarder(streamId) {
+    const config =
+        forwarderConfigs.get(streamId);
+
+    if (!config) {
+        console.warn(
+            `[Forwarder] Manual retry unavailable: config not found for ${streamId}`
+        );
+
+        return false;
+    }
+
+    if (activeForwarders.has(streamId)) {
+        console.warn(
+            `[Forwarder] Manual retry skipped: process already active for ${streamId}`
+        );
+
+        return false;
+    }
+
+    clearRetryTimer(streamId);
+    clearStopTimer(streamId);
+
+    retryAttempts.delete(streamId);
+
+    return launchForwarder(
+        streamId,
+        config,
+        { isRetry: false }
+    );
+}
+
+/* =========================================================
    STOP FORWARDER
 ========================================================= */
 
 function stopForwarder(streamId) {
-    // Batalkan retry timer
     clearRetryTimer(streamId);
-
-    // Reset retry counter
     retryAttempts.delete(streamId);
 
-    const ffmpeg = activeForwarders.get(streamId);
+    const ffmpeg =
+        activeForwarders.get(streamId);
 
-    // Jika proses FFmpeg tidak aktif
+    /* =====================================================
+       NO ACTIVE PROCESS
+    ===================================================== */
+
     if (!ffmpeg) {
         const currentStatus =
             forwarderStatuses.get(streamId)?.status;
 
-        // Relay sedang reconnect atau menunggu retry
         if (
-            currentStatus === "reconnecting" ||
-            currentStatus === "connecting" ||
-            currentStatus === "failed"
+            [
+                "connecting",
+                "connected",
+                "reconnecting",
+                "failed",
+            ].includes(currentStatus)
         ) {
+            cleanupForwarderState(streamId);
+
             updateStatus(streamId, "stopped", {
                 stoppedAt: new Date().toISOString(),
                 lastError: null,
             });
 
             console.log(
-                `[Forwarder] Retry cancelled and stopped: ${streamId}`
+                `[Forwarder] Forwarder stopped: ${streamId}`
             );
 
             return true;
@@ -535,6 +915,10 @@ function stopForwarder(streamId) {
         return false;
     }
 
+    /* =====================================================
+       STOP PROCESS
+    ===================================================== */
+
     console.log(
         `[Forwarder] Stopping: ${streamId}`
     );
@@ -544,14 +928,53 @@ function stopForwarder(streamId) {
     try {
         ffmpeg.kill("SIGTERM");
 
+        /* ================================================
+           FORCE STOP TIMEOUT
+        ================================================ */
+
+        const timer = setTimeout(() => {
+            const currentProcess =
+                activeForwarders.get(streamId);
+
+            if (currentProcess === ffmpeg) {
+                console.warn(
+                    `[Forwarder] Force stopping process: ${streamId}`
+                );
+
+                try {
+                    ffmpeg.kill("SIGKILL");
+                } catch (error) {
+                    const safeError =
+                        sanitizeLog(
+                            error.message,
+                            getForwarderSecrets(streamId)
+                        );
+
+                    console.error(
+                        `[Forwarder] Force stop error (${streamId}): ${safeError}`
+                    );
+                }
+            }
+
+            stopTimers.delete(streamId);
+        }, STOP_TIMEOUT_MS);
+
+        stopTimers.set(streamId, timer);
+
         return true;
     } catch (error) {
+        const safeError =
+            sanitizeLog(
+                error.message,
+                getForwarderSecrets(streamId)
+            );
+
         console.error(
-            `[Forwarder] Failed to stop ${streamId}: ${error.message}`
+            `[Forwarder] Failed to stop ${streamId}: ${safeError}`
         );
 
         updateStatus(streamId, "failed", {
-            lastError: error.message,
+            lastError: safeError,
         });
 
         return false;
@@ -559,51 +982,39 @@ function stopForwarder(streamId) {
 }
 
 /* =========================================================
-   STOP ALL FORWARDERS FOR STREAM
-
-   Menghentikan semua destination milik satu stream.
+   STOP FORWARDERS BY SOURCE
 ========================================================= */
 
 function stopForwardersByStream(streamId) {
-    const prefix = `${streamId}_destination_`;
+    const prefix =
+        `${streamId}_destination_`;
 
-    // Forwarder yang sedang aktif
-    const activeIds = Array.from(
-        activeForwarders.keys()
-    ).filter((id) => id.startsWith(prefix));
+    const allForwarderIds = new Set([
+        ...activeForwarders.keys(),
+        ...retryTimers.keys(),
+        ...forwarderStatuses.keys(),
+    ]);
 
-    // Forwarder yang sedang menunggu retry
-    const retryIds = Array.from(
-        retryTimers.keys()
-    ).filter((id) => id.startsWith(prefix));
+    const forwarderIds =
+        Array.from(allForwarderIds).filter((id) => {
+            if (!id.startsWith(prefix)) {
+                return false;
+            }
 
-    // Forwarder yang statusnya masih berjalan
-    const statusIds = Array.from(
-        forwarderStatuses.keys()
-    ).filter((id) => {
-        if (!id.startsWith(prefix)) {
-            return false;
-        }
+            const status =
+                forwarderStatuses.get(id)?.status;
 
-        const status =
-            forwarderStatuses.get(id)?.status;
-
-        return [
-            "connecting",
-            "connected",
-            "reconnecting",
-            "stopping",
-        ].includes(status);
-    });
-
-    // Gabungkan semua ID tanpa duplikasi
-    const forwarderIds = [
-        ...new Set([
-            ...activeIds,
-            ...retryIds,
-            ...statusIds,
-        ]),
-    ];
+            return (
+                activeForwarders.has(id) ||
+                retryTimers.has(id) ||
+                [
+                    "connecting",
+                    "connected",
+                    "reconnecting",
+                    "stopping",
+                ].includes(status)
+            );
+        });
 
     forwarderIds.forEach((forwarderId) => {
         stopForwarder(forwarderId);
@@ -617,24 +1028,54 @@ function stopForwardersByStream(streamId) {
 }
 
 /* =========================================================
-   GET ACTIVE FORWARDERS
+   STOP FORWARDERS BY DESTINATION
+========================================================= */
+
+function stopForwardersByDestination(destinationId) {
+    const suffix =
+        `_destination_${destinationId}`;
+
+    const allForwarderIds = new Set([
+        ...activeForwarders.keys(),
+        ...retryTimers.keys(),
+        ...forwarderStatuses.keys(),
+    ]);
+
+    const forwarderIds =
+        Array.from(allForwarderIds).filter((id) => {
+            if (!id.endsWith(suffix)) {
+                return false;
+            }
+
+            return (
+                activeForwarders.has(id) ||
+                retryTimers.has(id) ||
+                stopTimers.has(id)
+            );
+        });
+
+    forwarderIds.forEach((forwarderId) => {
+        stopForwarder(forwarderId);
+    });
+
+    console.log(
+        `[Forwarder] Stopped ${forwarderIds.length} forwarder(s) for destination ${destinationId}`
+    );
+
+    return forwarderIds.length;
+}
+
+/* =========================================================
+   GETTERS
 ========================================================= */
 
 function getActiveForwarders() {
     return Array.from(activeForwarders.keys());
 }
 
-/* =========================================================
-   GET SINGLE FORWARDER STATUS
-========================================================= */
-
 function getForwarderStatus(streamId) {
     return forwarderStatuses.get(streamId) || null;
 }
-
-/* =========================================================
-   GET ALL FORWARDER STATUSES
-========================================================= */
 
 function getForwarderStatuses() {
     return Array.from(forwarderStatuses.values());
@@ -646,8 +1087,10 @@ function getForwarderStatuses() {
 
 module.exports = {
     startForwarder,
+    retryForwarder,
     stopForwarder,
     stopForwardersByStream,
+    stopForwardersByDestination,
     getActiveForwarders,
     getForwarderStatus,
     getForwarderStatuses,

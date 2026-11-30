@@ -15,7 +15,7 @@ const forwarderRoutes = require("./routes/forwarderRoutes");
 const activityLogRoutes = require("./routes/activityLogRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const systemRoutes = require("./routes/systemRoutes");
-
+const facebookOAuthRoutes = require("./routes/facebookOAuthRoutes");
 /* =========================================================
    INITIALIZE EXPRESS
    ========================================================= */
@@ -157,7 +157,14 @@ app.use(
   "/api/channel-limit-requests",
   channelLimitRequestRoutes
 );
+/* =========================================================
+   FACEBOOK OAUTH ROUTES
+   ========================================================= */
 
+app.use(
+  "/api/oauth/facebook",
+  facebookOAuthRoutes
+);
 
 /* =========================================================
    EXPORT APPLICATION

@@ -1,3 +1,4 @@
+
 /* =========================================================
    SOURCE CONTROLLER
    ========================================================= */
@@ -151,6 +152,23 @@ const createSource = (req, res) => {
       "[Source Controller] Create error:",
       error.message
     );
+
+    /* =====================================================
+       CHANNEL LIMIT REACHED
+       ===================================================== */
+
+    if (error.code === "CHANNEL_LIMIT_REACHED") {
+      return res.status(409).json({
+        success: false,
+        code: error.code,
+        message: error.message,
+        details: error.details,
+      });
+    }
+
+    /* =====================================================
+       GENERAL ERROR
+       ===================================================== */
 
     res.status(500).json({
       success: false,

@@ -283,17 +283,18 @@
     "userId": "user_1795709223413",
     "name": "test1",
     "platform": "youtube",
-    "status": "connected",
+    "status": "disabled",
     "streamKey": "xaxsxaxszZZAZA",
     "streamUrl": "rtmp://a.rtmp.youtube.com/live3",
-    "createdAt": "2026-11-27T05:29:56.620Z"
+    "createdAt": "2026-11-27T05:29:56.620Z",
+    "updatedAt": "2026-11-30T13:26:24.822Z"
   },
   {
     "id": 38,
     "userId": "user_1795709223413",
     "name": "test2",
     "platform": "youtube",
-    "status": "connected",
+    "status": "disabled",
     "streamKey": "xaxaxa",
     "streamUrl": "rtmp://a.rtmp.youtube.com/live3",
     "createdAt": "2026-11-27T05:33:45.229Z"
@@ -317,5 +318,154 @@
     "streamKey": "6rjt-kb2v-a0p5-x6tt-69u8",
     "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
     "createdAt": "2026-11-28T09:05:55.300Z"
+  },
+  {
+    "id": 41,
+    "userId": "user_1795709223413",
+    "name": "test3",
+    "platform": "youtube",
+    "status": "disabled",
+    "streamKey": "3yyk-ftp0-dadq-auq9-drxx",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-29T01:50:08.916Z"
+  },
+  {
+    "id": 42,
+    "userId": "user_1795709223413",
+    "name": "test4",
+    "platform": "youtube",
+    "status": "disabled",
+    "streamKey": "1rt4-37c5-h63j-fmxc-adu2",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-29T02:03:36.108Z"
+  },
+  {
+    "id": 43,
+    "userId": "user_1795709223413",
+    "name": "test5",
+    "platform": "youtube",
+    "status": "disabled",
+    "streamKey": "99eb-wagc-9ht0-4pwh-4t7qx",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-29T03:49:04.788Z"
+  },
+  {
+    "id": 44,
+    "userId": "user_1795709223413",
+    "name": "test6",
+    "platform": "youtube",
+    "status": "disabled",
+    "streamKey": "pxuf-c6d8-gvjd-4qad-5gf8",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-30T04:18:06.771Z",
+    "updatedAt": "2026-11-30T08:48:46.044Z"
+  },
+  {
+    "id": 45,
+    "userId": "user_1795709223413",
+    "name": "test7",
+    "platform": "youtube",
+    "status": "disabled",
+    "streamKey": "8pua-pgvt-p51d-y2gf-2bzt",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-30T04:53:51.858Z"
+  },
+  {
+    "id": 46,
+    "userId": "user_1795709223413",
+    "name": "test8",
+    "platform": "youtube",
+    "status": "disabled",
+    "streamKey": "duxc-sjct-pzue-btu2-1mzs",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-30T05:06:26.188Z"
+  },
+  {
+    "id": 47,
+    "userId": "user_1795709223413",
+    "name": "test9",
+    "platform": "youtube",
+    "status": "disabled",
+    "streamKey": "jwaz-g08k-a1y6-7r9e-6xx7",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-30T05:26:38.712Z",
+    "updatedAt": "2026-11-30T08:44:06.275Z"
+  },
+  {
+    "id": 48,
+    "userId": "user_1795709223413",
+    "name": "test10",
+    "platform": "youtube",
+    "status": "disabled",
+    "streamKey": "h7r8-wxkv-qucu-da2z-bxaw",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-30T05:48:40.009Z",
+    "updatedAt": "2026-11-30T08:49:40.928Z"
+  },
+  {
+    "id": 49,
+    "userId": "user_1795709223413",
+    "name": "test11",
+    "platform": "youtube",
+    "status": "disabled",
+    "streamKey": "uqpt-p6j1-ru48-mh1x-1wv1",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-30T08:48:57.584Z",
+    "updatedAt": "2026-11-30T08:59:11.487Z"
+  },
+  {
+    "id": 50,
+    "userId": "user_1795709223413",
+    "name": "test12",
+    "platform": "youtube",
+    "status": "connected",
+    "streamKey": "8pua-pgvt-p51d-y2gf-2bzt",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-30T12:06:17.088Z",
+    "updatedAt": "2026-11-30T13:42:38.505Z"
+  },
+  {
+    "id": 51,
+    "userId": "user_1795709223413",
+    "name": "test13",
+    "platform": "youtube",
+    "status": "connected",
+    "streamKey": "m4c1-hzfa-11pm-vekc-dyb4",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-30T12:06:29.609Z",
+    "updatedAt": "2026-11-30T13:41:06.105Z"
+  },
+  {
+    "id": 52,
+    "userId": "user_1795709223413",
+    "name": "test14",
+    "platform": "youtube",
+    "status": "connected",
+    "streamKey": "43mk-q6bm-jv5m-ak2e-413x",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-30T12:25:15.909Z",
+    "updatedAt": "2026-11-30T13:41:04.712Z"
+  },
+  {
+    "id": 53,
+    "userId": "user_1795709223413",
+    "name": "test15",
+    "platform": "youtube",
+    "status": "connected",
+    "streamKey": "fey4-m8g7-ws9a-51hd-2rma",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-30T13:29:52.270Z",
+    "updatedAt": "2026-11-30T13:40:21.732Z"
+  },
+  {
+    "id": 54,
+    "userId": "user_1795709223413",
+    "name": "test16",
+    "platform": "youtube",
+    "status": "connected",
+    "streamKey": "02b9-25t3-23d8-6q3a-2qk5",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-11-30T13:39:33.863Z",
+    "updatedAt": "2026-11-30T13:40:20.360Z"
   }
 ]
