@@ -1,4 +1,3 @@
-
 /* =========================================================
    DESTINATION CONTROLLER
    ========================================================= */
@@ -30,9 +29,16 @@ const createActivityLog = (logData) => {
    ========================================================= */
 
 const getErrorStatus = (error) => {
-  const message = String(error?.message || "").toLowerCase();
+  if (error?.code === "CHANNEL_LIMIT_REACHED") {
+    return 409;
+  }
 
-  /* Validation errors */
+  const message = String(
+    error?.message || ""
+  ).toLowerCase();
+
+  /* VALIDATION ERRORS */
+
   if (
     message.includes("required") ||
     message.includes("invalid") ||
@@ -47,7 +53,8 @@ const getErrorStatus = (error) => {
     return 400;
   }
 
-  /* Authorization errors */
+  /* AUTHORIZATION ERRORS */
+
   if (
     message.includes("unauthorized") ||
     message.includes("forbidden") ||
@@ -60,18 +67,70 @@ const getErrorStatus = (error) => {
   return 500;
 };
 
-const getErrorResponseMessage = (error, statusCode) => {
-  if (statusCode === 400 || statusCode === 403) {
+const getErrorResponseMessage = (
+  error,
+  statusCode
+) => {
+  if (
+    statusCode === 409 &&
+    error?.code === "CHANNEL_LIMIT_REACHED"
+  ) {
+    return "Channel limit reached. Upgrade your limit or remove an existing destination.";
+  }
+
+  if (
+    statusCode === 400 ||
+    statusCode === 403
+  ) {
     return error.message;
   }
 
   return "An internal server error occurred";
 };
 
+/* =========================================================
+   DESTINATION ID HELPER
+   ========================================================= */
+
 const getDestinationId = (id) => {
   const parsedId = Number(id);
 
-  return Number.isFinite(parsedId) ? parsedId : null;
+  return Number.isFinite(parsedId)
+    ? parsedId
+    : null;
+};
+
+/* =========================================================
+   GET CHANNEL LIMIT USAGE
+   ========================================================= */
+
+const getChannelLimitUsage = (req, res) => {
+  try {
+    const usage =
+      destinationService.getChannelLimitUsage(
+        req.session.user
+      );
+
+    return res.status(200).json({
+      success: true,
+      message:
+        "Channel limit usage retrieved successfully",
+      data: usage,
+    });
+  } catch (error) {
+    console.error(
+      "[Destination Controller] Channel limit usage error:",
+      error.message
+    );
+
+    return res.status(
+      error.statusCode || 500
+    ).json({
+      success: false,
+      message:
+        "Failed to retrieve channel limit usage",
+    });
+  }
 };
 
 /* =========================================================
@@ -87,7 +146,8 @@ const getAllDestinations = (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "Destinations retrieved successfully",
+      message:
+        "Destinations retrieved successfully",
       total: destinations.length,
       data: destinations,
     });
@@ -99,7 +159,8 @@ const getAllDestinations = (req, res) => {
 
     return res.status(500).json({
       success: false,
-      message: "Failed to retrieve destinations",
+      message:
+        "Failed to retrieve destinations",
     });
   }
 };
@@ -127,7 +188,8 @@ const getDestinationById = (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "Destination retrieved successfully",
+      message:
+        "Destination retrieved successfully",
       data: destination,
     });
   } catch (error) {
@@ -136,7 +198,8 @@ const getDestinationById = (req, res) => {
       error.message
     );
 
-    const statusCode = getErrorStatus(error);
+    const statusCode =
+      getErrorStatus(error);
 
     return res.status(statusCode).json({
       success: false,
@@ -174,7 +237,8 @@ const createDestination = (req, res) => {
     ) {
       return res.status(400).json({
         success: false,
-        message: "Name and platform are required",
+        message:
+          "Name and platform are required",
       });
     }
 
@@ -186,7 +250,9 @@ const createDestination = (req, res) => {
       destinationService.createDestination(
         {
           name: name.trim(),
-          platform: platform.trim().toLowerCase(),
+          platform: platform
+            .trim()
+            .toLowerCase(),
           status,
           streamKey,
           streamUrl,
@@ -218,7 +284,8 @@ const createDestination = (req, res) => {
 
     return res.status(201).json({
       success: true,
-      message: "Destination created successfully",
+      message:
+        "Destination created successfully",
       data: newDestination,
     });
   } catch (error) {
@@ -227,22 +294,42 @@ const createDestination = (req, res) => {
       error.message
     );
 
+    /* ACTIVITY LOG */
+
     createActivityLog({
       type: "error",
       category: "destination",
       title: "Destination creation failed",
       description: error.message,
-      destination: req.body?.name || "Unknown Destination",
+      destination:
+        req.body?.name ||
+        "Unknown Destination",
       metadata: {
-        platform: req.body?.platform || null,
+        platform:
+          req.body?.platform || null,
       },
     });
 
-    const statusCode = getErrorStatus(error);
+    /* ERROR RESPONSE */
+
+    const statusCode =
+      getErrorStatus(error);
 
     return res.status(statusCode).json({
       success: false,
-      message: getErrorResponseMessage(error, statusCode),
+      message:
+        getErrorResponseMessage(
+          error,
+          statusCode
+        ),
+
+      ...(error?.code ===
+      "CHANNEL_LIMIT_REACHED"
+        ? {
+            code: error.code,
+            details: error.details,
+          }
+        : {}),
     });
   }
 };
@@ -270,10 +357,12 @@ const updateDestination = (req, res) => {
     }
 
     /* =====================================================
-       STOP FORWARDER WHEN DESTINATION IS DISABLED
+       STOP FORWARDER WHEN DISABLED
        ===================================================== */
 
-    if (updatedDestination.status === "disabled") {
+    if (
+      updatedDestination.status === "disabled"
+    ) {
       try {
         stopForwardersByDestination(
           updatedDestination.id
@@ -296,11 +385,15 @@ const updateDestination = (req, res) => {
       title: "Destination updated",
       description:
         `${updatedDestination.name} (${updatedDestination.platform}) was successfully updated.`,
-      destination: updatedDestination.name,
+      destination:
+        updatedDestination.name,
       metadata: {
-        destinationId: updatedDestination.id,
-        platform: updatedDestination.platform,
-        status: updatedDestination.status,
+        destinationId:
+          updatedDestination.id,
+        platform:
+          updatedDestination.platform,
+        status:
+          updatedDestination.status,
       },
     });
 
@@ -310,7 +403,8 @@ const updateDestination = (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "Destination updated successfully",
+      message:
+        "Destination updated successfully",
       data: updatedDestination,
     });
   } catch (error) {
@@ -319,22 +413,33 @@ const updateDestination = (req, res) => {
       error.message
     );
 
+    /* ACTIVITY LOG */
+
     createActivityLog({
       type: "error",
       category: "destination",
       title: "Destination update failed",
       description: error.message,
-      destination: `Destination ID ${req.params.id}`,
+      destination:
+        `Destination ID ${req.params.id}`,
       metadata: {
-        destinationId: getDestinationId(req.params.id),
+        destinationId:
+          getDestinationId(req.params.id),
       },
     });
 
-    const statusCode = getErrorStatus(error);
+    /* ERROR RESPONSE */
+
+    const statusCode =
+      getErrorStatus(error);
 
     return res.status(statusCode).json({
       success: false,
-      message: getErrorResponseMessage(error, statusCode),
+      message:
+        getErrorResponseMessage(
+          error,
+          statusCode
+        ),
     });
   }
 };
@@ -361,7 +466,7 @@ const deleteDestination = (req, res) => {
     }
 
     /* =====================================================
-       STOP FORWARDER AFTER DESTINATION DELETION
+       STOP FORWARDER AFTER DELETION
        ===================================================== */
 
     try {
@@ -385,11 +490,15 @@ const deleteDestination = (req, res) => {
       title: "Destination deleted",
       description:
         `${deletedDestination.name} (${deletedDestination.platform}) was removed.`,
-      destination: deletedDestination.name,
+      destination:
+        deletedDestination.name,
       metadata: {
-        destinationId: deletedDestination.id,
-        platform: deletedDestination.platform,
-        previousStatus: deletedDestination.status,
+        destinationId:
+          deletedDestination.id,
+        platform:
+          deletedDestination.platform,
+        previousStatus:
+          deletedDestination.status,
       },
     });
 
@@ -399,7 +508,8 @@ const deleteDestination = (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "Destination deleted successfully",
+      message:
+        "Destination deleted successfully",
       data: deletedDestination,
     });
   } catch (error) {
@@ -408,22 +518,33 @@ const deleteDestination = (req, res) => {
       error.message
     );
 
+    /* ACTIVITY LOG */
+
     createActivityLog({
       type: "error",
       category: "destination",
       title: "Destination deletion failed",
       description: error.message,
-      destination: `Destination ID ${req.params.id}`,
+      destination:
+        `Destination ID ${req.params.id}`,
       metadata: {
-        destinationId: getDestinationId(req.params.id),
+        destinationId:
+          getDestinationId(req.params.id),
       },
     });
 
-    const statusCode = getErrorStatus(error);
+    /* ERROR RESPONSE */
+
+    const statusCode =
+      getErrorStatus(error);
 
     return res.status(statusCode).json({
       success: false,
-      message: getErrorResponseMessage(error, statusCode),
+      message:
+        getErrorResponseMessage(
+          error,
+          statusCode
+        ),
     });
   }
 };
@@ -433,6 +554,7 @@ const deleteDestination = (req, res) => {
    ========================================================= */
 
 module.exports = {
+  getChannelLimitUsage,
   getAllDestinations,
   getDestinationById,
   createDestination,

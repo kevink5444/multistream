@@ -393,15 +393,15 @@ function DestinationModal({
   const handleAutomatic = () => {
     setError("");
 
-    if (platform !== "youtube") {
+    if (platform !== "youtube" && platform !== "facebook") {
       setError(
-        "Automatic connection is currently available for YouTube only."
+        "Automatic connection is currently available for YouTube and Facebook only."
       );
 
       return;
     }
 
-    onAutomatic?.();
+    onAutomatic?.(platform);
   };
 
   /* =====================================================
@@ -427,9 +427,9 @@ function DestinationModal({
     /* AUTOMATIC VALIDATION */
 
     if (connectionMethod === "automatic") {
-      if (platform !== "youtube") {
+      if (platform !== "youtube" && platform !== "facebook") {
         setError(
-          "Automatic connection is currently available for YouTube only."
+          "Automatic connection is currently available for YouTube and Facebook only."
         );
 
         return;
@@ -489,7 +489,8 @@ function DestinationModal({
   const currentPlatformConfig =
     platformConfig[platform] || platformConfig.custom;
 
-  const isAutomaticAvailable = platform === "youtube";
+  const isAutomaticAvailable =
+    platform === "youtube" || platform === "facebook";
 
   /* =====================================================
      RENDER
@@ -1036,12 +1037,308 @@ function YouTubeLiveModal({ onClose, onCreate, creating }) {
 }
 
 /* =====================================================
+   CREATE FACEBOOK LIVE MODAL
+===================================================== */
+
+function FacebookLiveModal({
+  account,
+  onClose,
+  onCreate,
+  creating,
+}) {
+  const [targetType, setTargetType] = useState("page");
+  const [pages, setPages] = useState([]);
+  const [selectedPageId, setSelectedPageId] = useState("");
+  const [loadingPages, setLoadingPages] = useState(true);
+  const [pagesError, setPagesError] = useState("");
+
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [status, setStatus] = useState("LIVE_NOW");
+
+  const loadPages = async () => {
+    try {
+      setLoadingPages(true);
+      setPagesError("");
+
+      const result = await api.getFacebookPages();
+      const pageList = Array.isArray(result.pages) ? result.pages : [];
+
+      setPages(pageList);
+
+      if (pageList.length > 0) {
+        setSelectedPageId(String(pageList[0].id));
+      } else {
+        setSelectedPageId("");
+      }
+    } catch (err) {
+      console.error("Failed to fetch Facebook Pages:", err);
+      setPagesError(
+        err.message || "Failed to load Facebook Pages."
+      );
+      setPages([]);
+    } finally {
+      setLoadingPages(false);
+    }
+  };
+
+  useEffect(() => {
+    loadPages();
+  }, []);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (targetType === "page" && !selectedPageId) {
+      setPagesError("Please select a Facebook Page first.");
+      return;
+    }
+
+    const producerTab = window.open(
+      `${window.location.origin}/?facebook-live-creating=1`,
+      "_blank"
+    );
+
+    if (!producerTab) {
+      window.alert(
+        "Popup blocked. Please allow popups for MultiStream and try again."
+      );
+      return;
+    }
+
+    onCreate(
+      {
+        title: title.trim(),
+        description,
+        targetType,
+        pageId: targetType === "page" ? selectedPageId : undefined,
+        status,
+      },
+      producerTab
+    );
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      onClick={() => {
+        if (!creating) onClose();
+      }}
+    >
+      <div
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-[#11111a] shadow-2xl"
+        onClick={(event) => event.stopPropagation()}
+      >
+        {/* HEADER */}
+        <div className="flex items-center justify-between border-b border-white/10 p-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10">
+              <FaFacebook className="h-5 w-5 text-blue-500" />
+            </div>
+
+            <div>
+              <h2 className="text-lg font-semibold text-white">
+                Create Facebook Live
+              </h2>
+              <p className="mt-1 text-xs text-zinc-500">
+                {account?.name
+                  ? `Connected as ${account.name}`
+                  : "Configure your Facebook Live stream"}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={creating}
+            className="rounded-lg p-2 text-zinc-400 transition hover:bg-white/5 hover:text-white disabled:opacity-50"
+            aria-label="Close modal"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* FORM */}
+        <form onSubmit={handleSubmit} className="space-y-5 p-5">
+          {/* TARGET TYPE */}
+          <div>
+            <label className="mb-2 block text-sm text-zinc-300">
+              Broadcast Target
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                disabled={creating}
+                onClick={() => setTargetType("page")}
+                className={`rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
+                  targetType === "page"
+                    ? "border-blue-500/50 bg-blue-500/15 text-blue-400"
+                    : "border-white/10 bg-white/[0.02] text-zinc-400 hover:bg-white/5"
+                }`}
+              >
+                Facebook Page
+              </button>
+              <button
+                type="button"
+                disabled={creating}
+                onClick={() => setTargetType("profile")}
+                className={`rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
+                  targetType === "profile"
+                    ? "border-blue-500/50 bg-blue-500/15 text-blue-400"
+                    : "border-white/10 bg-white/[0.02] text-zinc-400 hover:bg-white/5"
+                }`}
+              >
+                Personal Profile
+              </button>
+            </div>
+          </div>
+
+          {/* FACEBOOK PAGE SELECTOR */}
+          {targetType === "page" && (
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <label className="text-sm text-zinc-300">
+                  Select Facebook Page
+                </label>
+                <button
+                  type="button"
+                  onClick={loadPages}
+                  disabled={loadingPages || creating}
+                  className="text-xs text-blue-400 hover:text-blue-300 disabled:opacity-50"
+                >
+                  {loadingPages ? "Loading..." : "Refresh Pages"}
+                </button>
+              </div>
+
+              {loadingPages ? (
+                <div className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-zinc-400">
+                  Loading Facebook Pages...
+                </div>
+              ) : pages.length > 0 ? (
+                <select
+                  value={selectedPageId}
+                  onChange={(event) => {
+                    setSelectedPageId(event.target.value);
+                    setPagesError("");
+                  }}
+                  disabled={creating}
+                  className="w-full rounded-xl border border-white/10 bg-[#1c1c26] px-4 py-3 text-sm text-white outline-none transition focus:border-blue-500/50 disabled:opacity-50"
+                >
+                  {pages.map((page) => (
+                    <option key={page.id} value={page.id}>
+                      {page.name} ({page.id})
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-xs text-amber-300">
+                  Tidak ada Facebook Page ditemukan pada akun ini. Pastikan akun Anda mengelola Page atau pilih <strong>Personal Profile</strong>.
+                </div>
+              )}
+
+              {pagesError && (
+                <p className="mt-2 text-xs text-red-400">
+                  {pagesError}
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* TITLE */}
+          <div>
+            <label className="mb-2 block text-sm text-zinc-300">
+              Stream Title
+            </label>
+            <input
+              type="text"
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+              placeholder="Enter your Facebook Live title"
+              required
+              disabled={creating}
+              className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition focus:border-blue-500/50 disabled:opacity-50"
+            />
+          </div>
+
+          {/* DESCRIPTION */}
+          <div>
+            <label className="mb-2 block text-sm text-zinc-300">
+              Description
+            </label>
+            <textarea
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+              placeholder="Describe your Facebook live stream..."
+              rows={3}
+              disabled={creating}
+              className="w-full resize-none rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition focus:border-blue-500/50 disabled:opacity-50"
+            />
+          </div>
+
+          {/* PUBLISH STATUS */}
+          <div>
+            <label className="mb-2 block text-sm text-zinc-300">
+              Publish Mode
+            </label>
+            <select
+              value={status}
+              onChange={(event) => setStatus(event.target.value)}
+              disabled={creating}
+              className="w-full rounded-xl border border-white/10 bg-[#1c1c26] px-4 py-3 text-sm text-white outline-none transition focus:border-blue-500/50 disabled:opacity-50"
+            >
+              <option value="LIVE_NOW">
+                Go Live Immediately (LIVE_NOW)
+              </option>
+              <option value="UNPUBLISHED">
+                Unpublished / Test Preview (UNPUBLISHED)
+              </option>
+            </select>
+            <p className="mt-2 text-xs text-zinc-500">
+              LIVE_NOW akan langsung menayangkan siaran saat encoder mulai mengirim stream.
+            </p>
+          </div>
+
+          {/* ACTIONS */}
+          <div className="flex justify-end gap-3 border-t border-white/10 pt-5">
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={creating}
+              className="rounded-xl border border-white/10 px-4 py-2.5 text-sm text-zinc-400 transition hover:bg-white/5 hover:text-white disabled:opacity-50"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              disabled={
+                creating ||
+                !title.trim() ||
+                (targetType === "page" && !selectedPageId)
+              }
+              className="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <FaFacebook className="h-4 w-4" />
+              {creating ? "Creating Live..." : "Create Live"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+/* =====================================================
    DESTINATIONS PAGE
 ===================================================== */
 
  export default function Destinations() {
   const [destinations, setDestinations] = useState([]);
-
+/* CHANNEL LIMIT */
+  const [channelLimit, setChannelLimit] = useState(null);
+  const [channelLimitLoading, setChannelLimitLoading] = useState(true);
+  const [channelLimitError, setChannelLimitError] = useState("");
   const [search, setSearch] = useState("");
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -1064,6 +1361,19 @@ function YouTubeLiveModal({ onClose, onCreate, creating }) {
   const [creatingYoutubeLive, setCreatingYoutubeLive] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [successLink, setSuccessLink] = useState("");
+  const [successLinkLabel, setSuccessLinkLabel] = useState(
+    "Buka YouTube Live Control Room"
+  );
+
+  /* FACEBOOK OAUTH CONNECTION */
+  const [facebookConnected, setFacebookConnected] = useState(false);
+  const [facebookExpired, setFacebookExpired] = useState(false);
+  const [facebookAccount, setFacebookAccount] = useState(null);
+  const [facebookConnectionLoading, setFacebookConnectionLoading] = useState(true);
+  const [facebookActionLoading, setFacebookActionLoading] = useState(false);
+  const facebookOauthPopupRef = useRef(null);
+  const [facebookLiveModalOpen, setFacebookLiveModalOpen] = useState(false);
+  const [creatingFacebookLive, setCreatingFacebookLive] = useState(false);
 
   /* ENCODER CONFIGURATION */
 
@@ -1080,6 +1390,40 @@ function YouTubeLiveModal({ onClose, onCreate, creating }) {
 
   const [copied, setCopied] = useState("");
   /* =====================================================
+   FETCH CHANNEL LIMIT USAGE
+===================================================== */
+
+const fetchChannelLimitUsage = async () => {
+  try {
+    setChannelLimitLoading(true);
+    setChannelLimitError("");
+
+    const response = await api.getChannelLimitUsage();
+
+    const usage = response?.data;
+
+    if (!usage) {
+      throw new Error("Channel limit data is unavailable.");
+    }
+
+    setChannelLimit(usage);
+
+    return usage;
+  } catch (error) {
+    console.error("Failed to fetch channel limit:", error);
+
+    setChannelLimitError(
+      error.message || "Failed to load channel limit."
+    );
+
+    setChannelLimit(null);
+
+    return null;
+  } finally {
+    setChannelLimitLoading(false);
+  }
+};
+  /* =====================================================
      FETCH DESTINATIONS
   ===================================================== */
 
@@ -1091,10 +1435,12 @@ function YouTubeLiveModal({ onClose, onCreate, creating }) {
       const response = await api.getDestinations();
 
       const mappedDestinations = response.data.map(
-        mapDestination
+      mapDestination
       );
 
       setDestinations(mappedDestinations);
+
+      await fetchChannelLimitUsage();
     } catch (error) {
       console.error(
         "Failed to fetch destinations:",
@@ -1109,6 +1455,31 @@ function YouTubeLiveModal({ onClose, onCreate, creating }) {
       setLoading(false);
     }
   };
+  /* =====================================================
+   CHECK CHANNEL CREATION PERMISSION
+===================================================== */
+
+const checkChannelCreationPermission = async () => {
+  const usage = await fetchChannelLimitUsage();
+
+  if (!usage) {
+    setError(
+      "Unable to verify channel limit. Please try again."
+    );
+
+    return false;
+  }
+
+  if (!usage.canCreate) {
+    setError(
+      `Channel limit reached (${usage.channelsInUse}/${usage.effectiveLimit}). Request additional channels to continue.`
+    );
+
+    return false;
+  }
+
+  return true;
+};
 
   /* =====================================================
      YOUTUBE OAUTH STATUS & ACTIONS
@@ -1190,12 +1561,129 @@ const connectYouTube = () => {
     }
   };
 
+  /* =====================================================
+     FACEBOOK OAUTH STATUS & ACTIONS
+  ===================================================== */
+
+  const fetchFacebookConnectionStatus = async () => {
+    try {
+      const result = await api.getFacebookStatus();
+
+      setFacebookConnected(Boolean(result.connected));
+      setFacebookExpired(Boolean(result.expired));
+      setFacebookAccount(result.account || null);
+
+      return Boolean(result.connected);
+    } catch (err) {
+      console.error("Facebook connection status error:", err);
+      setFacebookConnected(false);
+      setFacebookExpired(false);
+      setFacebookAccount(null);
+      return false;
+    } finally {
+      setFacebookConnectionLoading(false);
+    }
+  };
+
+  const connectFacebook = () => {
+    setError("");
+
+    const oauthTab = window.open(
+      `${window.location.origin}/oauth/facebook/connecting`,
+      "_blank"
+    );
+
+    if (!oauthTab) {
+      setError(
+        "Browser blocked the OAuth tab. Please allow popups for MultiStream and try again."
+      );
+      return;
+    }
+
+    facebookOauthPopupRef.current = oauthTab;
+    setFacebookActionLoading(true);
+  };
+
+  const disconnectFacebook = async () => {
+    const confirmed = window.confirm(
+      "Disconnect the Facebook account from MultiStream?"
+    );
+    if (!confirmed) return;
+
+    try {
+      setFacebookActionLoading(true);
+      setError("");
+
+      await api.disconnectFacebook();
+
+      setFacebookConnected(false);
+      setFacebookExpired(false);
+      setFacebookAccount(null);
+    } catch (err) {
+      console.error("Facebook disconnect error:", err);
+      setError(err.message || "Failed to disconnect Facebook.");
+    } finally {
+      setFacebookActionLoading(false);
+    }
+  };
+
   /* INITIAL FETCH + OAUTH STATUS CHECK */
 
   useEffect(() => {
     fetchDestinations();
     fetchYouTubeConnectionStatus();
+    fetchFacebookConnectionStatus();
   }, []);
+
+  // Listen for OAuth completion messages from callback popups.
+  useEffect(() => {
+    const handleOAuthMessage = (event) => {
+      if (event.origin !== window.location.origin) return;
+
+      if (event.data?.type === "FACEBOOK_OAUTH_SUCCESS") {
+        fetchFacebookConnectionStatus();
+        setFacebookActionLoading(false);
+        facebookOauthPopupRef.current = null;
+      }
+
+      if (event.data?.type === "YOUTUBE_OAUTH_SUCCESS") {
+        fetchYouTubeConnectionStatus();
+        setYoutubeActionLoading(false);
+        oauthPopupRef.current = null;
+      }
+    };
+
+    window.addEventListener("message", handleOAuthMessage);
+    return () => window.removeEventListener("message", handleOAuthMessage);
+  }, []);
+
+  // Poll Facebook OAuth status while popup is open.
+  useEffect(() => {
+    if (!facebookActionLoading || !facebookOauthPopupRef.current) return;
+
+    const intervalId = setInterval(async () => {
+      const connected = await fetchFacebookConnectionStatus();
+
+      if (connected) {
+        if (
+          facebookOauthPopupRef.current &&
+          !facebookOauthPopupRef.current.closed
+        ) {
+          facebookOauthPopupRef.current.close();
+        }
+        facebookOauthPopupRef.current = null;
+        setFacebookActionLoading(false);
+      } else if (
+        !facebookOauthPopupRef.current ||
+        facebookOauthPopupRef.current.closed
+      ) {
+        facebookOauthPopupRef.current = null;
+        setFacebookActionLoading(false);
+      }
+    }, 2000);
+
+    return () => clearInterval(intervalId);
+  }, [facebookActionLoading]);
 
   // Check status while the OAuth popup is open. The callback currently
   // displays JSON, so the parent page detects successful token storage.
@@ -1226,6 +1714,16 @@ const connectYouTube = () => {
 
   const createYouTubeLive = async (configuration, studioTab) => {
   try {
+    const allowed = await checkChannelCreationPermission();
+
+    if (!allowed) {
+      if (studioTab && !studioTab.closed) {
+        studioTab.close();
+      }
+
+      return;
+    }
+
     setCreatingYoutubeLive(true);
     setError("");
     setSuccessMessage("");
@@ -1287,6 +1785,7 @@ const connectYouTube = () => {
 
     // Simpan link untuk tombol Open Live Control Room
     setSuccessLink(liveStudioUrl || watchUrl);
+    setSuccessLinkLabel("Buka YouTube Live Control Room");
 
   } catch (error) {
     // Jika proses gagal, tutup tab loading
@@ -1304,6 +1803,58 @@ const connectYouTube = () => {
     setCreatingYoutubeLive(false);
   }
 };
+
+  /* =====================================================
+     CREATE FACEBOOK LIVE + AUTO-SAVE DESTINATION
+  ===================================================== */
+
+ const createFacebookLive = async (configuration, producerTab) => {
+  try {
+    const allowed = await checkChannelCreationPermission();
+
+    if (!allowed) {
+      if (producerTab && !producerTab.closed) {
+        producerTab.close();
+      }
+
+      return;
+    }
+
+    setCreatingFacebookLive(true);
+    setError("");
+    setSuccessMessage("");
+    setSuccessLink("");
+
+    const result = await api.createFacebookLive(configuration);
+
+      const liveProducerUrl =
+        result.data?.liveProducerUrl ||
+        result.data?.permalinkUrl ||
+        "https://www.facebook.com/live/producer";
+
+      if (producerTab && !producerTab.closed) {
+        producerTab.location.replace(liveProducerUrl);
+      }
+
+      setFacebookLiveModalOpen(false);
+      await fetchDestinations();
+
+      setSuccessMessage(
+        `Facebook Live berhasil dibuat (${result.data?.target?.name || "Facebook"}) dan destination tersimpan.`
+      );
+      setSuccessLink(liveProducerUrl);
+      setSuccessLinkLabel("Buka Facebook Live Producer");
+    } catch (err) {
+      if (producerTab && !producerTab.closed) {
+        producerTab.close();
+      }
+
+      console.error("Create Facebook Live error:", err);
+      setError(err.message || "Failed to create Facebook Live.");
+    } finally {
+      setCreatingFacebookLive(false);
+    }
+  };
 
   /* =====================================================
      GENERATE STREAM KEY
@@ -1439,57 +1990,111 @@ const connectYouTube = () => {
   ===================================================== */
 
   const saveDestination = async (data) => {
-    try {
-      setSaving(true);
-      setError("");
+  try {
+    setSaving(true);
+    setError("");
 
-      if (editingDestination) {
-        await api.updateDestination(
-          editingDestination.id,
-          data
+    if (!editingDestination) {
+      const usage = await fetchChannelLimitUsage();
+
+      if (!usage) {
+        throw new Error(
+          "Unable to verify channel limit. Please try again."
         );
-      } else {
-        await api.createDestination(data);
       }
 
-      await fetchDestinations();
-
-      setModalOpen(false);
-      setEditingDestination(null);
-    } catch (error) {
-      console.error(
-        "Failed to save destination:",
-        error
-      );
-
-      setError(
-        error.message ||
-          "Failed to save destination"
-      );
-    } finally {
-      setSaving(false);
+      if (!usage.canCreate) {
+        throw new Error(
+          `Channel limit reached (${usage.channelsInUse}/${usage.effectiveLimit}).`
+        );
+      }
     }
-  };
 
-  /* YOUTUBE AUTOMATIC FROM DESTINATION MODAL */
+    if (editingDestination) {
+      await api.updateDestination(
+        editingDestination.id,
+        data
+      );
+    } else {
+      await api.createDestination(data);
+    }
 
-  const handleYouTubeAutomatic = () => {
+    await fetchDestinations();
+
     setModalOpen(false);
     setEditingDestination(null);
 
-    if (youtubeConnected) {
-      setYoutubeLiveModalOpen(true);
+  } catch (error) {
+    console.error(
+      "Failed to save destination:",
+      error
+    );
+
+    setError(
+      error.message ||
+        "Failed to save destination"
+    );
+
+  } finally {
+    setSaving(false);
+  }
+};
+  /* AUTOMATIC FROM DESTINATION MODAL */
+
+  const handleAutomatic = async (selectedPlatform) => {
+  setError("");
+
+  const allowed =
+    await checkChannelCreationPermission();
+
+  if (!allowed) {
+    return;
+  }
+
+  setModalOpen(false);
+  setEditingDestination(null);
+
+  if (selectedPlatform === "facebook") {
+    if (facebookConnected) {
+      setFacebookLiveModalOpen(true);
     } else {
-      connectYouTube();
+      connectFacebook();
     }
-  };
+
+    return;
+  }
+
+  if (youtubeConnected) {
+    setYoutubeLiveModalOpen(true);
+  } else {
+    connectYouTube();
+  }
+};
 
   /* OPEN ADD MODAL */
 
-  const openAddModal = () => {
-    setEditingDestination(null);
-    setModalOpen(true);
-  };
+ const openAddModal = async () => {
+  setError("");
+
+  const usage = await fetchChannelLimitUsage();
+
+  if (!usage) {
+    setError(
+      "Unable to verify channel limit. Please try again."
+    );
+    return;
+  }
+
+  if (!usage.canCreate) {
+    setError(
+      `Channel limit reached (${usage.channelsInUse}/${usage.effectiveLimit}). Please request additional channels.`
+    );
+    return;
+  }
+
+  setEditingDestination(null);
+  setModalOpen(true);
+};
 
   /* OPEN EDIT MODAL */
 
@@ -1583,7 +2188,12 @@ const connectYouTube = () => {
             )}
             {youtubeConnected && (
               <button
-                onClick={() => setYoutubeLiveModalOpen(true)}
+                onClick={async () => {
+                const allowed = await checkChannelCreationPermission();
+                    if (allowed) {
+                                setYoutubeLiveModalOpen(true);
+                    }
+        }}
                 disabled={youtubeActionLoading || creatingYoutubeLive}
                 className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-400 transition hover:bg-red-500/20 disabled:opacity-50"
               >
@@ -1604,6 +2214,94 @@ const connectYouTube = () => {
       </div>
 
       {/* =================================================
+          FACEBOOK ACCOUNT CONNECTION
+      ================================================= */}
+
+      <div className="rounded-2xl border border-white/10 bg-[#111118] p-5 sm:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10">
+              <FaFacebook className="h-5 w-5 text-blue-400" />
+            </div>
+            <div>
+              <h2 className="font-semibold text-white">Facebook Account Connection</h2>
+              <p className="mt-1 text-sm text-zinc-500">
+                Connect your Facebook account to create Live broadcasts automatically on your Page or Profile.
+              </p>
+              <div className="mt-2 flex items-center gap-2 text-xs">
+                {facebookConnectionLoading ? (
+                  <span className="text-zinc-400">Checking connection...</span>
+                ) : facebookConnected ? (
+                  <span className="inline-flex items-center gap-2 text-emerald-400">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    {facebookAccount?.name
+                      ? `Connected as ${facebookAccount.name}`
+                      : "Account connected"}
+                  </span>
+                ) : facebookExpired ? (
+                  <span className="inline-flex items-center gap-2 text-amber-400">
+                    <AlertCircle className="h-3.5 w-3.5" /> Token expired, please reconnect
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-2 text-zinc-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" /> Not connected
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {facebookConnected ? (
+              <button
+                onClick={disconnectFacebook}
+                disabled={facebookActionLoading}
+                className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-400 transition hover:bg-red-500/20 disabled:opacity-50"
+              >
+                {facebookActionLoading ? "Please wait..." : "Disconnect Facebook"}
+              </button>
+            ) : (
+              <button
+                onClick={connectFacebook}
+                disabled={facebookConnectionLoading || facebookActionLoading}
+                className="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 disabled:opacity-50"
+              >
+                <FaFacebook className="h-4 w-4" />
+                {facebookActionLoading
+                  ? "Waiting for authorization..."
+                  : facebookExpired
+                    ? "Reconnect Facebook"
+                    : "Connect Facebook"}
+              </button>
+            )}
+            {facebookConnected && (
+              <button
+                onClick={async () => {
+                 const allowed = await 
+                          checkChannelCreationPermission();
+                    if (allowed) {
+                                      setFacebookLiveModalOpen(true);
+                  }
+            }}
+                className="flex items-center gap-2 rounded-xl border border-blue-500/20 bg-blue-500/10 px-4 py-2.5 text-sm font-medium text-blue-400 transition hover:bg-blue-500/20 disabled:opacity-50"
+              >
+                <FaFacebook className="h-4 w-4" />
+                Create Facebook Live
+              </button>
+            )}
+
+            <button
+              onClick={fetchFacebookConnectionStatus}
+              disabled={facebookConnectionLoading}
+              className="rounded-xl border border-white/10 px-4 py-2.5 text-sm text-zinc-400 transition hover:bg-white/5 hover:text-white disabled:opacity-50"
+            >
+              Refresh Status
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* =================================================
           SUCCESS NOTIFICATION
       ================================================= */}
 
@@ -1615,7 +2313,7 @@ const connectYouTube = () => {
             <p className="mt-1 text-sm text-emerald-300/80">{successMessage}</p>
             {successLink && (
               <a href={successLink} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-medium text-emerald-300 underline underline-offset-2">
-                Buka YouTube Live Control Room
+                {successLinkLabel}
               </a>
             )}
           </div>
@@ -1653,6 +2351,186 @@ const connectYouTube = () => {
 
         </div>
       )}
+      {/* =================================================
+    CHANNEL LIMIT
+================================================= */}
+
+<div className="rounded-2xl border border-white/10 bg-[#111118] p-5 sm:p-6">
+
+  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
+    <div>
+      <h2 className="text-lg font-semibold text-white">
+        Channel Limit
+      </h2>
+
+      <p className="mt-1 text-sm text-zinc-500">
+        Monitor your destination capacity.
+      </p>
+    </div>
+
+    {channelLimitLoading ? (
+      <span className="text-sm text-zinc-400">
+        Loading channel limit...
+      </span>
+    ) : channelLimitError ? (
+      <span className="text-sm text-red-400">
+        Failed to load channel limit
+      </span>
+    ) : channelLimit ? (
+      <span
+        className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
+          channelLimit.canCreate
+            ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
+            : "border-red-500/20 bg-red-500/10 text-red-400"
+        }`}
+      >
+        {channelLimit.canCreate
+          ? "Capacity Available"
+          : "Limit Reached"}
+      </span>
+    ) : null}
+
+  </div>
+
+  {channelLimit && (
+    <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+      {/* CHANNELS IN USE */}
+
+      <div className="rounded-xl border border-white/5 bg-black/20 p-4">
+
+        <p className="text-sm text-zinc-500">
+          Channels In Use
+        </p>
+
+        <h3 className="mt-2 text-2xl font-bold text-white">
+          {channelLimit.channelsInUse}
+        </h3>
+
+      </div>
+
+      {/* EFFECTIVE LIMIT */}
+
+      <div className="rounded-xl border border-white/5 bg-black/20 p-4">
+
+        <p className="text-sm text-zinc-500">
+          Channel Limit
+        </p>
+
+        <h3 className="mt-2 text-2xl font-bold text-white">
+          {channelLimit.unlimited
+            ? "Unlimited"
+            : channelLimit.effectiveLimit}
+        </h3>
+
+      </div>
+
+      {/* REMAINING */}
+
+      <div className="rounded-xl border border-white/5 bg-black/20 p-4">
+
+        <p className="text-sm text-zinc-500">
+          Remaining Channels
+        </p>
+
+        <h3
+          className={`mt-2 text-2xl font-bold ${
+            channelLimit.canCreate
+              ? "text-emerald-400"
+              : "text-red-400"
+          }`}
+        >
+          {channelLimit.unlimited
+            ? "Unlimited"
+            : channelLimit.remainingChannels}
+        </h3>
+
+      </div>
+
+    </div>
+  )}
+
+  {/* LIMIT PROGRESS */}
+
+  {channelLimit && !channelLimit.unlimited && (
+    <div className="mt-5">
+
+      <div className="mb-2 flex items-center justify-between text-xs">
+
+        <span className="text-zinc-500">
+          Channel Usage
+        </span>
+
+        <span className="text-zinc-400">
+          {channelLimit.channelsInUse} / {channelLimit.effectiveLimit}
+        </span>
+
+      </div>
+
+      <div className="h-2 overflow-hidden rounded-full bg-white/5">
+
+        <div
+          className={`h-full rounded-full transition-all ${
+            channelLimit.canCreate
+              ? "bg-indigo-500"
+              : "bg-red-500"
+          }`}
+          style={{
+            width: `${Math.min(
+              100,
+              channelLimit.effectiveLimit > 0
+                ? (channelLimit.channelsInUse /
+                    channelLimit.effectiveLimit) *
+                    100
+                : 100
+            )}%`,
+          }}
+        />
+
+      </div>
+
+    </div>
+  )}
+
+  {!channelLimitLoading &&
+    channelLimit &&
+    !channelLimit.canCreate && (
+      <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
+
+        <div className="flex items-start gap-3">
+
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+
+          <div>
+
+            <p className="text-sm font-medium text-amber-400">
+              Channel limit reached
+            </p>
+
+            <p className="mt-1 text-sm text-zinc-400">
+              You have reached your channel capacity.
+              Request additional channels to create more destinations.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+    )}
+
+  {channelLimitError && (
+    <button
+      onClick={fetchChannelLimitUsage}
+      className="mt-4 text-sm text-indigo-400 hover:text-indigo-300"
+    >
+      Retry loading channel limit
+    </button>
+  )}
+
+</div>
+
 
       {/* =================================================
           STATISTICS
@@ -1977,11 +2855,14 @@ const connectYouTube = () => {
 
               </div>
 
-              <button
-                onClick={openAddModal}
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-500 text-white transition hover:bg-indigo-600"
+             <button
+              onClick={openAddModal}
+              disabled={
+              channelLimitLoading ||
+              (channelLimit && !channelLimit.canCreate)
+              }
+              className="flex items-center justify-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-40">
                 title="Add Channel"
-              >
                 <Plus className="h-4 w-4" />
               </button>
 
@@ -2161,6 +3042,19 @@ const connectYouTube = () => {
         />
       )}
 
+      {facebookLiveModalOpen && (
+        <FacebookLiveModal
+          account={facebookAccount}
+          onClose={() => {
+            if (!creatingFacebookLive) {
+              setFacebookLiveModalOpen(false);
+            }
+          }}
+          onCreate={createFacebookLive}
+          creating={creatingFacebookLive}
+        />
+      )}
+
       {modalOpen && (
         <DestinationModal
           destination={editingDestination}
@@ -2171,7 +3065,7 @@ const connectYouTube = () => {
             }
           }}
           onSave={saveDestination}
-          onAutomatic={handleYouTubeAutomatic}
+          onAutomatic={handleAutomatic}
           saving={saving}
         />
       )}

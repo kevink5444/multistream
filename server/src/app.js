@@ -16,6 +16,7 @@ const activityLogRoutes = require("./routes/activityLogRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const systemRoutes = require("./routes/systemRoutes");
 const facebookOAuthRoutes = require("./routes/facebookOAuthRoutes");
+const facebookLiveRoutes = require("./routes/facebookLiveRoutes");
 /* =========================================================
    INITIALIZE EXPRESS
    ========================================================= */
@@ -164,6 +165,15 @@ app.use(
 app.use(
   "/api/oauth/facebook",
   facebookOAuthRoutes
+);
+
+/* =========================================================
+   FACEBOOK LIVE ROUTES
+   ========================================================= */
+
+app.use(
+  "/api/facebook/live",
+  facebookLiveRoutes
 );
 
 /* =========================================================

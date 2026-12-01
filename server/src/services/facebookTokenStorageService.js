@@ -11,10 +11,16 @@ const crypto = require("crypto");
    CONFIGURATION
    ========================================================= */
 
-const DATA_DIRECTORY = path.join(__dirname, "../../data");
+const DATA_DIRECTORY = path.join(__dirname, "../data");
+const LEGACY_DATA_DIRECTORY = path.join(__dirname, "../../data");
 
 const TOKEN_FILE = path.join(
   DATA_DIRECTORY,
+  "facebook-oauth-tokens.enc"
+);
+
+const LEGACY_TOKEN_FILE = path.join(
+  LEGACY_DATA_DIRECTORY,
   "facebook-oauth-tokens.enc"
 );
 
@@ -119,14 +125,40 @@ const decryptData = (encryptedObject) => {
   );
 };
 
-/* =========================================================
-   SAVE FACEBOOK TOKENS
-   ========================================================= */
+const readTokenStore = () => {
+  const sourceFile = fs.existsSync(TOKEN_FILE)
+    ? TOKEN_FILE
+    : fs.existsSync(LEGACY_TOKEN_FILE)
+      ? LEGACY_TOKEN_FILE
+      : null;
 
-const saveTokens = (tokens) => {
+  if (!sourceFile) {
+    return null;
+  }
+
+  const fileContent = fs.readFileSync(sourceFile, "utf8");
+  const encryptedObject = JSON.parse(fileContent);
+  const parsed = decryptData(encryptedObject);
+
+  if (!parsed || typeof parsed !== "object") {
+    return null;
+  }
+
+  if (parsed.version === 2 && parsed.users && typeof parsed.users === "object") {
+    return parsed;
+  }
+
+  return {
+    version: 2,
+    legacy: parsed,
+    users: {},
+  };
+};
+
+const writeTokenStore = (store) => {
   ensureDataDirectory();
 
-  const encryptedObject = encryptData(tokens);
+  const encryptedObject = encryptData(store);
 
   fs.writeFileSync(
     TOKEN_FILE,
@@ -136,34 +168,99 @@ const saveTokens = (tokens) => {
 };
 
 /* =========================================================
+   SAVE FACEBOOK TOKENS
+   ========================================================= */
+
+const saveTokens = (tokens, userId = null) => {
+  if (!userId) {
+    ensureDataDirectory();
+
+    const encryptedObject = encryptData(tokens);
+
+    fs.writeFileSync(
+      TOKEN_FILE,
+      JSON.stringify(encryptedObject, null, 2),
+      "utf8"
+    );
+    return;
+  }
+
+  const existingStore = readTokenStore() || {
+    version: 2,
+    users: {},
+  };
+
+  const nextStore = {
+    version: 2,
+    users: {
+      ...(existingStore.users || {}),
+      [String(userId)]: tokens,
+    },
+  };
+
+  writeTokenStore(nextStore);
+};
+
+/* =========================================================
    LOAD FACEBOOK TOKENS
    ========================================================= */
 
-const loadTokens = () => {
-  if (!fs.existsSync(TOKEN_FILE)) {
+const loadTokens = (userId = null) => {
+  const store = readTokenStore();
+
+  if (!store) {
     return null;
   }
 
-  const fileContent = fs.readFileSync(
-    TOKEN_FILE,
-    "utf8"
-  );
+  if (userId) {
+    const userTokens = store.users?.[String(userId)] || null;
 
-  const encryptedObject = JSON.parse(
-    fileContent
-  );
+    if (userTokens) {
+      return userTokens;
+    }
+  }
 
-  return decryptData(encryptedObject);
+  return store.legacy || null;
 };
 
 /* =========================================================
    DELETE FACEBOOK TOKENS
    ========================================================= */
 
-const deleteTokens = () => {
-  if (fs.existsSync(TOKEN_FILE)) {
-    fs.unlinkSync(TOKEN_FILE);
+const deleteTokens = (userId = null) => {
+  if (!userId) {
+    if (fs.existsSync(TOKEN_FILE)) {
+      fs.unlinkSync(TOKEN_FILE);
+    }
+    if (fs.existsSync(LEGACY_TOKEN_FILE)) {
+      fs.unlinkSync(LEGACY_TOKEN_FILE);
+    }
+    return;
   }
+
+  const store = readTokenStore();
+
+  if (!store) {
+    return;
+  }
+
+  const nextUsers = { ...(store.users || {}) };
+  delete nextUsers[String(userId)];
+
+  if (Object.keys(nextUsers).length === 0) {
+    if (fs.existsSync(TOKEN_FILE)) {
+      fs.unlinkSync(TOKEN_FILE);
+    }
+    if (fs.existsSync(LEGACY_TOKEN_FILE)) {
+      fs.unlinkSync(LEGACY_TOKEN_FILE);
+    }
+    return;
+  }
+
+  writeTokenStore({
+    version: 2,
+    users: nextUsers,
+  });
 };
 
 /* =========================================================

@@ -458,13 +458,32 @@ const buildDestinationUrl = (
     parsedUrl.pathname.replace(/\/+$/, "");
 
   /*
+    Split query parameters if the stream key carries a query string
+    (common on Facebook Live, TikTok, or signed RTMP URLs).
+  */
+
+  const queryIndex = cleanStreamKey.indexOf("?");
+  const rawKeyPath =
+    queryIndex === -1
+      ? cleanStreamKey
+      : cleanStreamKey.slice(0, queryIndex);
+  const rawKeyQuery =
+    queryIndex === -1
+      ? ""
+      : cleanStreamKey.slice(queryIndex + 1);
+
+  if (!rawKeyPath) {
+    throw new Error("Destination stream key is invalid");
+  }
+
+  /*
     Prevent accidental duplicate stream key
     when the supplied server URL already
     contains the stream key at its end.
   */
 
   const encodedStreamKey =
-    encodeURIComponent(cleanStreamKey);
+    encodeURIComponent(rawKeyPath);
 
   const decodedLastSegment = pathname
     .split("/")
@@ -472,7 +491,7 @@ const buildDestinationUrl = (
     .pop();
 
   if (
-    decodedLastSegment === cleanStreamKey
+    decodedLastSegment === rawKeyPath
   ) {
     /*
       Stream key is already included.
@@ -484,6 +503,12 @@ const buildDestinationUrl = (
   }
 
   parsedUrl.pathname = pathname || "/";
+
+  if (rawKeyQuery) {
+    parsedUrl.search = parsedUrl.search
+      ? `${parsedUrl.search}&${rawKeyQuery}`
+      : `?${rawKeyQuery}`;
+  }
 
   /*
     Preserve query parameters.

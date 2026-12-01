@@ -28,6 +28,7 @@ const connectFacebook = (req, res) => {
 
     req.session.facebookOAuthState = {
       state,
+      userId: req.session?.user?.id || null,
       createdAt: Date.now(),
     };
 
@@ -36,7 +37,20 @@ const connectFacebook = (req, res) => {
         state
       );
 
-    res.redirect(authUrl);
+    req.session.save((saveError) => {
+      if (saveError) {
+        console.error(
+          "[Facebook OAuth] Session save error:",
+          saveError.message
+        );
+        return res.status(500).json({
+          success: false,
+          message: "Failed to initiate Facebook OAuth.",
+        });
+      }
+
+      return res.redirect(authUrl);
+    });
   } catch (error) {
     console.error(
       "[Facebook OAuth] Connect error:",
@@ -193,25 +207,31 @@ const facebookCallback = async (
        SAVE ENCRYPTED TOKEN
        ========================================== */
 
-    facebookTokenStorageService.saveTokens({
-      access_token: accessToken,
+    const ownerUserId =
+      sessionState.userId ||
+      req.session?.user?.id ||
+      null;
 
-      token_type: "bearer",
+    facebookTokenStorageService.saveTokens(
+      {
+        access_token: accessToken,
 
-      expires_in: expiresIn,
+        token_type: "bearer",
 
-      expires_at: expiresIn
-        ? Date.now() +
-          expiresIn * 1000
-        : null,
+        expires_in: expiresIn,
 
-      facebook_user_id: userInfo.id,
+        expires_at: expiresIn
+          ? Date.now() + expiresIn * 1000
+          : null,
 
-      facebook_user_name: userInfo.name,
+        facebook_user_id: userInfo.id,
 
-      connected_at:
-        new Date().toISOString(),
-    });
+        facebook_user_name: userInfo.name,
+
+        connected_at: new Date().toISOString(),
+      },
+      ownerUserId
+    );
 
     /* ==========================================
        REDIRECT TO FRONTEND
@@ -243,8 +263,9 @@ const getFacebookConnectionStatus = (
   res
 ) => {
   try {
+    const userId = req.session?.user?.id || null;
     const tokens =
-      facebookTokenStorageService.loadTokens();
+      facebookTokenStorageService.loadTokens(userId);
 
     if (!tokens) {
       return res.json({
@@ -302,8 +323,9 @@ const getFacebookPages = async (
   res
 ) => {
   try {
+    const userId = req.session?.user?.id || null;
     const tokens =
-      facebookTokenStorageService.loadTokens();
+      facebookTokenStorageService.loadTokens(userId);
 
     if (!tokens) {
       return res.status(401).json({
@@ -368,7 +390,8 @@ const disconnectFacebook = (
   res
 ) => {
   try {
-    facebookTokenStorageService.deleteTokens();
+    const userId = req.session?.user?.id || null;
+    facebookTokenStorageService.deleteTokens(userId);
 
     res.json({
       success: true,

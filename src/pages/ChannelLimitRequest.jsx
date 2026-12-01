@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { api } from "../services/api";
 import {
   Layers3,
   ArrowUpRight,
@@ -13,41 +14,6 @@ import {
   RefreshCw,
   AlertCircle,
 } from "lucide-react";
-
-// =====================================
-// API CONFIGURATION
-// =====================================
-
-const API_BASE_URL = "http://localhost:5000/api";
-
-// =====================================
-// WHATSAPP ADMIN CONFIGURATION
-// =====================================
-
-// Replace this with the admin WhatsApp number in international format,
-// without +, spaces, or dashes. Example: 6281234567890
-const ADMIN_WHATSAPP_NUMBER = "62818478463";
-
-async function apiRequest(endpoint, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-    ...options,
-  });
-
-  const result = await response.json().catch(() => ({}));
-
-  if (!response.ok || result.success === false) {
-    throw new Error(
-      result.message || "Failed to communicate with the server."
-    );
-  }
-
-  return result;
-}
 
 // =====================================
 // DATA NORMALIZER
@@ -90,8 +56,9 @@ function ChannelLimitRequest() {
   // STATE
   // =====================================
 
-  const [currentLimit, setCurrentLimit] = useState(2);
+  const [currentLimit, setCurrentLimit] = useState(3);
   const [usedChannels, setUsedChannels] = useState(0);
+  const [channelLimitUsage, setChannelLimitUsage] = useState(null);
 
   const [requestedLimit, setRequestedLimit] = useState(3);
   const [reason, setReason] = useState("");
@@ -129,29 +96,39 @@ function ChannelLimitRequest() {
       // LOAD CHANNEL LIMIT STATUS
       // ---------------------------------
 
-      const statusResponse = await apiRequest(
-        "/channel-limit-requests/my/status"
-      );
-
+      const statusResponse = await api.getChannelLimitStatus();
       const statusData = getResponseData(statusResponse);
 
+      // Channel usage comes from the same endpoint used by Destinations.
+      const usageResponse = await api.getChannelLimitUsage();
+      const usageData = getResponseData(usageResponse);
+
+      if (!usageData) {
+        throw new Error("Channel limit usage data is unavailable.");
+      }
+
       const accountLimit = Number(
+        usageData.effectiveLimit ??
         statusData.channelLimit ??
         statusData.currentLimit ??
         statusData.current_limit ??
         statusData.limit ??
-        2
+        3
       );
 
+      const actualUsedChannels = Number(
+        usageData.channelsInUse ?? 0
+      );
+
+      setChannelLimitUsage(usageData);
       setCurrentLimit(accountLimit);
+      setUsedChannels(actualUsedChannels);
 
       // ---------------------------------
       // LOAD REQUEST HISTORY
       // ---------------------------------
 
-      const historyResponse = await apiRequest(
-        "/channel-limit-requests/my"
-      );
+      const historyResponse = await api.getMyChannelLimitRequests();
 
       const historyData = getResponseData(historyResponse);
 
@@ -173,42 +150,6 @@ function ChannelLimitRequest() {
         );
 
       setRequests(normalizedRequests);
-
-      // ---------------------------------
-      // LOAD DESTINATIONS
-      // ---------------------------------
-
-      try {
-        const destinationsResponse = await apiRequest(
-          "/destinations"
-        );
-
-        const destinationsData =
-          getResponseData(destinationsResponse);
-
-        let destinations = [];
-
-        if (Array.isArray(destinationsData)) {
-          destinations = destinationsData;
-        } else if (
-          Array.isArray(destinationsData.destinations)
-        ) {
-          destinations = destinationsData.destinations;
-        } else if (
-          Array.isArray(destinationsData.data)
-        ) {
-          destinations = destinationsData.data;
-        }
-
-        setUsedChannels(destinations.length);
-      } catch (destinationError) {
-        console.warn(
-          "Failed to load destination count:",
-          destinationError
-        );
-
-        setUsedChannels(0);
-      }
 
       // ---------------------------------
       // UPDATE REQUESTED LIMIT
@@ -305,16 +246,10 @@ function ChannelLimitRequest() {
     setIsSubmitting(true);
 
     try {
-      const response = await apiRequest(
-        "/channel-limit-requests",
-        {
-          method: "POST",
-          body: JSON.stringify({
-            requestedLimit: Number(requestedLimit),
-            reason: reason.trim(),
-          }),
-        }
-      );
+      const response = await api.createChannelLimitRequest({
+        requestedLimit: Number(requestedLimit),
+        reason: reason.trim(),
+      });
 
       setSubmitted(true);
 
@@ -535,7 +470,7 @@ function ChannelLimitRequest() {
             </h3>
 
             <span className="mb-1 text-sm text-gray-500">
-              / {currentLimit}
+              / {channelLimitUsage?.unlimited ? "∞" : currentLimit}
             </span>
           </div>
 
@@ -543,19 +478,46 @@ function ChannelLimitRequest() {
             <div
               className="h-full rounded-full bg-gradient-to-r from-violet-500 to-blue-500 transition-all"
               style={{
-                width: `${Math.min(
-                  (usedChannels / Math.max(currentLimit, 1)) * 100,
-                  100
-                )}%`,
+                width: `${
+                  channelLimitUsage?.unlimited
+                    ? 0
+                    : Math.min(
+                        (usedChannels / Math.max(currentLimit, 1)) * 100,
+                        100
+                      )
+                }%`,
               }}
             />
           </div>
 
           <p className="mt-2 text-xs text-gray-500">
-            {usedChannels >= currentLimit
+            {channelLimitUsage?.unlimited
+              ? "Unlimited channel capacity is available."
+              : usedChannels >= currentLimit
               ? "All available channels are currently used."
-              : `${currentLimit - usedChannels} channel available.`}
+              : `${currentLimit - usedChannels} channel(s) available.`}
           </p>
+
+          <div className="mt-3 flex items-center justify-between text-xs">
+            <span className="text-gray-500">Remaining Channels</span>
+            <span className={`font-medium ${
+              channelLimitUsage?.unlimited
+                ? "text-emerald-400"
+                : usedChannels >= currentLimit
+                ? "text-amber-400"
+                : "text-emerald-400"
+            }`}>
+              {channelLimitUsage?.unlimited
+                ? "Unlimited"
+                : Math.max(currentLimit - usedChannels, 0)}
+            </span>
+          </div>
+
+          {channelLimitUsage?.unlimited && (
+            <p className="mt-2 text-xs text-emerald-400">
+              Unlimited channel capacity
+            </p>
+          )}
         </div>
 
         {/* REQUEST STATUS */}

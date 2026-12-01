@@ -467,5 +467,55 @@
     "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
     "createdAt": "2026-11-30T13:39:33.863Z",
     "updatedAt": "2026-11-30T13:40:20.360Z"
+  },
+  {
+    "id": 55,
+    "userId": "user_1795709223413",
+    "name": "test1",
+    "platform": "facebook",
+    "status": "connected",
+    "streamKey": "2445335252878731?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab67wNQ3ljdP8WlCBIPnhoi3",
+    "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
+    "createdAt": "2026-12-01T09:16:11.538Z"
+  },
+  {
+    "id": 56,
+    "userId": "user_1795709223413",
+    "name": "test1",
+    "platform": "facebook",
+    "status": "connected",
+    "streamKey": "2445440212868235?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab5H0GyTpxVbjz9Z2uieoxj9",
+    "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
+    "createdAt": "2026-12-01T11:23:43.424Z"
+  },
+  {
+    "id": 57,
+    "userId": "user_1795709223413",
+    "name": "test1",
+    "platform": "facebook",
+    "status": "connected",
+    "streamKey": "2445442792867977?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab6varnMOZkC9Zcwv29LJkMl",
+    "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
+    "createdAt": "2026-12-01T11:26:45.464Z"
+  },
+  {
+    "id": 58,
+    "userId": "user_1795709223413",
+    "name": "test1",
+    "platform": "facebook",
+    "status": "connected",
+    "streamKey": "2445502466195343?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab7qBGaYg06SiUtPapXFQtw4",
+    "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
+    "createdAt": "2026-12-01T12:32:01.300Z"
+  },
+  {
+    "id": 59,
+    "userId": "user_1795709223413",
+    "name": "test1",
+    "platform": "facebook",
+    "status": "connected",
+    "streamKey": "2445504862861770?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab6qE8MDJXPZFlU4BtS3GB0G",
+    "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
+    "createdAt": "2026-12-01T12:34:49.307Z"
   }
 ]

@@ -10,11 +10,13 @@ import {
 
 import DashboardLayout from "./layouts/DashboardLayout";
 import YouTubeOAuthCallback from "./pages/YouTubeOAuthCallback";
+import FacebookOAuthCallback from "./pages/FacebookOAuthCallback";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import YouTubeOAuthConnecting from "./pages/YouTubeOAuthConnecting";
+import FacebookOAuthConnecting from "./pages/FacebookOAuthConnecting";
 import { getCurrentUser } from "./services/authService";
 
 // =====================================
@@ -84,6 +86,28 @@ function YouTubeLiveLoading() {
 }
 
 // =====================================
+// FACEBOOK LIVE LOADING
+// =====================================
+
+function FacebookLiveLoading() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[#090B10] text-white">
+      <div className="text-center">
+        <div className="mx-auto mb-5 h-10 w-10 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
+
+        <h1 className="text-xl font-semibold">
+          Creating Facebook Live
+        </h1>
+
+        <p className="mt-2 text-sm text-gray-400">
+          Please wait while your Facebook Live Producer is being prepared.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// =====================================
 // APP ROUTES
 // =====================================
 
@@ -105,6 +129,9 @@ function AppRoutes() {
 
   const isYouTubeLiveCreating =
     queryParams.get("youtube-live-creating") === "1";
+
+  const isFacebookLiveCreating =
+    queryParams.get("facebook-live-creating") === "1";
 
   // =====================================
   // APPLY CACHED THEME
@@ -282,23 +309,28 @@ function handleProfileUpdated(updatedUser) {
 }
 
   // =====================================
-  // YOUTUBE LIVE LOADING
+  // LIVE LOADING
   // =====================================
 
   if (isYouTubeLiveCreating) {
     return <YouTubeLiveLoading />;
   }
 
+  if (isFacebookLiveCreating) {
+    return <FacebookLiveLoading />;
+  }
+
   // =====================================
   // AUTH LOADING
   // =====================================
 
-    const isOAuthPage =
-    location.pathname.startsWith("/oauth/youtube");
+  const isOAuthPage =
+    location.pathname.startsWith("/oauth/youtube") ||
+    location.pathname.startsWith("/oauth/facebook");
 
-    if (isLoading && !isOAuthPage) {
-      return <LoadingPage />;
-}
+  if (isLoading && !isOAuthPage) {
+    return <LoadingPage />;
+  }
 
   // =====================================
   // ROUTES
@@ -420,6 +452,17 @@ function handleProfileUpdated(updatedUser) {
       <Route
         path="/oauth/youtube/connecting"
         element={<YouTubeOAuthConnecting />}
+      />
+
+      {/* FACEBOOK OAUTH CALLBACK */}
+
+      <Route
+        path="/oauth/facebook/callback"
+        element={<FacebookOAuthCallback />}
+      />
+      <Route
+        path="/oauth/facebook/connecting"
+        element={<FacebookOAuthConnecting />}
       />
 
 

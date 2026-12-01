@@ -4,7 +4,7 @@
 
 const fs = require("fs");
 const path = require("path");
-
+const channelLimitGrantService = require("./channelLimitGrantService");
 /* =========================================================
    DATA STORAGE
    ========================================================= */
@@ -514,7 +514,55 @@ const deleteDestination = (id, user) => {
 
   return deletedDestination;
 };
+/* =========================================================
+   GET CHANNEL LIMIT USAGE
+   ========================================================= */
 
+const getChannelLimitUsage = (user) => {
+  const userId = getUserId(user);
+
+  if (!userId) {
+    throw new Error("Authentication required.");
+  }
+
+  const destinations = readDestinations();
+
+  const channelsInUse = destinations.filter(
+    (destination) =>
+      String(destination.userId) === String(userId)
+  ).length;
+
+  const limitDetails =
+    channelLimitGrantService.getUserChannelLimitDetails(
+      userId
+    );
+
+  const unlimited = limitDetails.unlimited === true;
+
+  const effectiveLimit =
+    limitDetails.effectiveLimit;
+
+  const remainingChannels = unlimited
+    ? null
+    : Math.max(
+        0,
+        effectiveLimit - channelsInUse
+      );
+
+  return {
+    userId: String(userId),
+    channelsInUse,
+    baseLimit: limitDetails.baseLimit,
+    additionalChannels:
+      limitDetails.additionalChannels,
+    effectiveLimit,
+    unlimited,
+    remainingChannels,
+    canCreate: unlimited
+      ? true
+      : channelsInUse < effectiveLimit,
+  };
+};
 /* =========================================================
    EXPORT SERVICE
    ========================================================= */
@@ -522,8 +570,10 @@ const deleteDestination = (id, user) => {
 module.exports = {
   getAllDestinations,
   getDestinationById,
+  getChannelLimitUsage,
   createDestination,
   updateDestination,
   disablePreviousDestinations,
   deleteDestination,
+  
 };

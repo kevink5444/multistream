@@ -14,6 +14,13 @@ const FACEBOOK_APP_SECRET =
 const FACEBOOK_REDIRECT_URI =
   process.env.FACEBOOK_REDIRECT_URI;
 
+const FACEBOOK_LOGIN_CONFIG_ID =
+  process.env.FACEBOOK_LOGIN_CONFIG_ID;
+
+/* =========================================================
+   VALIDATE CONFIGURATION
+   ========================================================= */
+
 /* =========================================================
    VALIDATE CONFIGURATION
    ========================================================= */
@@ -36,31 +43,101 @@ const validateConfiguration = () => {
       "FACEBOOK_REDIRECT_URI is missing."
     );
   }
+
+  if (!FACEBOOK_LOGIN_CONFIG_ID) {
+    throw new Error(
+      "FACEBOOK_LOGIN_CONFIG_ID is missing."
+    );
+  }
 };
 
 /* =========================================================
    GENERATE FACEBOOK AUTHORIZATION URL
    ========================================================= */
 
+const DEFAULT_FACEBOOK_SCOPES = [
+  "pages_show_list",
+  "pages_read_engagement",
+  "pages_manage_posts",
+  "publish_video",
+];
+
+const getFacebookScopes = () => {
+  const configured = String(
+    process.env.FACEBOOK_OAUTH_SCOPES || ""
+  )
+    .split(",")
+    .map((scope) => scope.trim())
+    .filter(Boolean);
+
+  return configured.length > 0
+    ? configured
+    : DEFAULT_FACEBOOK_SCOPES;
+};
+
+/* =========================================================
+   GENERATE FACEBOOK AUTHORIZATION URL
+   FACEBOOK LOGIN FOR BUSINESS
+   ========================================================= */
+
 const generateAuthUrl = (state) => {
   validateConfiguration();
 
+  if (!state) {
+    throw new Error(
+      "Facebook OAuth state is missing."
+    );
+  }
+
   const params = new URLSearchParams({
     client_id: FACEBOOK_APP_ID,
+
     redirect_uri: FACEBOOK_REDIRECT_URI,
+
     response_type: "code",
+
     state,
-    scope: [
-      "pages_show_list",
-      "pages_read_engagement",
-      "pages_manage_posts",
-    ].join(","),
+
+    config_id: FACEBOOK_LOGIN_CONFIG_ID,
   });
 
-  return (
+  const authUrl =
     `https://www.facebook.com/${GRAPH_API_VERSION}/dialog/oauth?` +
-    params.toString()
+    params.toString();
+
+  console.log(
+    "================================"
   );
+
+  console.log(
+    "[Facebook OAuth] App ID:",
+    FACEBOOK_APP_ID
+  );
+
+  console.log(
+    "[Facebook OAuth] Configuration ID:",
+    FACEBOOK_LOGIN_CONFIG_ID
+  );
+
+  console.log(
+    "[Facebook OAuth] Redirect URI:",
+    FACEBOOK_REDIRECT_URI
+  );
+
+  console.log(
+    "[Facebook OAuth] OAuth Flow:",
+    "Facebook Login for Business"
+  );
+
+  console.log(
+    "[Facebook OAuth] Generated OAuth URL with config_id."
+  );
+
+  console.log(
+    "================================"
+  );
+
+  return authUrl;
 };
 
 /* =========================================================
@@ -218,6 +295,147 @@ const getFacebookPages = async (
 };
 
 /* =========================================================
+   SPLIT FACEBOOK RTMP URL INTO SERVER URL & STREAM KEY
+   ========================================================= */
+
+const splitRtmpStreamUrl = (fullStreamUrl) => {
+  const cleanUrl = String(fullStreamUrl || "").trim();
+
+  if (!cleanUrl) {
+    throw new Error("Facebook Live stream URL is missing.");
+  }
+
+  let parsed;
+
+  try {
+    parsed = new URL(cleanUrl);
+  } catch {
+    throw new Error("Facebook returned an invalid stream URL.");
+  }
+
+  const pathSegments = parsed.pathname
+    .split("/")
+    .filter(Boolean);
+
+  if (pathSegments.length < 2) {
+    throw new Error(
+      "Facebook stream URL format could not be split into server URL and stream key."
+    );
+  }
+
+  const keySegment = decodeURIComponent(pathSegments.pop());
+  const serverPath = `/${pathSegments.join("/")}`;
+  const serverUrl = `${parsed.protocol}//${parsed.host}${serverPath}`;
+  const streamKey = `${keySegment}${parsed.search || ""}`;
+
+  return {
+    serverUrl,
+    streamKey,
+    fullStreamUrl: cleanUrl,
+  };
+};
+
+/* =========================================================
+   CREATE FACEBOOK LIVE VIDEO
+   ========================================================= */
+
+const createLiveVideo = async ({
+  targetType = "page",
+  pageId = null,
+  accessToken,
+  title = "MultiStream Live",
+  description = "",
+  status = "LIVE_NOW",
+}) => {
+  if (!accessToken) {
+    throw new Error("Facebook access token is missing.");
+  }
+
+  const normalizedTarget =
+    String(targetType || "page").toLowerCase().trim();
+
+  if (normalizedTarget === "page" && !pageId) {
+    throw new Error("Facebook Page ID is required.");
+  }
+
+  const allowedStatuses = ["LIVE_NOW", "UNPUBLISHED"];
+  const normalizedStatus = allowedStatuses.includes(
+    String(status || "").toUpperCase().trim()
+  )
+    ? String(status).toUpperCase().trim()
+    : "LIVE_NOW";
+
+  const endpoint =
+    normalizedTarget === "profile"
+      ? "me/live_videos"
+      : `${encodeURIComponent(String(pageId))}/live_videos`;
+
+  const body = {
+    status: normalizedStatus,
+    title: String(title || "MultiStream Live").trim(),
+  };
+
+  if (typeof description === "string" && description.trim()) {
+    body.description = description.trim();
+  }
+
+  const created = await graphRequest(
+    endpoint,
+    accessToken,
+    {
+      method: "POST",
+      params: {
+        fields:
+          "id,title,description,status,stream_url,secure_stream_url,permalink_url",
+      },
+      body,
+    }
+  );
+
+  let details = created;
+
+  if (!details.secure_stream_url && !details.stream_url && details.id) {
+    details = await graphRequest(
+      String(details.id),
+      accessToken,
+      {
+        params: {
+          fields:
+            "id,title,description,status,stream_url,secure_stream_url,permalink_url",
+        },
+      }
+    );
+  }
+
+  const preferredStreamUrl =
+    details.secure_stream_url || details.stream_url;
+
+  if (!preferredStreamUrl) {
+    throw new Error(
+      "Facebook Live Video was created, but no RTMP stream URL was returned."
+    );
+  }
+const rtmp = splitRtmpStreamUrl(preferredStreamUrl);
+const liveProducerUrl = "https://www.facebook.com/live/producer";
+
+return {
+    liveVideo: {
+      id: details.id,
+      title: details.title || body.title,
+      description: details.description || body.description || "",
+      status: details.status || normalizedStatus,
+      permalinkUrl: details.permalink_url
+        ? details.permalink_url.startsWith("http")
+          ? details.permalink_url
+          : `https://www.facebook.com${details.permalink_url}`
+        : null,
+      liveProducerUrl,
+    },
+    rtmp,
+  };
+};
+
+/* =========================================================
    EXPORT SERVICE
    ========================================================= */
 
@@ -227,4 +445,6 @@ module.exports = {
   exchangeLongLivedToken,
   getUserInfo,
   getFacebookPages,
+  createLiveVideo,
+  splitRtmpStreamUrl,
 };

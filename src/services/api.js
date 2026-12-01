@@ -91,6 +91,13 @@ export const api = {
       method: "DELETE",
     });
   },
+    /* -------------------------------------------------------
+    GET CHANNEL LIMIT USAGE
+    ------------------------------------------------------- */
+
+    async getChannelLimitUsage() {
+       return apiRequest("/api/destinations/channel-limit");
+},
 
   /* =========================================================
      SOURCES API
@@ -248,6 +255,31 @@ export const api = {
       body: JSON.stringify({
         note: rejectionNote,
       }),
+    });
+  },
+
+  /* =========================================================
+     FACEBOOK OAUTH & LIVE API
+     ========================================================= */
+
+  async getFacebookStatus() {
+    return apiRequest("/api/oauth/facebook/status");
+  },
+
+  async getFacebookPages() {
+    return apiRequest("/api/oauth/facebook/pages");
+  },
+
+  async disconnectFacebook() {
+    return apiRequest("/api/oauth/facebook/disconnect", {
+      method: "DELETE",
+    });
+  },
+
+  async createFacebookLive(configuration) {
+    return apiRequest("/api/facebook/live/configuration", {
+      method: "POST",
+      body: JSON.stringify(configuration),
     });
   },
 
