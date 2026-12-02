@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const authService = require("./authService");
-
+const notificationService = require("./notificationService");
 /* =========================================================
    DATA FILE
    ========================================================= */
@@ -467,7 +467,157 @@ const updateExpiredGrants = () => {
 
   return updatedGrants;
 };
+/* =========================================================
+   GRANT EXPIRATION REMINDERS
+   ========================================================= */
 
+
+const processGrantExpirationReminders = () => {
+  const grants = readGrants();
+  const now = Date.now();
+
+  const DAY_IN_MS = 24 * 60 * 60 * 1000;
+  const REMINDER_DAYS = [7, 3, 1];
+
+  let changed = false;
+
+  const updatedGrants = grants.map((grant) => {
+    if (
+      grant.status !== "active" ||
+      !grant.expiresAt
+    ) {
+      return grant;
+    }
+
+    const expiresAt = new Date(
+      grant.expiresAt
+    ).getTime();
+
+    if (
+      !Number.isFinite(expiresAt) ||
+      expiresAt <= now
+    ) {
+      return grant;
+    }
+
+    const remainingMs = expiresAt - now;
+
+    const remainingDays = Math.ceil(
+      remainingMs / DAY_IN_MS
+    );
+
+    const remindersSent = Array.isArray(
+      grant.expirationRemindersSent
+    )
+      ? [...grant.expirationRemindersSent]
+      : [];
+
+    // Ambil semua pengingat yang sudah waktunya dikirim,
+    // termasuk pengingat yang terlewat ketika backend mati.
+    const dueReminders = REMINDER_DAYS.filter(
+      (days) =>
+        remainingMs <= days * DAY_IN_MS &&
+        !remindersSent.includes(days)
+    );
+
+    if (dueReminders.length === 0) {
+      return grant;
+    }
+
+    const dateText = new Date(
+    grant.expiresAt
+    ).toLocaleDateString("en-US", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+
+    let updatedReminders = false;
+
+    for (const reminderDay of dueReminders) {
+      try {
+        notificationService.createNotification({
+        type: "warning",
+        category: "channel_limit",
+
+        title:
+        reminderDay === 1
+        ? "Additional Channels Expire Tomorrow"
+        : `Additional Channels Expire in ${reminderDay} Days`,
+
+        description:
+        `Your ${grant.additionalChannels} additional ` +
+        `channel(s) will expire on ${dateText}. ` +
+        `Please request an extension if you still need ` +
+        `additional channels.`,
+
+        userId: grant.userId,
+
+        metadata: {
+        grantId: grant.id,
+        requestId: grant.requestId,
+        expiresAt: grant.expiresAt,
+        remainingDays,
+        reminderDay,
+        },
+});
+
+        // Tandai hanya setelah notifikasi berhasil dibuat.
+        remindersSent.push(reminderDay);
+        updatedReminders = true;
+
+        console.log(
+          `[Channel Limit Grant] H-${reminderDay} reminder sent:`,
+          grant.id
+        );
+      } catch (error) {
+        console.error(
+          `[Channel Limit Grant] H-${reminderDay} reminder error:`,
+          error.message
+        );
+      }
+    }
+
+    if (!updatedReminders) {
+      return grant;
+    }
+
+    changed = true;
+
+    return {
+      ...grant,
+      expirationRemindersSent: remindersSent,
+      updatedAt: new Date().toISOString(),
+    };
+  });
+
+  if (changed) {
+    saveGrants(updatedGrants);
+  }
+
+  return updatedGrants;
+};
+
+
+/* =========================================================
+   GRANT MAINTENANCE
+   ========================================================= */
+
+const runGrantMaintenance = () => {
+  try {
+    processGrantExpirationReminders();
+    updateExpiredGrants();
+
+    console.log(
+      "[Channel Limit Grant] Maintenance completed."
+    );
+  } catch (error) {
+    console.error(
+      "[Channel Limit Grant] Maintenance failed:",
+      error.message
+    );
+  }
+};
 /* =========================================================
    REVOKE GRANT
    ========================================================= */
@@ -520,26 +670,19 @@ const revokeGrant = ({
 
 module.exports = {
   getAllGrants,
-
   getUserGrants,
-
   getActiveUserGrants,
-
   getUserBaseLimit,
-
   getUserAdditionalChannels,
-
   getEffectiveChannelLimit,
-
   getUserChannelLimitDetails,
-
   createGrant,
-
   updateExpiredGrants,
-
   revokeGrant,
-
   isGrantActive,
-
   DURATION_OPTIONS,
+
+  processGrantExpirationReminders,
+  runGrantMaintenance,
+
 };

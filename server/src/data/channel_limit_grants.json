@@ -1,1 +1,160 @@
-[]
+[
+  {
+    "id": "grant_2815e3ad0d3d63cc",
+    "requestId": "clr_1796178717555_l32hj0",
+    "userId": "user_1796178705112",
+    "additionalChannels": 1,
+    "duration": "30_days",
+    "durationDays": 30,
+    "approvedBy": "admin_1795333246880",
+    "approvedAt": "2026-12-02T03:06:27.075Z",
+    "expiresAt": "2027-01-01T03:06:27.072Z",
+    "status": "active",
+    "createdAt": "2026-12-02T03:06:27.075Z",
+    "updatedAt": "2026-12-02T03:06:27.075Z"
+  },
+  {
+    "id": "grant_200ede9fc85aedef",
+    "requestId": "clr_1796178007686_p8cwd3",
+    "userId": "user_1796177995250",
+    "additionalChannels": 1,
+    "duration": "7_days",
+    "durationDays": 7,
+    "approvedBy": "admin_1795333246880",
+    "approvedAt": "2026-12-02T03:10:14.830Z",
+    "expiresAt": "2026-12-09T03:10:14.830Z",
+    "status": "active",
+    "createdAt": "2026-12-02T03:10:14.830Z",
+    "updatedAt": "2026-12-02T04:13:48.621Z",
+    "expirationRemindersSent": [
+      7
+    ]
+  },
+  {
+    "id": "grant_e525e9f8293300b4",
+    "requestId": "clr_1796177607993_uaqk4k",
+    "userId": "user_1796177483298",
+    "additionalChannels": 1,
+    "duration": "90_days",
+    "durationDays": 90,
+    "approvedBy": "admin_1795333246880",
+    "approvedAt": "2026-12-02T03:10:20.171Z",
+    "expiresAt": "2027-03-02T03:10:20.171Z",
+    "status": "active",
+    "createdAt": "2026-12-02T03:10:20.171Z",
+    "updatedAt": "2026-12-02T03:10:20.171Z"
+  },
+  {
+    "id": "grant_3e357287d7e667c9",
+    "requestId": "clr_1796177073193_9x9zma",
+    "userId": "user_1795762052426",
+    "additionalChannels": 1,
+    "duration": "180_days",
+    "durationDays": 180,
+    "approvedBy": "admin_1795333246880",
+    "approvedAt": "2026-12-02T03:10:25.169Z",
+    "expiresAt": "2027-05-31T03:10:25.169Z",
+    "status": "active",
+    "createdAt": "2026-12-02T03:10:25.169Z",
+    "updatedAt": "2026-12-02T03:10:25.169Z"
+  },
+  {
+    "id": "grant_7905d3932679bb73",
+    "requestId": "clr_1796176937507_q3dwqh",
+    "userId": "user_1795595260035",
+    "additionalChannels": 1,
+    "duration": "365_days",
+    "durationDays": 365,
+    "approvedBy": "admin_1795333246880",
+    "approvedAt": "2026-12-02T03:10:31.057Z",
+    "expiresAt": "2027-12-02T03:10:31.057Z",
+    "status": "active",
+    "createdAt": "2026-12-02T03:10:31.057Z",
+    "updatedAt": "2026-12-02T03:10:31.057Z"
+  },
+  {
+    "id": "grant_b2975abeb0d9c764",
+    "requestId": "clr_1796140009350_tgtswa",
+    "userId": "user_1795709223413",
+    "additionalChannels": 18,
+    "duration": "custom",
+    "durationDays": 15,
+    "approvedBy": "admin_1795333246880",
+    "approvedAt": "2026-12-02T03:10:41.747Z",
+    "expiresAt": "2026-12-17T03:10:41.746Z",
+    "status": "active",
+    "createdAt": "2026-12-02T03:10:41.747Z",
+    "updatedAt": "2026-12-02T03:10:41.747Z"
+  },
+  {
+    "id": "grant_a69e1423c4b4becc",
+    "requestId": "clr_1796185205301_d6nkd1",
+    "userId": "user_1795709223413",
+    "additionalChannels": 1,
+    "duration": "custom",
+    "durationDays": 7,
+    "approvedBy": "admin_1795333246880",
+    "approvedAt": "2026-12-02T04:20:57.819Z",
+    "expiresAt": "2026-12-09T04:20:57.818Z",
+    "status": "active",
+    "createdAt": "2026-12-02T04:20:57.819Z",
+    "updatedAt": "2026-12-02T04:56:27.453Z",
+    "expirationRemindersSent": [
+      7
+    ]
+  },
+  {
+    "id": "grant_65af525badbb5ef0",
+    "requestId": "clr_1796188132372_cc4l1t",
+    "userId": "user_1795709223413",
+    "additionalChannels": 1,
+    "duration": "custom",
+    "durationDays": 7,
+    "approvedBy": "admin_1795333246880",
+    "approvedAt": "2026-12-02T05:09:54.172Z",
+    "expiresAt": "2026-12-09T05:09:54.172Z",
+    "status": "active",
+    "createdAt": "2026-12-02T05:09:54.172Z",
+    "updatedAt": "2026-12-02T05:11:37.266Z",
+    "expirationRemindersSent": [
+      7
+    ]
+  },
+  {
+    "id": "grant_test_english_h3",
+    "requestId": null,
+    "userId": "user_1795709223413",
+    "additionalChannels": 1,
+    "duration": "custom",
+    "durationDays": 7,
+    "approvedBy": "admin_test",
+    "approvedAt": "2026-12-02T05:00:00.000Z",
+    "expiresAt": "2026-12-05T04:00:00.000Z",
+    "status": "active",
+    "createdAt": "2026-12-02T05:00:00.000Z",
+    "updatedAt": "2026-12-02T05:14:27.425Z",
+    "expirationRemindersSent": [
+      7,
+      3
+    ]
+  },
+  {
+    "id": "grant_test_english_h1",
+    "requestId": null,
+    "userId": "user_1795709223413",
+    "additionalChannels": 1,
+    "duration": "custom",
+    "durationDays": 7,
+    "approvedBy": "admin_test",
+    "approvedAt": "2026-12-02T05:00:00.000Z",
+    "expiresAt": "2026-12-02T17:23:27.151Z",
+    "status": "active",
+    "createdAt": "2026-12-02T05:00:00.000Z",
+    "updatedAt": "2026-12-02T05:27:03.355Z",
+    "expirationRemindersSent": [
+      7,
+      3,
+      1
+    ]
+  }
+]

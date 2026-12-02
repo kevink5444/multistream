@@ -14,7 +14,11 @@ import {
   RefreshCw,
   AlertCircle,
 } from "lucide-react";
+// =====================================
+// ADMIN WHATSAPP CONFIGURATION
+// =====================================
 
+const ADMIN_WHATSAPP_NUMBER = "818478463";
 // =====================================
 // DATA NORMALIZER
 // =====================================
@@ -59,7 +63,8 @@ function ChannelLimitRequest() {
   const [currentLimit, setCurrentLimit] = useState(3);
   const [usedChannels, setUsedChannels] = useState(0);
   const [channelLimitUsage, setChannelLimitUsage] = useState(null);
-
+  const [activeGrants, setActiveGrants] = useState([]);
+  const [currentTime, setCurrentTime] = useState(Date.now());
   const [requestedLimit, setRequestedLimit] = useState(3);
   const [reason, setReason] = useState("");
 
@@ -99,6 +104,16 @@ function ChannelLimitRequest() {
       const statusResponse = await api.getChannelLimitStatus();
       const statusData = getResponseData(statusResponse);
 
+      // Mendukung response yang dibungkus dalam properti data.
+      const channelLimitData =
+      statusData?.data ?? statusData;
+
+      const grants = Array.isArray(channelLimitData?.activeGrants)
+      ? channelLimitData.activeGrants
+      : [];
+
+      setActiveGrants(grants);
+
       // Channel usage comes from the same endpoint used by Destinations.
       const usageResponse = await api.getChannelLimitUsage();
       const usageData = getResponseData(usageResponse);
@@ -106,14 +121,13 @@ function ChannelLimitRequest() {
       if (!usageData) {
         throw new Error("Channel limit usage data is unavailable.");
       }
-
       const accountLimit = Number(
-        usageData.effectiveLimit ??
-        statusData.channelLimit ??
-        statusData.currentLimit ??
-        statusData.current_limit ??
-        statusData.limit ??
-        3
+      usageData.effectiveLimit ??
+      channelLimitData.channelLimit ??
+      channelLimitData.currentLimit ??
+      channelLimitData.current_limit ??
+      channelLimitData.limit ??
+      3
       );
 
       const actualUsedChannels = Number(
@@ -189,116 +203,139 @@ function ChannelLimitRequest() {
   // =====================================
 
   useEffect(() => {
-    loadData();
-  }, []);
+  loadData();
 
-  // =====================================
-  // SUBMIT REQUEST
-  // =====================================
+  const timer = setInterval(() => {
+    setCurrentTime(Date.now());
+  }, 60000);
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+  return () => clearInterval(timer);
+}, []);
 
-    setErrorMessage("");
-    setSuccessMessage("");
-    setSubmitted(false);
+  
+const handleSubmit = async (event) => {
+  event.preventDefault();
+
+  setErrorMessage("");
+  setSuccessMessage("");
+  setSubmitted(false);
+  setWhatsappLink("");
+
+  // ---------------------------------
+  // VALIDATION
+  // ---------------------------------
+
+  if (requestedLimit <= currentLimit) {
+    setErrorMessage(
+      `Requested limit must be greater than your current limit (${currentLimit}).`
+    );
+    return;
+  }
+
+  if (!reason.trim()) {
+    setErrorMessage("Please provide a reason for your request.");
+    return;
+  }
+
+  if (reason.trim().length < 10) {
+    setErrorMessage(
+      "Please provide a more detailed reason (minimum 10 characters)."
+    );
+    return;
+  }
+
+  if (hasPendingRequest) {
+    setErrorMessage("You already have a pending request.");
+    return;
+  }
+
+  // ---------------------------------
+  // SUBMIT TO BACKEND
+  // ---------------------------------
+
+  setIsSubmitting(true);
+
+  try {
+    const response = await api.createChannelLimitRequest({
+      requestedLimit: Number(requestedLimit),
+      reason: reason.trim(),
+    });
 
     // ---------------------------------
-    // VALIDATION
+    // SUBMISSION SUCCESS
     // ---------------------------------
 
-    if (requestedLimit <= currentLimit) {
-      setErrorMessage(
-        `Requested limit must be greater than your current limit (${currentLimit}).`
-      );
-
-      return;
-    }
-
-    if (!reason.trim()) {
-      setErrorMessage(
-        "Please provide a reason for your request."
-      );
-
-      return;
-    }
-
-    if (reason.trim().length < 10) {
-      setErrorMessage(
-        "Please provide a more detailed reason (minimum 10 characters)."
-      );
-
-      return;
-    }
-
-    if (hasPendingRequest) {
-      setErrorMessage(
-        "You already have a pending request."
-      );
-
-      return;
-    }
+    setSubmitted(true);
+    setSuccessMessage(
+      response?.message ||
+        "Your request has been submitted successfully."
+    );
 
     // ---------------------------------
-    // SUBMIT TO BACKEND
+    // GENERATE WHATSAPP LINK
     // ---------------------------------
 
-    setIsSubmitting(true);
+    const whatsappMessage = [
+      "MULTISTREAM - CHANNEL LIMIT REQUEST",
+      "",
+      `Current Limit: ${currentLimit} Channels`,
+      `Requested Limit: ${Number(requestedLimit)} Channels`,
+      "",
+      "Reason:",
+      reason.trim(),
+      "",
+      "Status: Pending Approval",
+      "Please review this request in the MultiStream Admin Dashboard.",
+    ].join("\n");
 
-    try {
-      const response = await api.createChannelLimitRequest({
-        requestedLimit: Number(requestedLimit),
-        reason: reason.trim(),
-      });
+    let whatsappNumber = String(
+      ADMIN_WHATSAPP_NUMBER || ""
+    ).replace(/\D/g, "");
 
-      setSubmitted(true);
+    if (whatsappNumber.startsWith("0")) {
+      whatsappNumber = "62" + whatsappNumber.slice(1);
+    } else if (whatsappNumber.startsWith("8")) {
+      whatsappNumber = "62" + whatsappNumber;
+    } else if (whatsappNumber.startsWith("620")) {
+      whatsappNumber = "62" + whatsappNumber.slice(3);
+    }
 
-      setSuccessMessage(
-        response.message ||
-          "Your request has been submitted successfully."
-      );
-
-      // ---------------------------------
-      // GENERATE WHATSAPP LINK
-      // ---------------------------------
-
-      const whatsappMessage = [
-        "MULTISTREAM - CHANNEL LIMIT REQUEST",
-        "",
-        `Current Limit: ${currentLimit} Channels`,
-        `Requested Limit: ${Number(requestedLimit)} Channels`,
-        "",
-        "Reason:",
-        reason.trim(),
-        "",
-        "Status: Pending Approval",
-        "Please review this request in the MultiStream Admin Dashboard.",
-      ].join("\n");
-
-      const whatsappUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-        whatsappMessage
-      )}`;
+    if (whatsappNumber) {
+      const whatsappUrl =
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+          whatsappMessage
+        )}`;
 
       setWhatsappLink(whatsappUrl);
-
-      setReason("");
-
-      // Reload data from backend
-      await loadData();
-    } catch (error) {
-      console.error(
-        "Submit Channel Limit Request Error:",
-        error
+    } else {
+      setWhatsappLink("");
+      console.warn(
+        "Admin WhatsApp number is not configured."
       );
-
-      setErrorMessage(
-        error.message ||
-          "Failed to submit your request."
-      );
-    } finally {
-      setIsSubmitting(false);
     }
-  };
+
+    // ---------------------------------
+    // RESET FORM & RELOAD DATA
+    // ---------------------------------
+
+    setReason("");
+    await loadData();
+
+  } catch (error) {
+    console.error(
+      "Submit Channel Limit Request Error:",
+      error
+    );
+
+    setErrorMessage(
+      error.message || "Failed to submit your request."
+    );
+
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   // =====================================
   // STATUS CONFIGURATION
@@ -552,7 +589,208 @@ function ChannelLimitRequest() {
           </p>
         </div>
       </div>
+             {/* =====================================
+          ADDITIONAL CHANNEL ACCESS
+      ===================================== */}
 
+      <div className="rounded-2xl border border-white/[0.06] bg-[#11141B] p-5">
+
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="h-5 w-5 text-violet-400" />
+
+            <h3 className="font-semibold text-white">
+              Additional Channel Access
+            </h3>
+          </div>
+
+          <span className="text-xs text-gray-500">
+            Your approved channel grants
+          </span>
+        </div>
+
+        {activeGrants.length === 0 ? (
+          <div className="mt-5 rounded-xl border border-white/[0.06] bg-[#0B0D12] p-5 text-center">
+
+            <Clock3 className="mx-auto h-7 w-7 text-gray-500" />
+
+            <p className="mt-3 text-sm font-medium text-gray-300">
+              No Active Additional Channels
+            </p>
+
+            <p className="mt-1 text-xs text-gray-500">
+              Approved additional channel access will appear here.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-5 space-y-4">
+
+            {activeGrants.map((grant) => {
+              const expirationTime = grant.expiresAt
+                ? new Date(grant.expiresAt).getTime()
+                : null;
+
+              const remainingMs =
+                expirationTime !== null
+                  ? expirationTime - currentTime
+                  : null;
+
+              const remainingDays =
+                remainingMs !== null
+                  ? Math.max(
+                      Math.ceil(
+                        remainingMs / (1000 * 60 * 60 * 24)
+                      ),
+                      0
+                    )
+                  : null;
+
+              const isUnlimited = !grant.expiresAt;
+
+              const isExpiringSoon =
+                remainingDays !== null &&
+                remainingDays <= 7;
+
+              const durationLabels = {
+                "7_days": "7 Days",
+                "30_days": "30 Days",
+                "90_days": "90 Days",
+                "180_days": "180 Days",
+                "365_days": "365 Days",
+                custom: `${grant.durationDays || "Custom"} Days`,
+                unlimited: "Unlimited Duration",
+              };
+
+              const durationLabel =
+                durationLabels[grant.duration] ||
+                (grant.durationDays
+                  ? `${grant.durationDays} Days`
+                  : "Not specified");
+
+              return (
+                <div
+                  key={grant.id}
+                  className="rounded-xl border border-white/[0.06] bg-[#0B0D12] p-4"
+                >
+
+                  {/* GRANT HEADER */}
+
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+
+                    <div>
+                      <p className="text-sm font-semibold text-white">
+                        +{grant.additionalChannels || 0} Additional Channels
+                      </p>
+
+                      <p className="mt-1 text-xs text-gray-500">
+                        Grant ID: {grant.id || "-"}
+                      </p>
+                    </div>
+
+                    <span className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
+                      isExpiringSoon
+                        ? "border-amber-500/20 bg-amber-500/10 text-amber-400"
+                        : "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
+                    }`}>
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Active
+                    </span>
+                  </div>
+
+                  {/* GRANT DETAILS */}
+
+                  <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                    <div>
+                      <p className="text-xs text-gray-500">
+                        Approved Date
+                      </p>
+
+                      <p className="mt-1 text-sm text-gray-300">
+                        {formatDate(grant.approvedAt)}
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="text-xs text-gray-500">
+                        Grant Duration
+                      </p>
+
+                      <p className="mt-1 text-sm text-gray-300">
+                        {durationLabel}
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="text-xs text-gray-500">
+                        Expiration Date
+                      </p>
+
+                      <p className="mt-1 text-sm text-gray-300">
+                        {isUnlimited
+                          ? "No expiration"
+                          : formatDate(grant.expiresAt)}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* REMAINING TIME */}
+
+                  <div className={`mt-4 rounded-lg border p-3 ${
+                    isUnlimited
+                      ? "border-emerald-500/20 bg-emerald-500/[0.05]"
+                      : isExpiringSoon
+                      ? "border-amber-500/20 bg-amber-500/[0.05]"
+                      : "border-white/[0.06] bg-white/[0.02]"
+                  }`}>
+
+                    <div className="flex items-center gap-2">
+
+                      {isExpiringSoon && !isUnlimited ? (
+                        <AlertCircle className="h-4 w-4 text-amber-400" />
+                      ) : (
+                        <Clock3 className="h-4 w-4 text-emerald-400" />
+                      )}
+
+                      <p className={`text-sm font-medium ${
+                        isUnlimited
+                          ? "text-emerald-400"
+                          : isExpiringSoon
+                          ? "text-amber-400"
+                          : "text-gray-300"
+                      }`}>
+                        {isUnlimited
+                          ? "No expiration date"
+                          : remainingDays === 0
+                          ? "Expiration is being processed"
+                          : remainingDays === 1
+                          ? "Expires in 1 day"
+                          : `${remainingDays} days remaining`}
+                      </p>
+                    </div>
+
+                    {!isUnlimited && isExpiringSoon && (
+                      <p className="mt-2 text-xs leading-5 text-gray-400">
+                        Your additional channel access is approaching
+                        its expiration date. Please submit a new
+                        request if you still need these channels.
+                      </p>
+                    )}
+
+                    {isUnlimited && (
+                      <p className="mt-2 text-xs text-gray-500">
+                        This grant does not have an expiration date.
+                      </p>
+                    )}
+                  </div>
+
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>         
       {/* =====================================
           INFORMATION
       ===================================== */}

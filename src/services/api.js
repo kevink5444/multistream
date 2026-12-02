@@ -235,14 +235,36 @@ export const api = {
     return apiRequest("/api/channel-limit-requests/admin");
   },
 
-  /* ---------------------------------------------------------
+    /* ---------------------------------------------------------
      ADMIN: APPROVE CHANNEL LIMIT REQUEST
      --------------------------------------------------------- */
 
-  async approveChannelLimitRequest(id) {
-    return apiRequest(`/api/channel-limit-requests/${id}/approve`, {
-      method: "PATCH",
-    });
+  async approveChannelLimitRequest(id, approvalData = {}) {
+    if (!id) {
+      throw new Error("Request ID is required.");
+    }
+
+    const {
+      duration,
+      durationDays,
+    } = approvalData;
+
+    if (!duration) {
+      throw new Error("Grant duration is required.");
+    }
+
+    return apiRequest(
+      `/api/channel-limit-requests/${id}/approve`,
+      {
+        method: "PATCH",
+        body: JSON.stringify({
+          duration,
+          ...(duration === "custom"
+            ? { durationDays: Number(durationDays) }
+            : {}),
+        }),
+      }
+    );
   },
 
   /* ---------------------------------------------------------

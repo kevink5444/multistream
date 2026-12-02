@@ -1,610 +1,239 @@
-
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "../services/api";
-
 import {
+  AlertCircle,
+  CheckCircle2,
+  Clock3,
+  Filter,
+  Mail,
   RefreshCw,
   Search,
-  CheckCircle2,
-  XCircle,
-  Clock3,
-  Layers3,
-  User,
-  Mail,
-  CalendarDays,
-  ArrowUpRight,
-  AlertCircle,
-  Loader2,
+  ShieldCheck,
   X,
+  XCircle,
 } from "lucide-react";
 
 /* =========================================================
-   HELPERS
-========================================================= */
+   DURATION OPTIONS
+   ========================================================= */
 
-const formatDate = (date) => {
-  if (!date) return "-";
+const DURATION_OPTIONS = [
+  { value: "7_days", label: "7 Days" },
+  { value: "30_days", label: "30 Days" },
+  { value: "90_days", label: "90 Days" },
+  { value: "180_days", label: "180 Days" },
+  { value: "365_days", label: "365 Days" },
+  { value: "custom", label: "Custom Duration" },
+  { value: "unlimited", label: "Unlimited" },
+];
 
-  const parsedDate = new Date(date);
+/* =========================================================
+   RESPONSE NORMALIZER
+   ========================================================= */
 
-  if (Number.isNaN(parsedDate.getTime())) {
-    return "-";
-  }
+function unwrapRequestList(response) {
+  const payload = response?.data ?? response;
 
-  return parsedDate.toLocaleString("id-ID", {
-    dateStyle: "medium",
-    timeStyle: "short",
+  if (Array.isArray(payload)) return payload;
+  if (Array.isArray(payload?.requests)) return payload.requests;
+  if (Array.isArray(payload?.data)) return payload.data;
+
+  return [];
+}
+
+/* =========================================================
+   FORMAT DATE
+   ========================================================= */
+
+function formatDate(value) {
+  if (!value) return "—";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "—";
+
+  return date.toLocaleString("id-ID", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
   });
-};
+}
 
-const getStatusConfig = (status) => {
-  const configs = {
+/* =========================================================
+   STATUS BADGE
+   ========================================================= */
+
+function StatusBadge({ status }) {
+  const config = {
     pending: {
       label: "Pending",
-      className:
-        "border-amber-500/20 bg-amber-500/10 text-amber-400",
       icon: Clock3,
+      classes:
+        "border-amber-500/20 bg-amber-500/10 text-amber-400",
     },
 
     approved: {
       label: "Approved",
-      className:
-        "border-emerald-500/20 bg-emerald-500/10 text-emerald-400",
       icon: CheckCircle2,
+      classes:
+        "border-emerald-500/20 bg-emerald-500/10 text-emerald-400",
     },
 
     rejected: {
       label: "Rejected",
-      className:
-        "border-rose-500/20 bg-rose-500/10 text-rose-400",
       icon: XCircle,
+      classes:
+        "border-red-500/20 bg-red-500/10 text-red-400",
     },
 
     cancelled: {
       label: "Cancelled",
-      className:
+      icon: X,
+      classes:
         "border-gray-500/20 bg-gray-500/10 text-gray-400",
-      icon: XCircle,
     },
   };
 
-  return (
-    configs[status] || {
-      label: status || "Unknown",
-      className:
-        "border-gray-500/20 bg-gray-500/10 text-gray-400",
-      icon: AlertCircle,
-    }
-  );
-};
+  const item =
+    config[String(status || "pending").toLowerCase()] ||
+    config.pending;
 
-const getRequestId = (request) => {
-  return request?.id || request?._id || null;
-};
-
-/* =========================================================
-   STATUS BADGE
-========================================================= */
-
-function RequestStatusBadge({ status }) {
-  const config = getStatusConfig(status);
-  const Icon = config.icon;
+  const Icon = item.icon;
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${config.className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${item.classes}`}
     >
-      <Icon size={13} />
-      {config.label}
+      <Icon className="h-3.5 w-3.5" />
+      {item.label}
     </span>
   );
 }
 
 /* =========================================================
-   STAT CARD
-========================================================= */
-
-function StatCard({
-  title,
-  value,
-  description,
-  icon: Icon,
-  color,
-}) {
-  return (
-    <div className="rounded-xl border border-white/[0.06] bg-[#11131A] p-4 sm:p-5">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm text-gray-400">
-            {title}
-          </p>
-
-          <h3 className="mt-2 text-2xl font-semibold text-white">
-            {value}
-          </h3>
-
-          <p className="mt-1 text-xs text-gray-500">
-            {description}
-          </p>
-        </div>
-
-        <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${color}`}
-        >
-          <Icon size={19} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* =========================================================
-   REQUEST CARD
-========================================================= */
-
-function RequestCard({
-  request,
-  onApprove,
-  onReject,
-  actionLoading,
-}) {
-  const isPending = request.status === "pending";
-  const requestId = getRequestId(request);
-
-  return (
-    <div className="rounded-xl border border-white/[0.06] bg-[#11131A] p-4 transition hover:border-white/[0.10] sm:p-5">
-      {/* HEADER */}
-
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex min-w-0 items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
-            <User size={18} />
-          </div>
-
-          <div className="min-w-0">
-            <h3 className="truncate font-medium text-white">
-              {request.userName || "Unknown User"}
-            </h3>
-
-            <p className="mt-1 flex items-center gap-1.5 text-xs text-gray-500">
-              <Mail size={13} />
-
-              <span className="truncate">
-                {request.userEmail || "-"}
-              </span>
-            </p>
-          </div>
-        </div>
-
-        <RequestStatusBadge status={request.status} />
-      </div>
-
-      {/* LIMIT INFORMATION */}
-
-      <div className="mt-5 grid grid-cols-2 gap-3">
-        <div className="rounded-lg border border-white/[0.04] bg-white/[0.02] p-3">
-          <p className="text-xs text-gray-500">
-            Current Limit
-          </p>
-
-          <p className="mt-1 text-lg font-semibold text-gray-300">
-            {request.currentLimit ?? 0}
-
-            <span className="ml-1 text-xs font-normal text-gray-500">
-              channels
-            </span>
-          </p>
-        </div>
-
-        <div className="rounded-lg border border-violet-500/10 bg-violet-500/[0.04] p-3">
-          <p className="text-xs text-gray-500">
-            Requested Limit
-          </p>
-
-          <div className="mt-1 flex items-center gap-2">
-            <p className="text-lg font-semibold text-violet-400">
-              {request.requestedLimit ?? 0}
-
-              <span className="ml-1 text-xs font-normal text-gray-500">
-                channels
-              </span>
-            </p>
-
-            <ArrowUpRight
-              size={15}
-              className="text-violet-400"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* REASON */}
-
-      <div className="mt-4">
-        <p className="mb-2 text-xs font-medium text-gray-500">
-          Request Reason
-        </p>
-
-        <div className="rounded-lg bg-white/[0.02] p-3">
-          <p className="whitespace-pre-wrap break-words text-sm leading-6 text-gray-300">
-            {request.reason || "No reason provided."}
-          </p>
-        </div>
-      </div>
-
-      {/* ADMIN NOTE */}
-
-      {request.adminNote && (
-        <div className="mt-3">
-          <p className="mb-2 text-xs font-medium text-gray-500">
-            Admin Note
-          </p>
-
-          <div className="rounded-lg border border-rose-500/10 bg-rose-500/[0.03] p-3">
-            <p className="whitespace-pre-wrap break-words text-sm text-gray-400">
-              {request.adminNote}
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* DATE */}
-
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-500">
-        <span className="flex items-center gap-1.5">
-          <CalendarDays size={13} />
-
-          {formatDate(request.createdAt)}
-        </span>
-
-        <span className="max-w-full truncate">
-          ID: {requestId || "-"}
-        </span>
-      </div>
-
-      {/* ACTIONS */}
-
-      {isPending && (
-        <div className="mt-5 flex flex-col gap-2 border-t border-white/[0.05] pt-4 sm:flex-row">
-          <button
-            type="button"
-            onClick={() => onApprove(request)}
-            disabled={actionLoading}
-            className="
-              inline-flex flex-1 items-center
-              justify-center gap-2 rounded-lg
-              bg-emerald-600 px-4 py-2.5
-              text-sm font-medium text-white
-              transition hover:bg-emerald-500
-              disabled:cursor-not-allowed
-              disabled:opacity-50
-            "
-          >
-            {actionLoading ? (
-              <Loader2
-                size={16}
-                className="animate-spin"
-              />
-            ) : (
-              <CheckCircle2 size={16} />
-            )}
-
-            Approve Request
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onReject(request)}
-            disabled={actionLoading}
-            className="
-              inline-flex flex-1 items-center
-              justify-center gap-2 rounded-lg
-              border border-rose-500/20
-              bg-rose-500/[0.05] px-4 py-2.5
-              text-sm font-medium text-rose-400
-              transition hover:bg-rose-500/10
-              disabled:cursor-not-allowed
-              disabled:opacity-50
-            "
-          >
-            <XCircle size={16} />
-
-            Reject Request
-          </button>
-        </div>
-      )}
-
-      {/* REVIEW INFORMATION */}
-
-      {!isPending && request.reviewedAt && (
-        <div className="mt-4 border-t border-white/[0.05] pt-3">
-          <p className="text-xs text-gray-500">
-            Reviewed at {formatDate(request.reviewedAt)}
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/* =========================================================
-   REJECT MODAL
-========================================================= */
-
-function RejectModal({
-  request,
-  note,
-  setNote,
-  onClose,
-  onSubmit,
-  loading,
-}) {
-  if (!request) return null;
-
-  return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-      onMouseDown={(event) => {
-        if (
-          event.target === event.currentTarget &&
-          !loading
-        ) {
-          onClose();
-        }
-      }}
-    >
-      <div className="w-full max-w-lg rounded-2xl border border-white/[0.08] bg-[#11131A] shadow-2xl">
-        {/* HEADER */}
-
-        <div className="flex items-start justify-between border-b border-white/[0.06] p-5">
-          <div>
-            <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-500/10 text-rose-400">
-                <XCircle size={18} />
-              </div>
-
-              <h2 className="text-lg font-semibold text-white">
-                Reject Request
-              </h2>
-            </div>
-
-            <p className="mt-2 text-sm text-gray-400">
-              Reject the channel limit request from{" "}
-              <span className="font-medium text-white">
-                {request.userName || "Unknown User"}
-              </span>
-              .
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={loading}
-            className="rounded-lg p-2 text-gray-500 transition hover:bg-white/[0.05] hover:text-white disabled:opacity-50"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        {/* CONTENT */}
-
-        <div className="p-5">
-          <label
-            htmlFor="admin-rejection-note"
-            className="mb-2 block text-sm font-medium text-gray-300"
-          >
-            Admin Note
-
-            <span className="ml-1 text-gray-500">
-              (Optional)
-            </span>
-          </label>
-
-          <textarea
-            id="admin-rejection-note"
-            value={note}
-            onChange={(event) =>
-              setNote(event.target.value)
-            }
-            maxLength={1000}
-            rows={5}
-            placeholder="Explain why this request is rejected..."
-            disabled={loading}
-            className="
-              w-full resize-none rounded-xl
-              border border-white/[0.08]
-              bg-[#0B0D12] px-4 py-3
-              text-sm text-white outline-none
-              placeholder:text-gray-600
-              focus:border-violet-500/50
-              focus:ring-2 focus:ring-violet-500/10
-              disabled:opacity-50
-            "
-          />
-
-          <div className="mt-2 flex justify-end">
-            <span className="text-xs text-gray-600">
-              {note.length}/1000
-            </span>
-          </div>
-        </div>
-
-        {/* FOOTER */}
-
-        <div className="flex flex-col-reverse gap-2 border-t border-white/[0.06] p-5 sm:flex-row sm:justify-end">
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={loading}
-            className="
-              rounded-lg border border-white/[0.08]
-              px-4 py-2.5 text-sm text-gray-400
-              transition hover:bg-white/[0.04]
-              hover:text-white disabled:opacity-50
-            "
-          >
-            Cancel
-          </button>
-
-          <button
-            type="button"
-            onClick={onSubmit}
-            disabled={loading}
-            className="
-              inline-flex items-center justify-center
-              gap-2 rounded-lg bg-rose-600
-              px-4 py-2.5 text-sm font-medium
-              text-white transition hover:bg-rose-500
-              disabled:cursor-not-allowed
-              disabled:opacity-50
-            "
-          >
-            {loading ? (
-              <Loader2
-                size={16}
-                className="animate-spin"
-              />
-            ) : (
-              <XCircle size={16} />
-            )}
-
-            Confirm Rejection
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* =========================================================
    ADMIN CHANNEL LIMIT REQUESTS
-========================================================= */
+   ========================================================= */
 
-function AdminChannelLimitRequests() {
+export default function AdminChannelLimitRequests() {
+  /* =======================================================
+     STATE
+     ======================================================= */
+
   const [requests, setRequests] = useState([]);
 
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const [error, setError] = useState("");
+  const [loadError, setLoadError] = useState("");
+  const [actionError, setActionError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const [processingId, setProcessingId] = useState("");
+
+  const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
-  const [actionLoadingId, setActionLoadingId] =
-    useState(null);
+  // Approval
+  const [approvalRequest, setApprovalRequest] = useState(null);
+  const [duration, setDuration] = useState("30_days");
+  const [durationDays, setDurationDays] = useState("30");
 
-  const [rejectRequest, setRejectRequest] =
-    useState(null);
-
-  const [rejectNote, setRejectNote] = useState("");
-
-  const [rejectLoading, setRejectLoading] =
-    useState(false);
+  // Rejection
+  const [rejectionRequest, setRejectionRequest] = useState(null);
+  const [adminNote, setAdminNote] = useState("");
 
   /* =======================================================
-     FETCH REQUESTS
-  ======================================================= */
+     LOAD ALL REQUESTS
+     ======================================================= */
 
-  const fetchRequests = useCallback(
-    async (isRefresh = false) => {
-      try {
-        if (isRefresh) {
-          setRefreshing(true);
-        } else {
-          setLoading(true);
-        }
+  const loadRequests = useCallback(async () => {
+    setIsLoading(true);
+    setLoadError("");
 
-        setError("");
+    try {
+      const response = await api.getAllChannelLimitRequests();
 
-        const response =
-          await api.getAllChannelLimitRequests();
+      const list = unwrapRequestList(response);
 
-        if (!response?.success) {
-          throw new Error(
-            response?.message ||
-              "Failed to retrieve channel limit requests."
-          );
-        }
+      const normalized = list
+        .filter(
+          (item) => item && typeof item === "object"
+        )
+        .map((item, index) => ({
+          ...item,
 
-        const requestData = Array.isArray(response.data)
-          ? response.data
-          : [];
+          id:
+            item.id ||
+            item._id ||
+            `request-${index}`,
 
-        // Sort newest request first.
-        const sortedRequests = [...requestData].sort(
-          (a, b) => {
-            const dateA = new Date(a.createdAt).getTime();
-            const dateB = new Date(b.createdAt).getTime();
+          userName:
+            item.userName ||
+            item.name ||
+            "Unknown User",
 
-            if (
-              Number.isNaN(dateA) ||
-              Number.isNaN(dateB)
-            ) {
-              return 0;
-            }
+          userEmail:
+            item.userEmail ||
+            item.email ||
+            "—",
 
-            return dateB - dateA;
-          }
+          currentLimit: Number(
+            item.currentLimit ??
+            item.current_limit ??
+            0
+          ),
+
+          requestedLimit: Number(
+            item.requestedLimit ??
+            item.requested_limit ??
+            0
+          ),
+
+          status: String(
+            item.status || "pending"
+          ).toLowerCase(),
+
+          reason:
+            item.reason ||
+            "No reason provided.",
+        }))
+        .sort(
+          (a, b) =>
+            new Date(b.createdAt || 0) -
+            new Date(a.createdAt || 0)
         );
 
-        setRequests(sortedRequests);
-      } catch (error) {
-        console.error(
-          "Admin Channel Limit Requests Error:",
-          error
-        );
+      setRequests(normalized);
+    } catch (error) {
+      console.error(
+        "Admin Channel Limit Requests Load Error:",
+        error
+      );
 
-        setError(
-          error.message ||
-            "Failed to load channel limit requests."
-        );
-      } finally {
-        setLoading(false);
-        setRefreshing(false);
-      }
-    },
-    []
-  );
+      setLoadError(
+        error.message ||
+        "Failed to load channel limit requests."
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
   /* =======================================================
-     INITIAL FETCH
-  ======================================================= */
+     INITIAL LOAD
+     ======================================================= */
 
   useEffect(() => {
-    fetchRequests();
-  }, [fetchRequests]);
-
-  /* =======================================================
-     STATISTICS
-  ======================================================= */
-
-  const statistics = useMemo(() => {
-    return {
-      total: requests.length,
-
-      pending: requests.filter(
-        (request) => request.status === "pending"
-      ).length,
-
-      approved: requests.filter(
-        (request) => request.status === "approved"
-      ).length,
-
-      rejected: requests.filter(
-        (request) => request.status === "rejected"
-      ).length,
-    };
-  }, [requests]);
+    loadRequests();
+  }, [loadRequests]);
 
   /* =======================================================
      FILTER REQUESTS
-  ======================================================= */
+     ======================================================= */
 
   const filteredRequests = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
+    const query = searchTerm.trim().toLowerCase();
 
     return requests.filter((request) => {
       const matchesStatus =
@@ -613,482 +242,831 @@ function AdminChannelLimitRequests() {
 
       const matchesSearch =
         !query ||
-        String(request.userName || "")
-          .toLowerCase()
-          .includes(query) ||
-        String(request.userEmail || "")
-          .toLowerCase()
-          .includes(query) ||
-        String(getRequestId(request) || "")
-          .toLowerCase()
-          .includes(query);
+        [
+          request.userName,
+          request.userEmail,
+          request.reason,
+          request.id,
+        ].some((value) =>
+          String(value || "")
+            .toLowerCase()
+            .includes(query)
+        );
 
       return matchesStatus && matchesSearch;
     });
-  }, [requests, searchQuery, statusFilter]);
+  }, [requests, searchTerm, statusFilter]);
+
+  /* =======================================================
+     REQUEST STATISTICS
+     ======================================================= */
+
+  const counts = useMemo(
+    () => ({
+      all: requests.length,
+
+      pending: requests.filter(
+        (item) => item.status === "pending"
+      ).length,
+
+      approved: requests.filter(
+        (item) => item.status === "approved"
+      ).length,
+
+      rejected: requests.filter(
+        (item) => item.status === "rejected"
+      ).length,
+    }),
+    [requests]
+  );
+
+  /* =======================================================
+     OPEN APPROVAL MODAL
+     ======================================================= */
+
+  const openApproval = (request) => {
+    setActionError("");
+    setApprovalRequest(request);
+
+    setDuration("30_days");
+    setDurationDays("30");
+  };
 
   /* =======================================================
      APPROVE REQUEST
-  ======================================================= */
+     ======================================================= */
 
-  const handleApprove = async (request) => {
-    const requestId = getRequestId(request);
+  const handleApprove = async (event) => {
+    event.preventDefault();
 
-    if (!requestId) {
-      setError("Invalid request ID.");
+    if (!approvalRequest) return;
+
+    const customDays = Number(durationDays);
+
+    if (
+      duration === "custom" &&
+      (
+        !Number.isInteger(customDays) ||
+        customDays < 1
+      )
+    ) {
+      setActionError(
+        "Custom duration must be a whole number of at least 1 day."
+      );
+
       return;
     }
 
-    const confirmed = window.confirm(
-      `Approve channel limit request from ${
-        request.userName || "Unknown User"
-      }?\n\n` +
-        `Current limit: ${
-          request.currentLimit ?? 0
-        } channels\n` +
-        `Requested limit: ${
-          request.requestedLimit ?? 0
-        } channels`
-    );
-
-    if (!confirmed) return;
+    setProcessingId(approvalRequest.id);
+    setActionError("");
+    setSuccessMessage("");
 
     try {
-      setActionLoadingId(requestId);
-      setError("");
-      setSuccessMessage("");
+      await api.approveChannelLimitRequest(
+        approvalRequest.id,
+        {
+          duration,
 
-      const response =
-        await api.approveChannelLimitRequest(
-          requestId
-        );
-
-      if (!response?.success) {
-        throw new Error(
-          response?.message ||
-            "Failed to approve request."
-        );
-      }
-
-      setSuccessMessage(
-        `Request from ${
-          request.userName || "Unknown User"
-        } has been approved successfully.`
+          ...(duration === "custom"
+            ? { durationDays: customDays }
+            : {}),
+        }
       );
 
-      // Refresh data without clearing the success message.
-      await fetchRequests(true);
+      setApprovalRequest(null);
+
+      setSuccessMessage(
+        `Request from ${approvalRequest.userName} approved successfully.`
+      );
+
+      await loadRequests();
     } catch (error) {
       console.error(
-        "Approve Request Error:",
+        "Approve Channel Limit Request Error:",
         error
       );
 
-      setError(
+      setActionError(
         error.message ||
-          "Failed to approve request."
+        "Failed to approve this request."
       );
     } finally {
-      setActionLoadingId(null);
+      setProcessingId("");
     }
   };
 
   /* =======================================================
-     OPEN REJECT MODAL
-  ======================================================= */
+     OPEN REJECTION MODAL
+     ======================================================= */
 
-  const handleOpenReject = (request) => {
-    if (actionLoadingId) return;
-
-    setRejectRequest(request);
-    setRejectNote("");
-    setError("");
-    setSuccessMessage("");
-  };
-
-  /* =======================================================
-     CLOSE REJECT MODAL
-  ======================================================= */
-
-  const handleCloseReject = () => {
-    if (rejectLoading) return;
-
-    setRejectRequest(null);
-    setRejectNote("");
+  const openRejection = (request) => {
+    setActionError("");
+    setAdminNote("");
+    setRejectionRequest(request);
   };
 
   /* =======================================================
      REJECT REQUEST
-  ======================================================= */
+     ======================================================= */
 
-  const handleConfirmReject = async () => {
-    if (!rejectRequest) return;
+  const handleReject = async (event) => {
+    event.preventDefault();
 
-    const requestId = getRequestId(rejectRequest);
+    if (!rejectionRequest) return;
 
-    if (!requestId) {
-      setError("Invalid request ID.");
+    if (adminNote.trim().length > 1000) {
+      setActionError(
+        "Admin note cannot exceed 1000 characters."
+      );
+
       return;
     }
 
+    setProcessingId(rejectionRequest.id);
+    setActionError("");
+    setSuccessMessage("");
+
     try {
-      setRejectLoading(true);
-      setActionLoadingId(requestId);
-
-      setError("");
-      setSuccessMessage("");
-
-      const response =
-        await api.rejectChannelLimitRequest(
-          requestId,
-          rejectNote.trim()
-        );
-
-      if (!response?.success) {
-        throw new Error(
-          response?.message ||
-            "Failed to reject request."
-        );
-      }
-
-      setSuccessMessage(
-        `Request from ${
-          rejectRequest.userName || "Unknown User"
-        } has been rejected successfully.`
+      await api.rejectChannelLimitRequest(
+        rejectionRequest.id,
+        adminNote.trim()
       );
 
-      setRejectRequest(null);
-      setRejectNote("");
+      setRejectionRequest(null);
+      setAdminNote("");
 
-      // Refresh data while preserving success message.
-      await fetchRequests(true);
+      setSuccessMessage(
+        `Request from ${rejectionRequest.userName} rejected.`
+      );
+
+      await loadRequests();
     } catch (error) {
       console.error(
-        "Reject Request Error:",
+        "Reject Channel Limit Request Error:",
         error
       );
 
-      setError(
+      setActionError(
         error.message ||
-          "Failed to reject request."
+        "Failed to reject this request."
       );
     } finally {
-      setRejectLoading(false);
-      setActionLoadingId(null);
+      setProcessingId("");
     }
-  };
-
-  /* =======================================================
-     CLEAR MESSAGES
-  ======================================================= */
-
-  const clearMessages = () => {
-    setError("");
-    setSuccessMessage("");
   };
 
   /* =======================================================
      PAGE
-  ======================================================= */
+     ======================================================= */
 
   return (
     <div className="space-y-6">
-      {/* PAGE HEADER */}
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      {/* =================================================
+          PAGE HEADER
+      ================================================= */}
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+
         <div>
           <div className="flex items-center gap-2">
-            <Layers3
-              size={22}
-              className="text-violet-400"
-            />
+            <ShieldCheck className="h-5 w-5 text-violet-400" />
 
-            <h1 className="text-xl font-semibold text-white">
+            <h2 className="text-xl font-semibold text-white">
               Channel Limit Requests
-            </h1>
+            </h2>
           </div>
 
-          <p className="mt-2 text-sm text-gray-500">
-            Review and manage user requests for additional streaming capacity.
+          <p className="mt-2 text-sm text-gray-400">
+            Review and manage channel limit increase
+            requests submitted by users.
           </p>
         </div>
 
         <button
           type="button"
-          onClick={() => fetchRequests(true)}
-          disabled={refreshing || Boolean(actionLoadingId)}
-          className="
-            inline-flex items-center
-            justify-center gap-2 rounded-lg
-            border border-white/[0.08]
-            bg-white/[0.02] px-4 py-2.5
-            text-sm text-gray-300
-            transition hover:bg-white/[0.05]
-            disabled:cursor-not-allowed
-            disabled:opacity-50
-          "
+          onClick={loadRequests}
+          disabled={isLoading}
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/[0.08] px-3 py-2 text-sm text-gray-300 transition hover:bg-white/[0.05] disabled:opacity-50"
         >
           <RefreshCw
-            size={15}
-            className={refreshing ? "animate-spin" : ""}
+            className={`h-4 w-4 ${
+              isLoading ? "animate-spin" : ""
+            }`}
           />
 
           Refresh
         </button>
       </div>
 
-      {/* STATISTICS */}
+      {/* =================================================
+          LOAD ERROR
+      ================================================= */}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard
-          title="Total Requests"
-          value={statistics.total}
-          description="All submitted requests"
-          icon={Layers3}
-          color="bg-violet-500/10 text-violet-400"
-        />
+      {loadError && (
+        <div className="flex items-start gap-3 rounded-xl border border-red-500/20 bg-red-500/[0.05] p-4 text-sm text-red-300">
 
-        <StatCard
-          title="Pending"
-          value={statistics.pending}
-          description="Awaiting review"
-          icon={Clock3}
-          color="bg-amber-500/10 text-amber-400"
-        />
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
 
-        <StatCard
-          title="Approved"
-          value={statistics.approved}
-          description="Successfully approved"
-          icon={CheckCircle2}
-          color="bg-emerald-500/10 text-emerald-400"
-        />
+          <div className="flex-1">
+            {loadError}
+          </div>
 
-        <StatCard
-          title="Rejected"
-          value={statistics.rejected}
-          description="Rejected requests"
-          icon={XCircle}
-          color="bg-rose-500/10 text-rose-400"
-        />
-      </div>
+          <button
+            type="button"
+            onClick={loadRequests}
+            className="font-medium underline"
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
-      {/* SUCCESS MESSAGE */}
+      {/* =================================================
+          ACTION ERROR
+      ================================================= */}
+
+      {actionError &&
+        !approvalRequest &&
+        !rejectionRequest && (
+          <div className="rounded-xl border border-red-500/20 bg-red-500/[0.05] p-3 text-sm text-red-300">
+            {actionError}
+          </div>
+        )}
+
+      {/* =================================================
+          SUCCESS MESSAGE
+      ================================================= */}
 
       {successMessage && (
-        <div className="flex items-start gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.05] p-4">
-          <CheckCircle2
-            size={18}
-            className="mt-0.5 shrink-0 text-emerald-400"
-          />
+        <div className="flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.05] p-3 text-sm text-emerald-300">
 
-          <div className="flex-1">
-            <p className="text-sm font-medium text-emerald-400">
-              Action completed successfully
-            </p>
+          <CheckCircle2 className="h-4 w-4" />
 
-            <p className="mt-1 text-sm text-gray-400">
-              {successMessage}
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={clearMessages}
-            className="text-gray-500 transition hover:text-white"
-            aria-label="Dismiss success message"
-          >
-            <X size={16} />
-          </button>
+          {successMessage}
         </div>
       )}
 
-      {/* ERROR MESSAGE */}
+      {/* =================================================
+          STATISTICS
+      ================================================= */}
 
-      {error && (
-        <div className="flex items-start gap-3 rounded-xl border border-rose-500/20 bg-rose-500/[0.05] p-4">
-          <AlertCircle
-            size={18}
-            className="mt-0.5 shrink-0 text-rose-400"
-          />
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
 
-          <div className="flex-1">
-            <p className="text-sm font-medium text-rose-400">
-              Something went wrong
-            </p>
-
-            <p className="mt-1 text-sm text-gray-400">
-              {error}
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={clearMessages}
-            className="text-gray-500 transition hover:text-white"
-            aria-label="Dismiss error message"
+        {[
+          {
+            label: "Total Requests",
+            value: counts.all,
+            color: "text-white",
+          },
+          {
+            label: "Pending Review",
+            value: counts.pending,
+            color: "text-amber-400",
+          },
+          {
+            label: "Approved",
+            value: counts.approved,
+            color: "text-emerald-400",
+          },
+          {
+            label: "Rejected",
+            value: counts.rejected,
+            color: "text-red-400",
+          },
+        ].map((item) => (
+          <div
+            key={item.label}
+            className="rounded-xl border border-white/[0.06] bg-[#11141B] p-4"
           >
-            <X size={16} />
-          </button>
-        </div>
-      )}
+            <p className="text-xs text-gray-500">
+              {item.label}
+            </p>
 
-      {/* FILTERS */}
-
-      <div className="rounded-xl border border-white/[0.06] bg-[#11131A] p-4">
-        <div className="flex flex-col gap-3 lg:flex-row">
-          {/* SEARCH */}
-
-          <div className="relative flex-1">
-            <Search
-              size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
-            />
-
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(event) =>
-                setSearchQuery(event.target.value)
-              }
-              placeholder="Search name, email, or request ID..."
-              className="
-                w-full rounded-lg
-                border border-white/[0.06]
-                bg-[#0B0D12] py-2.5 pl-10
-                pr-4 text-sm text-white
-                outline-none placeholder:text-gray-600
-                focus:border-violet-500/40
-              "
-            />
+            <p
+              className={`mt-2 text-2xl font-bold ${item.color}`}
+            >
+              {item.value}
+            </p>
           </div>
+        ))}
+      </div>
 
-          {/* STATUS FILTER */}
+      {/* =================================================
+          SEARCH AND FILTER
+      ================================================= */}
 
-          <div className="flex flex-wrap gap-2">
-            {[
-              { value: "all", label: "All" },
-              { value: "pending", label: "Pending" },
-              { value: "approved", label: "Approved" },
-              { value: "rejected", label: "Rejected" },
-              { value: "cancelled", label: "Cancelled" },
-            ].map((filter) => {
-              const active =
-                statusFilter === filter.value;
+      <div className="flex flex-col gap-3 rounded-xl border border-white/[0.06] bg-[#11141B] p-4 md:flex-row">
+
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
+
+          <input
+            type="search"
+            value={searchTerm}
+            onChange={(event) =>
+              setSearchTerm(event.target.value)
+            }
+            placeholder="Search by user, email, reason, or request ID..."
+            className="w-full rounded-lg border border-white/[0.08] bg-[#0B0D12] py-2.5 pl-9 pr-3 text-sm text-white outline-none focus:border-violet-500/50"
+          />
+        </div>
+
+        <div className="flex items-center gap-2 md:w-52">
+          <Filter className="h-4 w-4 shrink-0 text-gray-500" />
+
+          <select
+            value={statusFilter}
+            onChange={(event) =>
+              setStatusFilter(event.target.value)
+            }
+            className="w-full rounded-lg border border-white/[0.08] bg-[#0B0D12] px-3 py-2.5 text-sm text-white outline-none focus:border-violet-500/50"
+          >
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+
+      {/* =================================================
+          REQUEST LIST
+      ================================================= */}
+
+      <div className="overflow-hidden rounded-2xl border border-white/[0.06] bg-[#11141B]">
+
+        <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-4">
+
+          <div>
+            <h3 className="font-semibold text-white">
+              Submitted Requests
+            </h3>
+
+            <p className="mt-1 text-xs text-gray-500">
+              Showing {filteredRequests.length} of{" "}
+              {requests.length} requests
+            </p>
+          </div>
+        </div>
+
+        {isLoading ? (
+          <div className="px-5 py-14 text-center">
+
+            <RefreshCw className="mx-auto h-6 w-6 animate-spin text-violet-400" />
+
+            <p className="mt-3 text-sm text-gray-500">
+              Loading requests...
+            </p>
+          </div>
+        ) : filteredRequests.length === 0 ? (
+          <div className="px-5 py-14 text-center">
+
+            <ShieldCheck className="mx-auto h-8 w-8 text-gray-600" />
+
+            <p className="mt-3 text-sm font-medium text-gray-300">
+              No channel limit requests found
+            </p>
+
+            <p className="mt-1 text-xs text-gray-500">
+              Requests submitted by users will appear here.
+            </p>
+          </div>
+        ) : (
+          <div className="divide-y divide-white/[0.06]">
+
+            {filteredRequests.map((request) => {
+              const isPending =
+                request.status === "pending";
 
               return (
-                <button
-                  key={filter.value}
-                  type="button"
-                  onClick={() =>
-                    setStatusFilter(filter.value)
-                  }
-                  className={`
-                    rounded-lg border px-3 py-2
-                    text-xs font-medium transition
-                    ${
-                      active
-                        ? "border-violet-500/30 bg-violet-500/10 text-violet-300"
-                        : "border-white/[0.06] bg-white/[0.02] text-gray-500 hover:bg-white/[0.04] hover:text-gray-300"
-                    }
-                  `}
+                <article
+                  key={request.id}
+                  className="space-y-4 p-5"
                 >
-                  {filter.label}
-                </button>
+
+                  {/* USER INFORMATION */}
+
+                  <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+
+                    <div className="min-w-0 flex-1">
+
+                      <div className="flex flex-wrap items-center gap-2">
+
+                        <h4 className="font-semibold text-white">
+                          {request.userName}
+                        </h4>
+
+                        <StatusBadge
+                          status={request.status}
+                        />
+                      </div>
+
+                      <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
+
+                        <span className="inline-flex items-center gap-1.5">
+                          <Mail className="h-3.5 w-3.5" />
+
+                          {request.userEmail}
+                        </span>
+
+                        <span>
+                          Submitted:{" "}
+                          {formatDate(request.createdAt)}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* CHANNEL LIMIT */}
+
+                    <div className="rounded-lg border border-violet-500/15 bg-violet-500/[0.05] px-4 py-3 lg:min-w-48">
+
+                      <p className="text-xs text-gray-500">
+                        Requested channel limit
+                      </p>
+
+                      <p className="mt-1 text-lg font-semibold text-white">
+
+                        {request.currentLimit}
+
+                        <span className="text-gray-500">
+                          {" "}→{" "}
+                        </span>
+
+                        <span className="text-violet-300">
+                          {request.requestedLimit}
+                        </span>
+                      </p>
+
+                      <p className="text-xs text-gray-500">
+                        +
+                        {Math.max(
+                          request.requestedLimit -
+                          request.currentLimit,
+                          0
+                        )}{" "}
+                        additional channels
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* USER REASON */}
+
+                  <div className="rounded-xl border border-white/[0.06] bg-[#0B0D12] p-4">
+
+                    <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+                      User's reason
+                    </p>
+
+                    <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-gray-300">
+                      {request.reason}
+                    </p>
+                  </div>
+
+                  {/* ADMIN NOTE */}
+
+                  {request.adminNote && (
+                    <div className="rounded-xl border border-red-500/10 bg-red-500/[0.04] p-3">
+
+                      <p className="text-xs font-medium text-gray-400">
+                        Admin note
+                      </p>
+
+                      <p className="mt-1 whitespace-pre-wrap text-sm text-gray-300">
+                        {request.adminNote}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* APPROVAL DETAILS */}
+
+                  {request.status === "approved" && (
+                    <div className="text-xs text-gray-500">
+
+                      Grant:{" "}
+                      {request.grantDuration || "—"}
+
+                      {request.grantDurationDays
+                        ? ` (${request.grantDurationDays} days)`
+                        : ""}
+
+                      {request.grantExpiresAt
+                        ? ` · Expires: ${formatDate(
+                            request.grantExpiresAt
+                          )}`
+                        : request.grantDuration === "unlimited"
+                        ? " · No expiration"
+                        : ""}
+                    </div>
+                  )}
+
+                  {/* ACTION BUTTONS */}
+
+                  {isPending && (
+                    <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openRejection(request)
+                        }
+                        disabled={Boolean(processingId)}
+                        className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-500/20 px-4 py-2.5 text-sm font-medium text-red-300 transition hover:bg-red-500/10 disabled:opacity-50"
+                      >
+                        <XCircle className="h-4 w-4" />
+
+                        Reject Request
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openApproval(request)
+                        }
+                        disabled={Boolean(processingId)}
+                        className="inline-flex items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-violet-500 disabled:opacity-50"
+                      >
+                        <CheckCircle2 className="h-4 w-4" />
+
+                        Approve Request
+                      </button>
+                    </div>
+                  )}
+                </article>
               );
             })}
           </div>
-        </div>
-
-        <div className="mt-3 flex items-center justify-between">
-          <p className="text-xs text-gray-500">
-            Showing{" "}
-            <span className="text-gray-300">
-              {filteredRequests.length}
-            </span>{" "}
-            of{" "}
-            <span className="text-gray-300">
-              {requests.length}
-            </span>{" "}
-            requests
-          </p>
-        </div>
+        )}
       </div>
 
-      {/* REQUEST LIST */}
+      {/* =================================================
+          APPROVAL MODAL
+      ================================================= */}
 
-      {loading ? (
-        <div className="flex min-h-[280px] flex-col items-center justify-center rounded-xl border border-white/[0.06] bg-[#11131A]">
-          <Loader2
-            size={28}
-            className="animate-spin text-violet-400"
-          />
+      {approvalRequest && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4">
 
-          <p className="mt-4 text-sm text-gray-500">
-            Loading channel limit requests...
-          </p>
-        </div>
-      ) : filteredRequests.length === 0 ? (
-        <div className="flex min-h-[280px] flex-col items-center justify-center rounded-xl border border-white/[0.06] bg-[#11131A] px-6 text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.03] text-gray-500">
-            <Layers3 size={24} />
-          </div>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="approve-title"
+            className="my-auto w-full max-w-md rounded-2xl border border-white/10 bg-[#11141B] p-5 shadow-2xl"
+          >
 
-          <h3 className="mt-4 text-base font-medium text-white">
-            No requests found
-          </h3>
+            <div className="flex items-start justify-between gap-3">
 
-          <p className="mt-2 max-w-sm text-sm text-gray-500">
-            {searchQuery || statusFilter !== "all"
-              ? "Try changing your search query or status filter."
-              : "Channel limit requests will appear here when users submit them."}
-          </p>
+              <div>
+                <h3
+                  id="approve-title"
+                  className="text-lg font-semibold text-white"
+                >
+                  Approve Channel Limit
+                </h3>
 
-          {(searchQuery || statusFilter !== "all") && (
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery("");
-                setStatusFilter("all");
-              }}
-              className="mt-4 text-sm font-medium text-violet-400 transition hover:text-violet-300"
+                <p className="mt-1 text-sm text-gray-400">
+                  Approve request from{" "}
+                  {approvalRequest.userName}.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setApprovalRequest(null)}
+                disabled={Boolean(processingId)}
+                className="rounded-lg p-1.5 text-gray-400 hover:bg-white/5 hover:text-white"
+                aria-label="Close"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-4 rounded-lg bg-[#0B0D12] p-3 text-sm text-gray-300">
+
+              Channel limit:{" "}
+
+              <strong className="text-white">
+                {approvalRequest.currentLimit}
+                {" → "}
+                {approvalRequest.requestedLimit}
+              </strong>
+            </div>
+
+            <form
+              onSubmit={handleApprove}
+              className="mt-4 space-y-4"
             >
-              Clear filters
-            </button>
-          )}
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-4 2xl:grid-cols-2">
-          {filteredRequests.map((request, index) => {
-            const requestId = getRequestId(request);
 
-            return (
-              <RequestCard
-                key={requestId || `request-${index}`}
-                request={request}
-                onApprove={handleApprove}
-                onReject={handleOpenReject}
-                actionLoading={Boolean(actionLoadingId)}
-              />
-            );
-          })}
+              {/* DURATION */}
+
+              <div>
+                <label
+                  htmlFor="grant-duration"
+                  className="mb-2 block text-sm font-medium text-gray-300"
+                >
+                  Grant duration
+                </label>
+
+                <select
+                  id="grant-duration"
+                  value={duration}
+                  onChange={(event) =>
+                    setDuration(event.target.value)
+                  }
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#0B0D12] px-3 py-3 text-sm text-white outline-none focus:border-violet-500/50"
+                >
+                  {DURATION_OPTIONS.map((option) => (
+                    <option
+                      key={option.value}
+                      value={option.value}
+                    >
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* CUSTOM DURATION */}
+
+              {duration === "custom" && (
+                <div>
+                  <label
+                    htmlFor="custom-duration-days"
+                    className="mb-2 block text-sm font-medium text-gray-300"
+                  >
+                    Custom duration (days)
+                  </label>
+
+                  <input
+                    id="custom-duration-days"
+                    type="number"
+                    min="1"
+                    step="1"
+                    required
+                    value={durationDays}
+                    onChange={(event) =>
+                      setDurationDays(event.target.value)
+                    }
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#0B0D12] px-3 py-3 text-sm text-white outline-none focus:border-violet-500/50"
+                  />
+                </div>
+              )}
+
+              {actionError && (
+                <p className="text-sm text-red-400">
+                  {actionError}
+                </p>
+              )}
+
+              {/* MODAL ACTIONS */}
+
+              <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+
+                <button
+                  type="button"
+                  onClick={() => setApprovalRequest(null)}
+                  disabled={Boolean(processingId)}
+                  className="rounded-lg border border-white/10 px-4 py-2.5 text-sm text-gray-300 hover:bg-white/5 disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={Boolean(processingId)}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-violet-500 disabled:opacity-50"
+                >
+                  {processingId ? (
+                    <RefreshCw className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <CheckCircle2 className="h-4 w-4" />
+                  )}
+
+                  {processingId
+                    ? "Approving..."
+                    : "Confirm Approval"}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
 
-      {/* REJECT MODAL */}
+      {/* =================================================
+          REJECTION MODAL
+      ================================================= */}
 
-      {rejectRequest && (
-        <RejectModal
-          request={rejectRequest}
-          note={rejectNote}
-          setNote={setRejectNote}
-          onClose={handleCloseReject}
-          onSubmit={handleConfirmReject}
-          loading={rejectLoading}
-        />
+      {rejectionRequest && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4">
+
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="reject-title"
+            className="my-auto w-full max-w-md rounded-2xl border border-white/10 bg-[#11141B] p-5 shadow-2xl"
+          >
+
+            <div className="flex items-start justify-between gap-3">
+
+              <div>
+                <h3
+                  id="reject-title"
+                  className="text-lg font-semibold text-white"
+                >
+                  Reject Channel Limit Request
+                </h3>
+
+                <p className="mt-1 text-sm text-gray-400">
+                  Reject request from{" "}
+                  {rejectionRequest.userName}.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setRejectionRequest(null)}
+                disabled={Boolean(processingId)}
+                className="rounded-lg p-1.5 text-gray-400 hover:bg-white/5 hover:text-white"
+                aria-label="Close"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <form
+              onSubmit={handleReject}
+              className="mt-4 space-y-4"
+            >
+
+              {/* ADMIN NOTE */}
+
+              <div>
+                <label
+                  htmlFor="admin-rejection-note"
+                  className="mb-2 block text-sm font-medium text-gray-300"
+                >
+                  Note for user{" "}
+                  <span className="font-normal text-gray-500">
+                    (optional)
+                  </span>
+                </label>
+
+                <textarea
+                  id="admin-rejection-note"
+                  rows={4}
+                  maxLength={1000}
+                  value={adminNote}
+                  onChange={(event) =>
+                    setAdminNote(event.target.value)
+                  }
+                  placeholder="Explain why this request is being rejected..."
+                  className="w-full resize-y rounded-lg border border-white/[0.08] bg-[#0B0D12] px-3 py-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-violet-500/50"
+                />
+
+                <p className="mt-1 text-right text-xs text-gray-500">
+                  {adminNote.length}/1000
+                </p>
+              </div>
+
+              {actionError && (
+                <p className="text-sm text-red-400">
+                  {actionError}
+                </p>
+              )}
+
+              {/* MODAL ACTIONS */}
+
+              <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+
+                <button
+                  type="button"
+                  onClick={() => setRejectionRequest(null)}
+                  disabled={Boolean(processingId)}
+                  className="rounded-lg border border-white/10 px-4 py-2.5 text-sm text-gray-300 hover:bg-white/5 disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={Boolean(processingId)}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-red-500 disabled:opacity-50"
+                >
+                  {processingId ? (
+                    <RefreshCw className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <XCircle className="h-4 w-4" />
+                  )}
+
+                  {processingId
+                    ? "Rejecting..."
+                    : "Confirm Rejection"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
     </div>
   );
 }
-
-export default AdminChannelLimitRequests;

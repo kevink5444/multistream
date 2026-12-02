@@ -64,5 +64,35 @@
     "createdAt": "2026-11-27T13:34:14.920Z",
     "resetPasswordToken": "f7a0f61e81905fa3effb0eb692a76bb4b5577f3b60cb7fc7c8b7824165e37570",
     "resetPasswordExpires": 1795788265534
+  },
+  {
+    "id": "user_1796177483298",
+    "name": "test2",
+    "email": "test2@example.com",
+    "passwordHash": "$2b$12$bbGe5u6.WXFMPuS9rYuyfuL2uvdNAbmhEAg3VPILAxl/t/vZLys4K",
+    "role": "user",
+    "channelLimit": 2,
+    "status": "active",
+    "createdAt": "2026-12-02T02:11:23.298Z"
+  },
+  {
+    "id": "user_1796177995250",
+    "name": "test3",
+    "email": "test3@example.com",
+    "passwordHash": "$2b$12$6ywZzhjgBBC4gj5if3UDA.Ryi88zeOSi9nWv.Zy/qR7Q9tyAcDO4y",
+    "role": "user",
+    "channelLimit": 2,
+    "status": "active",
+    "createdAt": "2026-12-02T02:19:55.250Z"
+  },
+  {
+    "id": "user_1796178705112",
+    "name": "test4",
+    "email": "test4@example.com",
+    "passwordHash": "$2b$12$2TIoU5U7FOF314cuQFaNnOm/duUepLUTxXJj34FrYi72wAFlNho0W",
+    "role": "user",
+    "channelLimit": 2,
+    "status": "active",
+    "createdAt": "2026-12-02T02:31:45.112Z"
   }
 ]

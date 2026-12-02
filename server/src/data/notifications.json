@@ -1,5 +1,1142 @@
 [
   {
+    "id": 1796189224012,
+    "type": "warning",
+    "category": "channel_limit",
+    "title": "Additional Channels Expire Tomorrow",
+    "description": "Your 1 additional channel(s) will expire on December 03, 2026. Please request an extension if you still need additional channels.",
+    "metadata": {
+      "grantId": "grant_test_english_h1",
+      "requestId": null,
+      "expiresAt": "2026-12-02T17:23:27.151Z",
+      "remainingDays": 1,
+      "reminderDay": 1
+    },
+    "userId": "user_1795709223413",
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:27:03.354Z"
+  },
+  {
+    "id": 1796189224093,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:24:01.208Z",
+      "currentStartedAt": "2026-12-02T05:27:03.343Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:27:03.350Z"
+  },
+  {
+    "id": 1796189041648,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:20:33.906Z",
+      "currentStartedAt": "2026-12-02T05:24:01.208Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:24:01.216Z"
+  },
+  {
+    "id": 1796188834664,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:18:23.868Z",
+      "currentStartedAt": "2026-12-02T05:20:33.906Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:20:33.914Z"
+  },
+  {
+    "id": 1796188704335,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:14:27.408Z",
+      "currentStartedAt": "2026-12-02T05:18:23.868Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:18:23.878Z"
+  },
+  {
+    "id": 1796188468255,
+    "type": "warning",
+    "category": "channel_limit",
+    "title": "Additional Channels Expire in 3 Days",
+    "description": "Your 1 additional channel(s) will expire on December 05, 2026. Please request an extension if you still need additional channels.",
+    "metadata": {
+      "grantId": "grant_test_english_h3",
+      "requestId": null,
+      "expiresAt": "2026-12-05T04:00:00.000Z",
+      "remainingDays": 3,
+      "reminderDay": 3
+    },
+    "userId": "user_1795709223413",
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:14:27.423Z"
+  },
+  {
+    "id": 1796188467586,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:11:37.245Z",
+      "currentStartedAt": "2026-12-02T05:14:27.408Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:14:27.414Z"
+  },
+  {
+    "id": 1796188297843,
+    "type": "warning",
+    "category": "channel_limit",
+    "title": "Additional Channels Expire in 7 Days",
+    "description": "Your 1 additional channel(s) will expire on December 09, 2026. Please request an extension if you still need additional channels.",
+    "metadata": {
+      "grantId": "grant_65af525badbb5ef0",
+      "requestId": "clr_1796188132372_cc4l1t",
+      "expiresAt": "2026-12-09T05:09:54.172Z",
+      "remainingDays": 7,
+      "reminderDay": 7
+    },
+    "userId": "user_1795709223413",
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:11:37.263Z"
+  },
+  {
+    "id": 1796188297649,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:40.498Z",
+      "currentStartedAt": "2026-12-02T05:11:37.245Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:11:37.260Z"
+  },
+  {
+    "id": 1796188194733,
+    "type": "success",
+    "category": "channel_limit",
+    "title": "Channel Limit Request Approved",
+    "description": "Your channel limit request has been approved. 1 additional channels are available for 7 days. Your effective limit is now 23 channels.",
+    "metadata": {
+      "requestId": "clr_1796188132372_cc4l1t",
+      "grantId": "grant_65af525badbb5ef0",
+      "previousEffectiveLimit": 22,
+      "additionalChannels": 1,
+      "newEffectiveLimit": 23,
+      "grantDuration": "custom",
+      "grantDurationDays": 7,
+      "grantExpiresAt": "2026-12-09T05:09:54.172Z",
+      "status": "approved"
+    },
+    "userId": "user_1795709223413",
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:09:54.187Z"
+  },
+  {
+    "id": 1796188132589,
+    "type": "info",
+    "category": "channel_limit",
+    "title": "New Channel Limit Request",
+    "description": "adit kurniawan has requested an increase from 22 to 23 channels.",
+    "metadata": {
+      "requestId": "clr_1796188132372_cc4l1t",
+      "userId": "user_1795709223413",
+      "userName": "adit kurniawan",
+      "userEmail": "adit1@example.com",
+      "currentLimit": 22,
+      "requestedLimit": 23,
+      "status": "pending"
+    },
+    "userId": null,
+    "targetRole": "admin",
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:08:52.381Z"
+  },
+  {
+    "id": 1796187880761,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:38.821Z",
+      "currentStartedAt": "2026-12-02T05:04:40.498Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:40.508Z"
+  },
+  {
+    "id": 1796187879829,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:36.522Z",
+      "currentStartedAt": "2026-12-02T05:04:38.821Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:38.836Z"
+  },
+  {
+    "id": 1796187877202,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:34.065Z",
+      "currentStartedAt": "2026-12-02T05:04:36.522Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:36.532Z"
+  },
+  {
+    "id": 1796187874847,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:30.488Z",
+      "currentStartedAt": "2026-12-02T05:04:34.065Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:34.076Z"
+  },
+  {
+    "id": 1796187870596,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:27.941Z",
+      "currentStartedAt": "2026-12-02T05:04:30.488Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:30.502Z"
+  },
+  {
+    "id": 1796187868792,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:25.210Z",
+      "currentStartedAt": "2026-12-02T05:04:27.941Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:27.949Z"
+  },
+  {
+    "id": 1796187865282,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:19.433Z",
+      "currentStartedAt": "2026-12-02T05:04:25.210Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:25.219Z"
+  },
+  {
+    "id": 1796187859543,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:16.411Z",
+      "currentStartedAt": "2026-12-02T05:04:19.433Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:19.443Z"
+  },
+  {
+    "id": 1796187856893,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:13.811Z",
+      "currentStartedAt": "2026-12-02T05:04:16.411Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:16.421Z"
+  },
+  {
+    "id": 1796187854657,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:11.415Z",
+      "currentStartedAt": "2026-12-02T05:04:13.811Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:13.819Z"
+  },
+  {
+    "id": 1796187852304,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:08.457Z",
+      "currentStartedAt": "2026-12-02T05:04:11.415Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:11.424Z"
+  },
+  {
+    "id": 1796187848600,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:06.385Z",
+      "currentStartedAt": "2026-12-02T05:04:08.457Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:08.467Z"
+  },
+  {
+    "id": 1796187846936,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:04.430Z",
+      "currentStartedAt": "2026-12-02T05:04:06.385Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:06.394Z"
+  },
+  {
+    "id": 1796187844578,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:01.667Z",
+      "currentStartedAt": "2026-12-02T05:04:04.430Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:04.439Z"
+  },
+  {
+    "id": 1796187841738,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:04:00.243Z",
+      "currentStartedAt": "2026-12-02T05:04:01.667Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:01.679Z"
+  },
+  {
+    "id": 1796187840557,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:03:56.808Z",
+      "currentStartedAt": "2026-12-02T05:04:00.243Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:04:00.256Z"
+  },
+  {
+    "id": 1796187837220,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:03:52.090Z",
+      "currentStartedAt": "2026-12-02T05:03:56.808Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:03:56.816Z"
+  },
+  {
+    "id": 1796187832332,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:03:30.991Z",
+      "currentStartedAt": "2026-12-02T05:03:52.090Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:03:52.098Z"
+  },
+  {
+    "id": 1796187785482,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:02:40.722Z",
+      "currentStartedAt": "2026-12-02T05:03:05.051Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:03:05.062Z"
+  },
+  {
+    "id": 1796187761497,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:02:36.862Z",
+      "currentStartedAt": "2026-12-02T05:02:40.722Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:02:40.730Z"
+  },
+  {
+    "id": 1796187756870,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T05:02:35.125Z",
+      "currentStartedAt": "2026-12-02T05:02:36.862Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:02:36.870Z"
+  },
+  {
+    "id": 1796187755562,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T04:56:27.436Z",
+      "currentStartedAt": "2026-12-02T05:02:35.125Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T05:02:35.137Z"
+  },
+  {
+    "id": 1796187388251,
+    "type": "warning",
+    "category": "channel_limit",
+    "title": "Channel Tambahan Berakhir 7 Hari Lagi",
+    "description": "Masa berlaku 1 channel tambahan Anda akan berakhir pada 09 Desember 2026. Silakan ajukan perpanjangan jika masih membutuhkan channel tambahan.",
+    "metadata": {
+      "grantId": "grant_a69e1423c4b4becc",
+      "requestId": "clr_1796185205301_d6nkd1",
+      "expiresAt": "2026-12-09T04:20:57.818Z",
+      "remainingDays": 7,
+      "reminderDay": 7
+    },
+    "userId": "user_1795709223413",
+    "targetRole": null,
+    "read": true,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T04:56:27.449Z"
+  },
+  {
+    "id": 1796187387897,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T04:13:48.562Z",
+      "currentStartedAt": "2026-12-02T04:56:27.436Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T04:56:27.446Z"
+  },
+  {
+    "id": 1796185258462,
+    "type": "success",
+    "category": "channel_limit",
+    "title": "Channel Limit Request Approved",
+    "description": "Your channel limit request has been approved. 1 additional channels are available for 7 days. Your effective limit is now 22 channels.",
+    "metadata": {
+      "requestId": "clr_1796185205301_d6nkd1",
+      "grantId": "grant_a69e1423c4b4becc",
+      "previousEffectiveLimit": 21,
+      "additionalChannels": 1,
+      "newEffectiveLimit": 22,
+      "grantDuration": "custom",
+      "grantDurationDays": 7,
+      "grantExpiresAt": "2026-12-09T04:20:57.818Z",
+      "status": "approved"
+    },
+    "userId": "user_1795709223413",
+    "targetRole": null,
+    "read": true,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T04:20:57.847Z"
+  },
+  {
+    "id": 1796185206272,
+    "type": "info",
+    "category": "channel_limit",
+    "title": "New Channel Limit Request",
+    "description": "adit kurniawan has requested an increase from 21 to 22 channels.",
+    "metadata": {
+      "requestId": "clr_1796185205301_d6nkd1",
+      "userId": "user_1795709223413",
+      "userName": "adit kurniawan",
+      "userEmail": "adit1@example.com",
+      "currentLimit": 21,
+      "requestedLimit": 22,
+      "status": "pending"
+    },
+    "userId": null,
+    "targetRole": "admin",
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T04:20:05.313Z"
+  },
+  {
+    "id": 1796184829232,
+    "type": "warning",
+    "category": "channel_limit",
+    "title": "Channel Tambahan Berakhir 7 Hari Lagi",
+    "description": "Masa berlaku 1 channel tambahan Anda akan berakhir pada 09 Desember 2026. Silakan ajukan perpanjangan jika masih membutuhkan channel tambahan.",
+    "metadata": {
+      "grantId": "grant_200ede9fc85aedef",
+      "requestId": "clr_1796178007686_p8cwd3",
+      "expiresAt": "2026-12-09T03:10:14.830Z",
+      "remainingDays": 7,
+      "reminderDay": 7
+    },
+    "userId": "user_1796177995250",
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T04:13:48.619Z"
+  },
+  {
+    "id": 1796184829081,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T03:20:58.430Z",
+      "currentStartedAt": "2026-12-02T04:13:48.562Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T04:13:48.604Z"
+  },
+  {
+    "id": 1796181658555,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T03:15:23.280Z",
+      "currentStartedAt": "2026-12-02T03:20:58.430Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T03:20:58.441Z"
+  },
+  {
+    "id": 1796181324194,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T02:10:21.155Z",
+      "currentStartedAt": "2026-12-02T03:15:23.280Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T03:15:23.298Z"
+  },
+  {
+    "id": 1796181042742,
+    "type": "success",
+    "category": "channel_limit",
+    "title": "Channel Limit Request Approved",
+    "description": "Your channel limit request has been approved. 18 additional channels are available for 15 days. Your effective limit is now 21 channels.",
+    "metadata": {
+      "requestId": "clr_1796140009350_tgtswa",
+      "grantId": "grant_b2975abeb0d9c764",
+      "previousEffectiveLimit": 3,
+      "additionalChannels": 18,
+      "newEffectiveLimit": 21,
+      "grantDuration": "custom",
+      "grantDurationDays": 15,
+      "grantExpiresAt": "2026-12-17T03:10:41.746Z",
+      "status": "approved"
+    },
+    "userId": "user_1795709223413",
+    "targetRole": null,
+    "read": true,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T03:10:41.765Z"
+  },
+  {
+    "id": 1796181031777,
+    "type": "success",
+    "category": "channel_limit",
+    "title": "Channel Limit Request Approved",
+    "description": "Your channel limit request has been approved. 1 additional channels are available for 365 days. Your effective limit is now 3 channels.",
+    "metadata": {
+      "requestId": "clr_1796176937507_q3dwqh",
+      "grantId": "grant_7905d3932679bb73",
+      "previousEffectiveLimit": 2,
+      "additionalChannels": 1,
+      "newEffectiveLimit": 3,
+      "grantDuration": "365_days",
+      "grantDurationDays": 365,
+      "grantExpiresAt": "2027-12-02T03:10:31.057Z",
+      "status": "approved"
+    },
+    "userId": "user_1795595260035",
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T03:10:31.086Z"
+  },
+  {
+    "id": 1796181026018,
+    "type": "success",
+    "category": "channel_limit",
+    "title": "Channel Limit Request Approved",
+    "description": "Your channel limit request has been approved. 1 additional channels are available for 180 days. Your effective limit is now 3 channels.",
+    "metadata": {
+      "requestId": "clr_1796177073193_9x9zma",
+      "grantId": "grant_3e357287d7e667c9",
+      "previousEffectiveLimit": 2,
+      "additionalChannels": 1,
+      "newEffectiveLimit": 3,
+      "grantDuration": "180_days",
+      "grantDurationDays": 180,
+      "grantExpiresAt": "2027-05-31T03:10:25.169Z",
+      "status": "approved"
+    },
+    "userId": "user_1795762052426",
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T03:10:25.193Z"
+  },
+  {
+    "id": 1796181020936,
+    "type": "success",
+    "category": "channel_limit",
+    "title": "Channel Limit Request Approved",
+    "description": "Your channel limit request has been approved. 1 additional channels are available for 90 days. Your effective limit is now 3 channels.",
+    "metadata": {
+      "requestId": "clr_1796177607993_uaqk4k",
+      "grantId": "grant_e525e9f8293300b4",
+      "previousEffectiveLimit": 2,
+      "additionalChannels": 1,
+      "newEffectiveLimit": 3,
+      "grantDuration": "90_days",
+      "grantDurationDays": 90,
+      "grantExpiresAt": "2027-03-02T03:10:20.171Z",
+      "status": "approved"
+    },
+    "userId": "user_1796177483298",
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T03:10:20.195Z"
+  },
+  {
+    "id": 1796181015245,
+    "type": "success",
+    "category": "channel_limit",
+    "title": "Channel Limit Request Approved",
+    "description": "Your channel limit request has been approved. 1 additional channels are available for 7 days. Your effective limit is now 3 channels.",
+    "metadata": {
+      "requestId": "clr_1796178007686_p8cwd3",
+      "grantId": "grant_200ede9fc85aedef",
+      "previousEffectiveLimit": 2,
+      "additionalChannels": 1,
+      "newEffectiveLimit": 3,
+      "grantDuration": "7_days",
+      "grantDurationDays": 7,
+      "grantExpiresAt": "2026-12-09T03:10:14.830Z",
+      "status": "approved"
+    },
+    "userId": "user_1796177995250",
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T03:10:14.858Z"
+  },
+  {
+    "id": 1796180787503,
+    "type": "success",
+    "category": "channel_limit",
+    "title": "Channel Limit Request Approved",
+    "description": "Your channel limit request has been approved. 1 additional channels are available for 30 days. Your effective limit is now 3 channels.",
+    "metadata": {
+      "requestId": "clr_1796178717555_l32hj0",
+      "grantId": "grant_2815e3ad0d3d63cc",
+      "previousEffectiveLimit": 2,
+      "additionalChannels": 1,
+      "newEffectiveLimit": 3,
+      "grantDuration": "30_days",
+      "grantDurationDays": 30,
+      "grantExpiresAt": "2027-01-01T03:06:27.072Z",
+      "status": "approved"
+    },
+    "userId": "user_1796178705112",
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T03:06:27.107Z"
+  },
+  {
+    "id": 1796178718220,
+    "type": "info",
+    "category": "channel_limit",
+    "title": "New Channel Limit Request",
+    "description": "test4 has requested an increase from 2 to 3 channels.",
+    "metadata": {
+      "requestId": "clr_1796178717555_l32hj0",
+      "userId": "user_1796178705112",
+      "userName": "test4",
+      "userEmail": "test4@example.com",
+      "currentLimit": 2,
+      "requestedLimit": 3,
+      "status": "pending"
+    },
+    "userId": null,
+    "targetRole": "admin",
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T02:31:57.560Z"
+  },
+  {
+    "id": 1796178008436,
+    "type": "info",
+    "category": "channel_limit",
+    "title": "New Channel Limit Request",
+    "description": "test3 has requested an increase from 2 to 3 channels.",
+    "metadata": {
+      "requestId": "clr_1796178007686_p8cwd3",
+      "userId": "user_1796177995250",
+      "userName": "test3",
+      "userEmail": "test3@example.com",
+      "currentLimit": 2,
+      "requestedLimit": 3,
+      "status": "pending"
+    },
+    "userId": null,
+    "targetRole": "admin",
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T02:20:07.692Z"
+  },
+  {
+    "id": 1796177608634,
+    "type": "info",
+    "category": "channel_limit",
+    "title": "New Channel Limit Request",
+    "description": "test2 has requested an increase from 2 to 3 channels.",
+    "metadata": {
+      "requestId": "clr_1796177607993_uaqk4k",
+      "userId": "user_1796177483298",
+      "userName": "test2",
+      "userEmail": "test2@example.com",
+      "currentLimit": 2,
+      "requestedLimit": 3,
+      "status": "pending"
+    },
+    "userId": null,
+    "targetRole": "admin",
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T02:13:27.998Z"
+  },
+  {
+    "id": 1796177422071,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T02:06:06.555Z",
+      "currentStartedAt": "2026-12-02T02:10:21.155Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T02:10:21.181Z"
+  },
+  {
+    "id": 1796177166902,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T02:01:37.745Z",
+      "currentStartedAt": "2026-12-02T02:06:06.555Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T02:06:06.564Z"
+  },
+  {
+    "id": 1796177073256,
+    "type": "info",
+    "category": "channel_limit",
+    "title": "New Channel Limit Request",
+    "description": "Test1 has requested an increase from 2 to 3 channels.",
+    "metadata": {
+      "requestId": "clr_1796177073193_9x9zma",
+      "userId": "user_1795762052426",
+      "userName": "Test1",
+      "userEmail": "test1@example.com",
+      "currentLimit": 2,
+      "requestedLimit": 3,
+      "status": "pending"
+    },
+    "userId": null,
+    "targetRole": "admin",
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T02:04:33.202Z"
+  },
+  {
+    "id": 1796176938330,
+    "type": "info",
+    "category": "channel_limit",
+    "title": "New Channel Limit Request",
+    "description": "Adit has requested an increase from 2 to 3 channels.",
+    "metadata": {
+      "requestId": "clr_1796176937507_q3dwqh",
+      "userId": "user_1795595260035",
+      "userName": "Adit",
+      "userEmail": "adit@example.com",
+      "currentLimit": 2,
+      "requestedLimit": 3,
+      "status": "pending"
+    },
+    "userId": null,
+    "targetRole": "admin",
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T02:02:17.513Z"
+  },
+  {
+    "id": 1796176898499,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-01T16:35:49.732Z",
+      "currentStartedAt": "2026-12-02T02:01:37.745Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-02T02:01:37.785Z"
+  },
+  {
+    "id": 1796142949886,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-01T16:18:34.243Z",
+      "currentStartedAt": "2026-12-01T16:35:49.732Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-01T16:35:49.743Z"
+  },
+  {
+    "id": 1796141914257,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-01T16:14:49.365Z",
+      "currentStartedAt": "2026-12-01T16:18:34.243Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [
+      "user_1795709223413"
+    ],
+    "dismissedBy": [],
+    "timestamp": "2026-12-01T16:18:34.255Z"
+  },
+  {
     "id": 1796141689743,
     "type": "warning",
     "category": "system",
@@ -12,7 +1149,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T16:14:49.385Z"
   },
@@ -53,7 +1192,7 @@
     },
     "userId": "user_1795709223413",
     "targetRole": null,
-    "read": false,
+    "read": true,
     "readBy": [],
     "dismissedBy": [],
     "timestamp": "2026-12-01T15:46:15.970Z"
@@ -93,7 +1232,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T13:43:29.060Z"
   },
@@ -110,7 +1251,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T13:43:04.931Z"
   },
@@ -127,7 +1270,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T13:40:39.860Z"
   },
@@ -144,7 +1289,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T13:35:43.539Z"
   },
@@ -161,7 +1308,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T13:35:32.054Z"
   },
@@ -178,7 +1327,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T13:35:16.113Z"
   },
@@ -195,7 +1346,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T12:34:03.283Z"
   },
@@ -212,7 +1365,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T12:31:46.546Z"
   },
@@ -229,7 +1384,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T11:23:19.148Z"
   },
@@ -246,7 +1403,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T09:18:04.118Z"
   },
@@ -263,7 +1422,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T09:13:59.663Z"
   },
@@ -280,7 +1441,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T09:13:32.136Z"
   },
@@ -297,7 +1460,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T09:13:04.176Z"
   },
@@ -314,7 +1479,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T08:53:17.299Z"
   },
@@ -331,7 +1498,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T08:52:53.589Z"
   },
@@ -348,7 +1517,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-12-01T08:22:18.352Z"
   },
@@ -365,7 +1536,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T15:45:24.784Z"
   },
@@ -382,7 +1555,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T15:39:40.756Z"
   },
@@ -399,7 +1574,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T15:39:07.489Z"
   },
@@ -416,7 +1593,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T14:40:00.180Z"
   },
@@ -433,7 +1612,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T14:39:33.576Z"
   },
@@ -450,7 +1631,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T14:39:30.704Z"
   },
@@ -467,7 +1650,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T14:39:26.486Z"
   },
@@ -484,7 +1669,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T14:39:02.794Z"
   },
@@ -501,7 +1688,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T14:38:57.316Z"
   },
@@ -518,7 +1707,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T14:38:42.676Z"
   },
@@ -535,7 +1726,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T14:38:38.333Z"
   },
@@ -552,7 +1745,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T14:36:52.000Z"
   },
@@ -569,7 +1764,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T14:36:44.071Z"
   },
@@ -586,7 +1783,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T14:36:30.347Z"
   },
@@ -603,7 +1802,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T14:36:22.667Z"
   },
@@ -620,7 +1821,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T13:58:54.702Z"
   },
@@ -637,7 +1840,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T13:58:35.555Z"
   },
@@ -654,7 +1859,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T13:58:22.954Z"
   },
@@ -671,7 +1878,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T13:58:15.663Z"
   },
@@ -688,7 +1897,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T13:56:56.657Z"
   },
@@ -705,7 +1916,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T13:54:40.354Z"
   },
@@ -722,7 +1935,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T13:54:32.584Z"
   },
@@ -739,7 +1954,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T13:37:17.520Z"
   },
@@ -756,7 +1973,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T12:57:03.461Z"
   },
@@ -773,7 +1992,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T12:57:01.004Z"
   },
@@ -790,7 +2011,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T12:50:01.165Z"
   },
@@ -807,7 +2030,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T12:49:57.175Z"
   },
@@ -824,7 +2049,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T12:45:22.797Z"
   },
@@ -841,7 +2068,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T12:44:27.777Z"
   },
@@ -858,7 +2087,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T12:32:31.249Z"
   },
@@ -875,7 +2106,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T12:24:16.643Z"
   },
@@ -892,7 +2125,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T12:03:02.217Z"
   },
@@ -909,7 +2144,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T09:16:57.776Z"
   },
@@ -926,7 +2163,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T09:16:27.176Z"
   },
@@ -943,7 +2182,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T09:16:24.381Z"
   },
@@ -960,7 +2201,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T09:16:21.370Z"
   },
@@ -977,7 +2220,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T09:14:06.194Z"
   },
@@ -994,7 +2239,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T09:13:59.245Z"
   },
@@ -1011,7 +2258,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T09:13:38.269Z"
   },
@@ -1028,7 +2277,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T09:13:29.997Z"
   },
@@ -1045,7 +2296,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T09:10:47.530Z"
   },
@@ -1062,7 +2315,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T09:06:34.794Z"
   },
@@ -1079,7 +2334,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T09:02:04.877Z"
   },
@@ -1096,7 +2353,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T08:41:14.477Z"
   },
@@ -1113,7 +2372,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T06:03:11.144Z"
   },
@@ -1130,7 +2391,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T06:03:00.114Z"
   },
@@ -1147,7 +2410,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T06:02:58.542Z"
   },
@@ -1164,7 +2429,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T06:02:46.134Z"
   },
@@ -1181,7 +2448,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T05:47:41.618Z"
   },
@@ -1198,7 +2467,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T05:47:28.680Z"
   },
@@ -1215,7 +2486,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T05:05:11.883Z"
   },
@@ -1232,7 +2505,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T05:05:09.380Z"
   },
@@ -1249,7 +2524,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T05:05:02.140Z"
   },
@@ -1266,7 +2543,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T05:04:49.769Z"
   },
@@ -1283,7 +2562,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T05:04:43.388Z"
   },
@@ -1300,7 +2581,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T05:04:21.159Z"
   },
@@ -1317,7 +2600,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-30T04:16:21.325Z"
   },
@@ -1334,7 +2619,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T16:23:45.636Z"
   },
@@ -1351,7 +2638,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T15:24:03.804Z"
   },
@@ -1368,7 +2657,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T15:15:04.133Z"
   },
@@ -1385,7 +2676,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T15:13:38.026Z"
   },
@@ -1402,7 +2695,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T14:36:34.090Z"
   },
@@ -1419,7 +2714,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T14:34:06.109Z"
   },
@@ -1436,7 +2733,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T14:24:52.841Z"
   },
@@ -1453,7 +2752,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T14:21:48.584Z"
   },
@@ -1470,7 +2771,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T14:15:25.159Z"
   },
@@ -1487,7 +2790,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T14:15:19.323Z"
   },
@@ -1504,7 +2809,9 @@
     "userId": null,
     "targetRole": null,
     "read": false,
-    "readBy": [],
+    "readBy": [
+      "user_1795709223413"
+    ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T13:53:51.895Z"
   },
@@ -1522,7 +2829,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T13:14:29.937Z"
@@ -1541,7 +2849,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T04:30:32.718Z"
@@ -1560,7 +2869,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T03:41:54.757Z"
@@ -1579,7 +2889,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T03:41:52.839Z"
@@ -1598,7 +2909,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T01:49:27.333Z"
@@ -1617,7 +2929,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T01:38:38.790Z"
@@ -1636,7 +2949,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T01:28:21.975Z"
@@ -1655,7 +2969,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-29T01:19:50.615Z"
@@ -1674,7 +2989,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T14:56:43.016Z"
@@ -1693,7 +3009,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T14:50:29.628Z"
@@ -1712,7 +3029,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T13:16:25.179Z"
@@ -1731,7 +3049,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T09:44:12.412Z"
@@ -1750,7 +3069,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T09:37:54.790Z"
@@ -1769,7 +3089,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T09:19:10.772Z"
@@ -1788,7 +3109,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T09:19:06.260Z"
@@ -1827,7 +3149,7 @@
     },
     "userId": "user_1795709223413",
     "targetRole": null,
-    "read": false,
+    "read": true,
     "readBy": [],
     "dismissedBy": [],
     "timestamp": "2026-11-28T08:51:14.144Z"
@@ -1846,7 +3168,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T08:37:59.466Z"
@@ -1865,7 +3188,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T08:25:25.823Z"
@@ -1884,7 +3208,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T08:03:25.525Z"
@@ -1903,7 +3228,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T08:02:10.513Z"
@@ -1922,7 +3248,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T08:02:09.646Z"
@@ -1941,7 +3268,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T07:47:29.691Z"
@@ -1960,7 +3288,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T07:47:27.993Z"
@@ -1979,7 +3308,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T07:34:30.077Z"
@@ -1998,7 +3328,8 @@
     "targetRole": null,
     "read": false,
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ],
     "dismissedBy": [],
     "timestamp": "2026-11-28T07:30:19.875Z"
@@ -2018,7 +3349,8 @@
     "read": false,
     "timestamp": "2026-11-28T07:29:59.059Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2036,7 +3368,8 @@
     "read": false,
     "timestamp": "2026-11-28T07:29:41.074Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2054,7 +3387,8 @@
     "read": false,
     "timestamp": "2026-11-28T07:29:30.619Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2070,7 +3404,8 @@
     "read": false,
     "timestamp": "2026-11-28T07:24:13.041Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2086,7 +3421,8 @@
     "read": false,
     "timestamp": "2026-11-28T07:19:15.737Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2102,7 +3438,8 @@
     "read": false,
     "timestamp": "2026-11-28T07:18:11.548Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2118,7 +3455,8 @@
     "read": false,
     "timestamp": "2026-11-28T07:13:31.562Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2134,7 +3472,8 @@
     "read": false,
     "timestamp": "2026-11-28T07:12:26.955Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2150,7 +3489,8 @@
     "read": false,
     "timestamp": "2026-11-28T06:45:34.103Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2166,7 +3506,8 @@
     "read": false,
     "timestamp": "2026-11-28T05:51:05.938Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2182,7 +3523,8 @@
     "read": false,
     "timestamp": "2026-11-27T14:00:38.745Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2198,7 +3540,8 @@
     "read": false,
     "timestamp": "2026-11-27T13:30:19.400Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2214,7 +3557,8 @@
     "read": false,
     "timestamp": "2026-11-27T12:47:30.864Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2230,7 +3574,8 @@
     "read": false,
     "timestamp": "2026-11-27T11:45:41.988Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2246,7 +3591,8 @@
     "read": false,
     "timestamp": "2026-11-27T07:44:49.102Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2262,7 +3608,8 @@
     "read": false,
     "timestamp": "2026-11-27T07:28:46.144Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2278,7 +3625,8 @@
     "read": false,
     "timestamp": "2026-11-27T06:04:59.752Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2294,7 +3642,8 @@
     "read": false,
     "timestamp": "2026-11-27T06:04:56.738Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2310,7 +3659,8 @@
     "read": false,
     "timestamp": "2026-11-27T06:04:27.436Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2326,7 +3676,8 @@
     "read": false,
     "timestamp": "2026-11-27T06:04:26.303Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2342,7 +3693,8 @@
     "read": false,
     "timestamp": "2026-11-27T06:04:05.265Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2358,7 +3710,8 @@
     "read": false,
     "timestamp": "2026-11-27T06:03:50.702Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2374,7 +3727,8 @@
     "read": false,
     "timestamp": "2026-11-27T06:03:45.390Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2390,7 +3744,8 @@
     "read": false,
     "timestamp": "2026-11-27T06:02:03.349Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2406,7 +3761,8 @@
     "read": false,
     "timestamp": "2026-11-27T06:01:57.599Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2422,7 +3778,8 @@
     "read": false,
     "timestamp": "2026-11-27T06:00:20.902Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2438,7 +3795,8 @@
     "read": false,
     "timestamp": "2026-11-27T06:00:14.719Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2454,7 +3812,8 @@
     "read": false,
     "timestamp": "2026-11-27T05:45:03.464Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2470,7 +3829,8 @@
     "read": false,
     "timestamp": "2026-11-27T05:39:16.596Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2486,7 +3846,8 @@
     "read": false,
     "timestamp": "2026-11-27T05:36:55.602Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2502,7 +3863,8 @@
     "read": false,
     "timestamp": "2026-11-27T05:28:24.969Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2518,7 +3880,8 @@
     "read": false,
     "timestamp": "2026-11-27T05:28:11.962Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2534,7 +3897,8 @@
     "read": false,
     "timestamp": "2026-11-27T04:08:15.678Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2550,7 +3914,8 @@
     "read": false,
     "timestamp": "2026-11-27T04:08:13.774Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2566,7 +3931,8 @@
     "read": false,
     "timestamp": "2026-11-27T04:07:55.210Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2582,7 +3948,8 @@
     "read": false,
     "timestamp": "2026-11-27T04:07:52.825Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2598,7 +3965,8 @@
     "read": false,
     "timestamp": "2026-11-27T04:07:46.892Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2614,7 +3982,8 @@
     "read": false,
     "timestamp": "2026-11-27T04:07:13.030Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2630,7 +3999,8 @@
     "read": false,
     "timestamp": "2026-11-27T04:07:07.279Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2646,7 +4016,8 @@
     "read": false,
     "timestamp": "2026-11-27T04:06:54.789Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2662,7 +4033,8 @@
     "read": false,
     "timestamp": "2026-11-27T04:06:48.951Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2678,7 +4050,8 @@
     "read": false,
     "timestamp": "2026-11-27T04:06:30.434Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2694,7 +4067,8 @@
     "read": false,
     "timestamp": "2026-11-27T04:06:25.752Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2710,7 +4084,8 @@
     "read": false,
     "timestamp": "2026-11-27T02:35:13.998Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2726,7 +4101,8 @@
     "read": false,
     "timestamp": "2026-11-26T16:20:59.326Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2742,7 +4118,8 @@
     "read": false,
     "timestamp": "2026-11-26T16:10:10.156Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2758,7 +4135,8 @@
     "read": false,
     "timestamp": "2026-11-26T16:09:26.211Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2774,7 +4152,8 @@
     "read": false,
     "timestamp": "2026-11-26T16:09:22.086Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2790,7 +4169,8 @@
     "read": false,
     "timestamp": "2026-11-26T16:09:07.206Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2806,7 +4186,8 @@
     "read": false,
     "timestamp": "2026-11-26T16:08:32.985Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2822,7 +4203,8 @@
     "read": false,
     "timestamp": "2026-11-26T16:08:03.650Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2838,7 +4220,8 @@
     "read": false,
     "timestamp": "2026-11-26T16:07:50.771Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2854,7 +4237,8 @@
     "read": false,
     "timestamp": "2026-11-26T15:58:07.390Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2870,7 +4254,8 @@
     "read": false,
     "timestamp": "2026-11-26T15:15:41.210Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   },
   {
@@ -2885,7 +4270,8 @@
     "read": false,
     "timestamp": "2026-11-26T15:15:07.328Z",
     "readBy": [
-      "admin_1795333246880"
+      "admin_1795333246880",
+      "user_1795709223413"
     ]
   }
 ]
