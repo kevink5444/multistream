@@ -121,12 +121,29 @@ const createLiveConfiguration = async (req, res) => {
       {
         name: title.trim(),
         platform: "facebook",
+        connectionMethod: "automatic",
         status: "connected",
         streamUrl: configuration.rtmp.serverUrl,
         streamKey: configuration.rtmp.streamKey,
+        metadata: {
+          facebookTargetType: normalizedTargetType,
+          facebookPageId: resolvedPageId,
+          facebookTargetName: targetName,
+          facebookLiveVideoId: configuration.liveVideo.id,
+        },
       },
       req.session.user
     );
+
+    // Retire previous automatic Facebook Live destinations only after
+    // the new Facebook Live and its destination have been created.
+    // Other platforms, manual Facebook destinations, and other users
+    // are deliberately left untouched.
+    const disabledPreviousCount =
+      destinationService.disablePreviousFacebookDestinations(
+        userId,
+        destination.id
+      );
 
     try {
       activityLogService.createLog({
@@ -141,6 +158,7 @@ const createLiveConfiguration = async (req, res) => {
           targetType: normalizedTargetType,
           targetName,
           liveVideoId: configuration.liveVideo.id,
+          disabledPreviousFacebookDestinations: disabledPreviousCount,
         },
       });
     } catch (logError) {
@@ -153,9 +171,10 @@ const createLiveConfiguration = async (req, res) => {
     return res.status(201).json({
       success: true,
       message:
-        "Facebook Live configuration created and destination saved successfully.",
+        "Facebook Live configuration created. Previous automatic Facebook Live destinations have been disabled.",
       data: {
         liveVideo: configuration.liveVideo,
+        previousFacebookDestinationsDisabled: disabledPreviousCount,
         target: {
           type: normalizedTargetType,
           id: resolvedPageId || tokens.facebook_user_id || "me",

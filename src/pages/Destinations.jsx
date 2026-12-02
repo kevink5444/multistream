@@ -1335,6 +1335,10 @@ function FacebookLiveModal({
 
  export default function Destinations() {
   const [destinations, setDestinations] = useState([]);
+  const [rtmpSources, setRtmpSources] = useState([]);
+  const [selectedRtmpSourceId, setSelectedRtmpSourceId] = useState("");
+  const [rtmpSourcesLoading, setRtmpSourcesLoading] = useState(true);
+  const [rtmpSourcesError, setRtmpSourcesError] = useState("");
 /* CHANNEL LIMIT */
   const [channelLimit, setChannelLimit] = useState(null);
   const [channelLimitLoading, setChannelLimitLoading] = useState(true);
@@ -1383,10 +1387,13 @@ function FacebookLiveModal({
     "rtmp://localhost:1935/live"
   );
 
-  const [encoderKey, setEncoderKey] = useState("");
+  const [showEncoderKey, setShowEncoderKey] = useState(false);
 
-  const [showEncoderKey, setShowEncoderKey] =
-    useState(false);
+  const selectedRtmpSource = rtmpSources.find(
+    (source) => String(source.id) === String(selectedRtmpSourceId)
+  ) || null;
+
+  const encoderKey = selectedRtmpSource?.settings?.inputStreamKey || "";
 
   const [copied, setCopied] = useState("");
   /* =====================================================
@@ -1423,6 +1430,39 @@ const fetchChannelLimitUsage = async () => {
     setChannelLimitLoading(false);
   }
 };
+  /* =====================================================
+     FETCH RTMP SOURCES
+  ===================================================== */
+
+  const fetchRtmpSources = async () => {
+    try {
+      setRtmpSourcesLoading(true);
+      setRtmpSourcesError("");
+      const response = await api.getSources();
+      const availableSources = (response?.data || []).filter(
+        (source) => String(source.type).toLowerCase() === "rtmp" &&
+          typeof source.settings?.inputStreamKey === "string" &&
+          source.settings.inputStreamKey.trim() !== ""
+      );
+      setRtmpSources(availableSources);
+      setSelectedRtmpSourceId((currentId) => {
+        const stillAvailable = availableSources.some(
+          (source) => String(source.id) === String(currentId)
+        );
+        return stillAvailable ? currentId : String(availableSources[0]?.id || "");
+      });
+      return availableSources;
+    } catch (fetchError) {
+      console.error("Failed to fetch RTMP sources:", fetchError);
+      setRtmpSourcesError(fetchError.message || "Failed to load RTMP input sources.");
+      setRtmpSources([]);
+      setSelectedRtmpSourceId("");
+      return [];
+    } finally {
+      setRtmpSourcesLoading(false);
+    }
+  };
+
   /* =====================================================
      FETCH DESTINATIONS
   ===================================================== */
@@ -1631,6 +1671,7 @@ const connectYouTube = () => {
 
   useEffect(() => {
     fetchDestinations();
+    fetchRtmpSources();
     fetchYouTubeConnectionStatus();
     fetchFacebookConnectionStatus();
   }, []);
@@ -1854,20 +1895,6 @@ const connectYouTube = () => {
     } finally {
       setCreatingFacebookLive(false);
     }
-  };
-
-  /* =====================================================
-     GENERATE STREAM KEY
-  ===================================================== */
-
-  const generateStreamKey = () => {
-    const randomPart = crypto.randomUUID()
-      .replaceAll("-", "");
-
-    const newKey = `multistream_${randomPart}`;
-
-    setEncoderKey(newKey);
-    setShowEncoderKey(true);
   };
 
   /* =====================================================
@@ -2677,6 +2704,34 @@ const connectYouTube = () => {
               }
             </p>
 
+            {/* RTMP SOURCE SELECTOR */}
+
+            <div className="mt-6">
+              <div className="mb-2 flex items-center justify-between gap-3">
+                <label className="text-sm font-medium text-zinc-300">MultiStream Input Source</label>
+                <button type="button" onClick={fetchRtmpSources} disabled={rtmpSourcesLoading} className="text-xs text-indigo-400 transition hover:text-indigo-300 disabled:opacity-50">
+                  {rtmpSourcesLoading ? "Refreshing..." : "Refresh Sources"}
+                </button>
+              </div>
+              {rtmpSourcesLoading ? (
+                <div className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-zinc-400">Loading RTMP sources...</div>
+              ) : rtmpSourcesError ? (
+                <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-3">
+                  <p className="text-xs text-red-300">{rtmpSourcesError}</p>
+                  <button type="button" onClick={fetchRtmpSources} className="mt-2 text-xs text-red-200 underline">Try again</button>
+                </div>
+              ) : rtmpSources.length > 0 ? (
+                <select value={selectedRtmpSourceId} onChange={(event) => { setSelectedRtmpSourceId(event.target.value); setShowEncoderKey(false); }} className="w-full rounded-xl border border-white/10 bg-[#1c1c26] px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-500/50">
+                  {rtmpSources.map((source) => <option key={source.id} value={String(source.id)}>{source.name}</option>)}
+                </select>
+              ) : (
+                <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3">
+                  <p className="text-sm font-medium text-amber-300">RTMP source belum tersedia</p>
+                  <p className="mt-1 text-xs leading-5 text-zinc-400">Buka halaman Sources, tambahkan Source baru dengan tipe RTMP, lalu kembali ke sini dan tekan Refresh Sources.</p>
+                </div>
+              )}
+            </div>
+
             {/* SERVER URL */}
 
             <div className="mt-6">
@@ -2726,19 +2781,8 @@ const connectYouTube = () => {
             <div className="mt-5">
 
               <div className="mb-2 flex items-center justify-between">
-
-                <label className="text-sm font-medium text-zinc-300">
-                  Stream Key
-                </label>
-
-                <button
-                  onClick={generateStreamKey}
-                  className="flex items-center gap-2 text-xs text-indigo-400 transition hover:text-indigo-300"
-                >
-                  <RefreshCw className="h-3.5 w-3.5" />
-                  Generate Key
-                </button>
-
+                <label className="text-sm font-medium text-zinc-300">Incoming Stream Key</label>
+                <span className="text-[11px] text-zinc-500">Generated by backend</span>
               </div>
 
               <div className="flex gap-2">
@@ -2747,24 +2791,19 @@ const connectYouTube = () => {
 
                   <input
                     value={encoderKey}
-                    onChange={(e) =>
-                      setEncoderKey(e.target.value)
-                    }
                     type={
                       showEncoderKey
                         ? "text"
                         : "password"
                     }
-                    placeholder="Generate a stream key first"
-                    className="w-full bg-transparent px-4 py-3 pr-12 text-sm text-zinc-300 outline-none"
+                    placeholder="Create an RTMP source to receive a key"
+                    readOnly
+                    className="w-full bg-transparent px-4 py-3 pr-12 text-sm text-zinc-300 outline-none read-only:cursor-default"
                   />
 
                   <button
-                    onClick={() =>
-                      setShowEncoderKey(
-                        !showEncoderKey
-                      )
-                    }
+                    onClick={() => setShowEncoderKey((previous) => !previous)}
+                    disabled={!encoderKey}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white"
                   >
                     {showEncoderKey ? (
@@ -2818,7 +2857,7 @@ const connectYouTube = () => {
                   </p>
 
                   <p className="mt-1 text-xs leading-5 text-zinc-500">
-                    Copy the Server URL and Stream Key into your streaming software such as OBS Studio. Your incoming stream will later be processed and distributed to your selected channels.
+                    Select an RTMP source above, then copy the Server URL and its backend-generated Incoming Stream Key into OBS Studio. MultiStream validates this key before forwarding the stream to your configured destinations.
                   </p>
 
                 </div>
@@ -2855,16 +2894,19 @@ const connectYouTube = () => {
 
               </div>
 
-             <button
-              onClick={openAddModal}
-              disabled={
-              channelLimitLoading ||
-              (channelLimit && !channelLimit.canCreate)
-              }
-              className="flex items-center justify-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-40">
+            <button
+                type="button"
+                onClick={openAddModal}
                 title="Add Channel"
+                aria-label="Add Channel"
+                disabled={
+                channelLimitLoading ||
+                (channelLimit && !channelLimit.canCreate)
+                }
+                className="flex items-center justify-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-40"
+                >
                 <Plus className="h-4 w-4" />
-              </button>
+                </button>
 
             </div>
 

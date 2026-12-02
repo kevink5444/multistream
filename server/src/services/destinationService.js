@@ -29,6 +29,11 @@ const ALLOWED_STATUSES = [
   "disabled",
 ];
 
+const ALLOWED_CONNECTION_METHODS = [
+  "manual",
+  "automatic",
+];
+
 /* =========================================================
    READ DESTINATIONS
    ========================================================= */
@@ -207,6 +212,10 @@ const createDestination = (data, user) => {
     /\/+$/,
     ""
   );
+  const cleanConnectionMethod = normalizeString(
+    data.connectionMethod,
+    "manual"
+  ).toLowerCase();
 
   /* NAME VALIDATION */
 
@@ -227,6 +236,14 @@ const createDestination = (data, user) => {
   if (cleanStreamUrl && !isValidRtmpUrl(cleanStreamUrl)) {
     throw new Error(
       "Invalid RTMP or RTMPS server URL."
+    );
+  }
+
+  /* CONNECTION METHOD */
+
+  if (!ALLOWED_CONNECTION_METHODS.includes(cleanConnectionMethod)) {
+    throw new Error(
+      "Connection method must be manual or automatic."
     );
   }
 
@@ -263,9 +280,18 @@ const createDestination = (data, user) => {
     userId,
     name: cleanName,
     platform: cleanPlatform,
+    connectionMethod: cleanConnectionMethod,
     status: finalStatus,
     streamKey: cleanStreamKey,
     streamUrl: cleanStreamUrl,
+    ...(data.metadata && typeof data.metadata === "object"
+      ? {
+          facebookTargetType: data.metadata.facebookTargetType || null,
+          facebookPageId: data.metadata.facebookPageId || null,
+          facebookTargetName: data.metadata.facebookTargetName || null,
+          facebookLiveVideoId: data.metadata.facebookLiveVideoId || null,
+        }
+      : {}),
     createdAt: new Date().toISOString(),
   };
 
@@ -340,6 +366,24 @@ const updateDestination = (id, data, user) => {
     sanitizedData.platform = cleanPlatform;
   }
 
+  /* CONNECTION METHOD */
+
+  if (
+    Object.prototype.hasOwnProperty.call(data, "connectionMethod")
+  ) {
+    const cleanConnectionMethod = normalizeString(
+      data.connectionMethod
+    ).toLowerCase();
+
+    if (!ALLOWED_CONNECTION_METHODS.includes(cleanConnectionMethod)) {
+      throw new Error(
+        "Connection method must be manual or automatic."
+      );
+    }
+
+    sanitizedData.connectionMethod = cleanConnectionMethod;
+  }
+
   /* STATUS */
 
   if (
@@ -410,6 +454,8 @@ const updateDestination = (id, data, user) => {
 
   destinations[destinationIndex] = {
     ...existingDestination,
+    connectionMethod:
+      existingDestination.connectionMethod || "manual",
     ...sanitizedData,
     id: existingDestination.id,
     userId: existingDestination.userId,
@@ -467,6 +513,58 @@ const disablePreviousDestinations = (
       return destination;
     }
   );
+
+  if (updatedCount > 0) {
+    saveDestinations(updatedDestinations);
+  }
+
+  return updatedCount;
+};
+
+/* =========================================================
+   DISABLE PREVIOUS AUTOMATIC FACEBOOK LIVE DESTINATIONS
+   ========================================================= */
+
+const disablePreviousFacebookDestinations = (
+  userId,
+  excludeId = null
+) => {
+  if (!userId) {
+    return 0;
+  }
+
+  const destinations = readDestinations();
+  let updatedCount = 0;
+
+  const updatedDestinations = destinations.map((destination) => {
+    const isSameOwner =
+      String(destination.userId) === String(userId);
+    const isFacebook =
+      String(destination.platform || "").toLowerCase() === "facebook";
+    const isAutomatic =
+      String(destination.connectionMethod || "").toLowerCase() === "automatic";
+    const isExcluded =
+      excludeId !== null && String(destination.id) === String(excludeId);
+    const isConnected =
+      String(destination.status || "").toLowerCase() === "connected";
+
+    if (
+      isSameOwner &&
+      isFacebook &&
+      isAutomatic &&
+      !isExcluded &&
+      isConnected
+    ) {
+      updatedCount += 1;
+      return {
+        ...destination,
+        status: "disabled",
+        updatedAt: new Date().toISOString(),
+      };
+    }
+
+    return destination;
+  });
 
   if (updatedCount > 0) {
     saveDestinations(updatedDestinations);
@@ -574,6 +672,7 @@ module.exports = {
   createDestination,
   updateDestination,
   disablePreviousDestinations,
+  disablePreviousFacebookDestinations,
   deleteDestination,
   
 };

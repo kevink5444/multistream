@@ -10,7 +10,7 @@
       "inputStreamKey": "ms_live_a846eb61e41187dcdefb408a965c15a1aa828299ada09bcc82a67de629f9a504"
     },
     "createdAt": "2026-11-30T12:26:43.318Z",
-    "updatedAt": "2026-11-30T13:43:25.798Z"
+    "updatedAt": "2026-12-02T15:04:25.346Z"
   },
   {
     "id": "1796040328986",
@@ -104,7 +104,7 @@
     "name": "test1",
     "type": "rtmp",
     "status": "inactive",
-    "wasActive": false,
+    "wasActive": true,
     "settings": {
       "deviceId": "",
       "rtmpUrl": "",
@@ -114,7 +114,7 @@
       "inputStreamKey": "ms_live_6595a17014ded7141dd0ab5712fc93a6b95e4c3ffcfee4890bd1a000e15bdb9e"
     },
     "createdAt": "2026-11-27T07:15:00.000Z",
-    "updatedAt": "2026-11-27T07:15:00.000Z"
+    "updatedAt": "2026-12-02T15:15:27.882Z"
   },
   {
     "id": "1795700340130",
