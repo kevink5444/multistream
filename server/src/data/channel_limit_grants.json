@@ -148,9 +148,9 @@
     "approvedBy": "admin_test",
     "approvedAt": "2026-12-02T05:00:00.000Z",
     "expiresAt": "2026-12-02T17:23:27.151Z",
-    "status": "active",
+    "status": "expired",
     "createdAt": "2026-12-02T05:00:00.000Z",
-    "updatedAt": "2026-12-02T05:27:03.355Z",
+    "updatedAt": "2026-12-03T03:21:46.278Z",
     "expirationRemindersSent": [
       7,
       3,

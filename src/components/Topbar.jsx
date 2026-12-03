@@ -1,6 +1,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { logout } from "../services/authService";
+import multistreamLogo from "../assets/multistreams-logo.webp";
 import { api } from "../services/api";
 
 import {
@@ -423,10 +424,13 @@ function Topbar({
               }}
               className="flex items-center gap-2 rounded-lg p-1 transition hover:bg-white/[0.04]"
             >
-              {/* AVATAR */}
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-blue-500 text-xs font-semibold text-white">
-                {user?.name?.charAt(0)?.toUpperCase() || "U"}
-              </div>
+              {/* MULTISTREAMS.ID PROFILE LOGO */}
+              <img
+                src={multistreamLogo}
+                alt="Multistreams.id"
+                title="Multistreams.id"
+                className="h-9 w-9 shrink-0 rounded-full border border-white/[0.08] bg-[#0B0D12] object-contain p-0.5"
+              />
 
               {/* USER INFORMATION */}
               <div className="hidden text-left xl:block">

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { register } from "../services/authService";
+import multistreamLogo from "../assets/multistreams-logo.webp";
 
 export default function Register({
   onRegisterSuccess,
@@ -45,12 +46,13 @@ export default function Register({
   return (
     <div className="min-h-screen bg-[#09090f] flex items-center justify-center p-6">
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#11111b] p-8">
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-white">
-            MultiStream
-          </h1>
-
-          <p className="mt-2 text-gray-400">
+        <div className="mb-8 flex flex-col items-center text-center">
+          <img
+            src={multistreamLogo}
+            alt="Multistreams.id"
+            className="mb-5 h-auto w-full max-w-[210px] object-contain"
+          />
+          <p className="text-sm text-gray-400">
             Create your account
           </p>
         </div>

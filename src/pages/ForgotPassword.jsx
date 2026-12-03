@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { forgotPassword } from "../services/authService";
+import multistreamLogo from "../assets/multistreams-logo.webp";
 
 export default function ForgotPassword({
   onNavigateLogin,
@@ -54,12 +55,14 @@ export default function ForgotPassword({
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#11111b] p-8">
 
         {/* HEADER */}
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-white">
-            MultiStream
-          </h1>
+        <div className="mb-8 flex flex-col items-center text-center">
+          <img
+            src={multistreamLogo}
+            alt="Multistreams.id"
+            className="mb-5 h-auto w-full max-w-[210px] object-contain"
+          />
 
-          <p className="mt-2 text-gray-400">
+          <p className="text-sm text-gray-400">
             Forgot your password?
           </p>
         </div>

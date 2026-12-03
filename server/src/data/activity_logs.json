@@ -1,5 +1,36 @@
 [
   {
+    "id": 1796268432767,
+    "userId": null,
+    "type": "success",
+    "category": "destination",
+    "title": "Destination created",
+    "description": "test1 (instagram) was successfully added.",
+    "destination": "test1",
+    "metadata": {
+      "destinationId": 64,
+      "platform": "instagram",
+      "status": "connected"
+    },
+    "timestamp": "2026-12-03T03:27:12.673Z",
+    "createdAt": "2026-12-03T03:27:12.673Z"
+  },
+  {
+    "id": 1796268107019,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T15:31:44.374Z",
+      "currentStartedAt": "2026-12-03T03:21:46.262Z"
+    },
+    "timestamp": "2026-12-03T03:21:46.268Z",
+    "createdAt": "2026-12-03T03:21:46.268Z"
+  },
+  {
     "id": 1796225504771,
     "userId": null,
     "type": "warning",

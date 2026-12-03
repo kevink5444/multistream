@@ -247,6 +247,15 @@ const createDestination = (data, user) => {
     );
   }
 
+  if (
+    ["instagram", "tiktok"].includes(cleanPlatform) &&
+    cleanConnectionMethod !== "manual"
+  ) {
+    throw new Error(
+      `${cleanPlatform} destinations must use manual RTMP connection.`
+    );
+  }
+
   /* STATUS */
 
   const rawStatus = normalizeStatus(
@@ -397,12 +406,18 @@ const updateDestination = (id, data, user) => {
 
   /* STREAM KEY */
 
-  if (
+  if (data.clearStreamKey === true) {
+    sanitizedData.streamKey = "";
+  } else if (
     Object.prototype.hasOwnProperty.call(data, "streamKey")
   ) {
-    sanitizedData.streamKey = normalizeString(
-      data.streamKey
-    );
+    const submittedStreamKey = normalizeString(data.streamKey);
+
+    // Empty input means "keep the currently stored key".
+    // This allows the API to avoid returning secrets to the frontend.
+    if (submittedStreamKey) {
+      sanitizedData.streamKey = submittedStreamKey;
+    }
   }
 
   /* STREAM URL */
@@ -442,6 +457,26 @@ const updateDestination = (id, data, user) => {
     sanitizedData.status ??
     existingDestination.status ??
     "pending";
+
+  const finalPlatform =
+    sanitizedData.platform ??
+    existingDestination.platform;
+
+  const finalConnectionMethod =
+    sanitizedData.connectionMethod ??
+    existingDestination.connectionMethod ??
+    "manual";
+
+  if (
+    ["instagram", "tiktok"].includes(
+      normalizePlatform(finalPlatform)
+    ) &&
+    finalConnectionMethod !== "manual"
+  ) {
+    throw new Error(
+      `${normalizePlatform(finalPlatform)} destinations must use manual RTMP connection.`
+    );
+  }
 
   if (
     finalStatus === "connected" &&

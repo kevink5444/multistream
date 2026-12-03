@@ -123,14 +123,17 @@ const protocols = [
 ===================================================== */
 
 const mapDestination = (destination) => {
-  const streamKey = destination.streamKey || "";
   const serverUrl = destination.streamUrl || "";
+  const hasStreamKey = Boolean(
+    destination.hasStreamKey ??
+    (typeof destination.streamKey === "string" && destination.streamKey.trim())
+  );
 
   const enabled = destination.status !== "disabled";
 
   const ready =
     serverUrl.trim() !== "" &&
-    streamKey.trim() !== "" &&
+    hasStreamKey &&
     destination.status === "connected";
 
   return {
@@ -139,7 +142,7 @@ const mapDestination = (destination) => {
     platform: destination.platform,
     connectionMethod: destination.connectionMethod || "manual",
     serverUrl,
-    streamKey,
+    hasStreamKey,
     enabled,
     ready,
     status: destination.status,
@@ -267,7 +270,7 @@ function DestinationCard({
         <div className="rounded-lg border border-white/5 bg-black/20 px-3 py-2.5">
 
           <p className="text-xs text-zinc-400">
-            {destination.streamKey
+            {destination.hasStreamKey
               ? "••••••••••••••••••••••"
               : "Not configured"}
           </p>
@@ -345,14 +348,16 @@ function DestinationModal({
       ""
   );
 
-  const [streamKey, setStreamKey] = useState(
-    destination?.streamKey || ""
-  );
+  // Secret keys are intentionally not returned by the API.
+  // Leave this field empty to retain the existing key while editing.
+  const [streamKey, setStreamKey] = useState("");
 
   const [showKey, setShowKey] = useState(false);
 
   const [connectionMethod, setConnectionMethod] = useState(
-    destination?.connectionMethod || "manual"
+    ["instagram", "tiktok"].includes(destination?.platform)
+      ? "manual"
+      : destination?.connectionMethod || "manual"
   );
 
   const [error, setError] = useState("");
@@ -456,7 +461,12 @@ function DestinationModal({
 
     /* STREAM KEY VALIDATION */
 
-    if (!trimmedStreamKey) {
+    const canKeepExistingKey = Boolean(
+      destination?.hasStreamKey &&
+      destination.platform === platform
+    );
+
+    if (!trimmedStreamKey && !canKeepExistingKey) {
       setError("Stream key is required.");
       return;
     }
@@ -468,7 +478,9 @@ function DestinationModal({
       platform,
       connectionMethod: "manual",
       streamUrl: trimmedServerUrl,
-      streamKey: trimmedStreamKey,
+      ...(trimmedStreamKey
+        ? { streamKey: trimmedStreamKey }
+        : {}),
       status: "connected",
     };
 
@@ -764,8 +776,17 @@ function DestinationModal({
                   setError("");
                 }}
                 type={showKey ? "text" : "password"}
-                placeholder="Enter your stream key"
-                required
+                placeholder={
+                  destination?.hasStreamKey && destination.platform === platform
+                    ? "Leave blank to keep the saved key"
+                    : "Enter your stream key"
+                }
+                required={
+                  !(
+                    destination?.hasStreamKey &&
+                    destination.platform === platform
+                  )
+                }
                 disabled={saving}
                 autoComplete="off"
                 className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 pr-12 text-sm text-white outline-none transition focus:border-indigo-500/50 disabled:opacity-50"
@@ -787,7 +808,9 @@ function DestinationModal({
             </div>
 
             <p className="mt-2 text-xs leading-5 text-zinc-500">
-              Stream key bersifat rahasia. Jangan membagikannya atau menampilkannya di log/screenshot.
+              {destination?.hasStreamKey && destination.platform === platform
+                ? "Stream key tersimpan secara aman. Kosongkan kolom ini jika tidak ingin menggantinya."
+                : "Stream key bersifat rahasia. Jangan membagikannya atau menampilkannya di log/screenshot."}
             </p>
 
           </div>
@@ -1956,7 +1979,7 @@ const connectYouTube = () => {
       const newEnabled = !destination.enabled;
 
       const newStatus = newEnabled
-      ? destination.serverUrl?.trim() && destination.streamKey?.trim()
+      ? destination.serverUrl?.trim() && destination.hasStreamKey
       ? "connected"
       : "pending"
       : "disabled";

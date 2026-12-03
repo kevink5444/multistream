@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { resetPassword } from "../services/authService";
+import multistreamLogo from "../assets/multistreams-logo.webp";
 
 export default function ResetPassword({
   token,
@@ -73,12 +74,13 @@ export default function ResetPassword({
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#11111b] p-8">
 
         {/* HEADER */}
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-white">
-            MultiStream
-          </h1>
-
-          <p className="mt-2 text-gray-400">
+        <div className="mb-8 flex flex-col items-center text-center">
+          <img
+            src={multistreamLogo}
+            alt="Multistreams.id"
+            className="mb-5 h-auto w-full max-w-[210px] object-contain"
+          />
+          <p className="text-sm text-gray-400">
             Reset your password
           </p>
         </div>

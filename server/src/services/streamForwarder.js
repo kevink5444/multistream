@@ -991,7 +991,9 @@ function stopForwardersByStream(streamId) {
 
     const allForwarderIds = new Set([
         ...activeForwarders.keys(),
+        ...forwarderConfigs.keys(),
         ...retryTimers.keys(),
+        ...stopTimers.keys(),
         ...forwarderStatuses.keys(),
     ]);
 
@@ -1006,12 +1008,15 @@ function stopForwardersByStream(streamId) {
 
             return (
                 activeForwarders.has(id) ||
+                forwarderConfigs.has(id) ||
                 retryTimers.has(id) ||
+                stopTimers.has(id) ||
                 [
                     "connecting",
                     "connected",
                     "reconnecting",
                     "stopping",
+                    "failed",
                 ].includes(status)
             );
         });
@@ -1037,7 +1042,9 @@ function stopForwardersByDestination(destinationId) {
 
     const allForwarderIds = new Set([
         ...activeForwarders.keys(),
+        ...forwarderConfigs.keys(),
         ...retryTimers.keys(),
+        ...stopTimers.keys(),
         ...forwarderStatuses.keys(),
     ]);
 
@@ -1047,10 +1054,21 @@ function stopForwardersByDestination(destinationId) {
                 return false;
             }
 
+            const status =
+                forwarderStatuses.get(id)?.status;
+
             return (
                 activeForwarders.has(id) ||
+                forwarderConfigs.has(id) ||
                 retryTimers.has(id) ||
-                stopTimers.has(id)
+                stopTimers.has(id) ||
+                [
+                    "connecting",
+                    "connected",
+                    "reconnecting",
+                    "stopping",
+                    "failed",
+                ].includes(status)
             );
         });
 

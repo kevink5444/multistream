@@ -101,6 +101,29 @@ const getDestinationId = (id) => {
 };
 
 /* =========================================================
+   PUBLIC DESTINATION RESPONSE
+   Never expose RTMP stream keys through the API.
+   ========================================================= */
+
+const toPublicDestination = (destination) => {
+  if (!destination) {
+    return destination;
+  }
+
+  const {
+    streamKey,
+    ...safeDestination
+  } = destination;
+
+  return {
+    ...safeDestination,
+    hasStreamKey: Boolean(
+      typeof streamKey === "string" && streamKey.trim()
+    ),
+  };
+};
+
+/* =========================================================
    GET CHANNEL LIMIT USAGE
    ========================================================= */
 
@@ -149,7 +172,7 @@ const getAllDestinations = (req, res) => {
       message:
         "Destinations retrieved successfully",
       total: destinations.length,
-      data: destinations,
+      data: destinations.map(toPublicDestination),
     });
   } catch (error) {
     console.error(
@@ -190,7 +213,7 @@ const getDestinationById = (req, res) => {
       success: true,
       message:
         "Destination retrieved successfully",
-      data: destination,
+      data: toPublicDestination(destination),
     });
   } catch (error) {
     console.error(
@@ -288,7 +311,7 @@ const createDestination = (req, res) => {
       success: true,
       message:
         "Destination created successfully",
-      data: newDestination,
+      data: toPublicDestination(newDestination),
     });
   } catch (error) {
     console.error(
@@ -344,6 +367,12 @@ const updateDestination = (req, res) => {
   try {
     const { id } = req.params;
 
+    const previousDestination =
+      destinationService.getDestinationById(
+        id,
+        req.session.user
+      );
+
     const updatedDestination =
       destinationService.updateDestination(
         id,
@@ -358,12 +387,22 @@ const updateDestination = (req, res) => {
       });
     }
 
-    /* =====================================================
-       STOP FORWARDER WHEN DISABLED
-       ===================================================== */
+    const connectionConfigurationChanged =
+      Boolean(previousDestination) &&
+      (
+        previousDestination.platform !== updatedDestination.platform ||
+        previousDestination.streamUrl !== updatedDestination.streamUrl ||
+        previousDestination.streamKey !== updatedDestination.streamKey
+      );
 
+    /*
+      Stop the previous FFmpeg process if the destination is disabled
+      or its RTMP configuration changes. The new configuration will be
+      picked up when the source starts publishing again.
+    */
     if (
-      updatedDestination.status === "disabled"
+      updatedDestination.status === "disabled" ||
+      connectionConfigurationChanged
     ) {
       try {
         stopForwardersByDestination(
@@ -407,7 +446,7 @@ const updateDestination = (req, res) => {
       success: true,
       message:
         "Destination updated successfully",
-      data: updatedDestination,
+      data: toPublicDestination(updatedDestination),
     });
   } catch (error) {
     console.error(
@@ -512,7 +551,7 @@ const deleteDestination = (req, res) => {
       success: true,
       message:
         "Destination deleted successfully",
-      data: deletedDestination,
+      data: toPublicDestination(deletedDestination),
     });
   } catch (error) {
     console.error(

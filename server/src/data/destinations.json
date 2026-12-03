@@ -561,5 +561,16 @@
     "streamKey": "2446749519403971?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab6mve2R_pHseJh10m3PcNbT",
     "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
     "createdAt": "2026-12-02T15:14:57.833Z"
+  },
+  {
+    "id": 64,
+    "userId": "admin_1795333246880",
+    "name": "test1",
+    "platform": "instagram",
+    "connectionMethod": "manual",
+    "status": "connected",
+    "streamKey": "1530239312345231?s_bl=1&s_fbp=sin2-3&s_ow=10&s_prp=cgk2-1&s_sw=0&s_tids=1&s_vt=ig&a=Ab4kqb5A37VqeG9_oqzEXXg5",
+    "streamUrl": "rtmps://edgetee-upload-cgk2-1.xx.fbcdn.net:443/rtmp",
+    "createdAt": "2026-12-03T03:27:12.667Z"
   }
 ]

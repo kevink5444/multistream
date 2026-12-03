@@ -1,5 +1,22 @@
 [
   {
+    "id": 1796268106521,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-02T15:31:44.374Z",
+      "currentStartedAt": "2026-12-03T03:21:46.262Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-03T03:21:46.273Z"
+  },
+  {
     "id": 1796225504614,
     "type": "warning",
     "category": "system",

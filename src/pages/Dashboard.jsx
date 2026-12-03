@@ -12,6 +12,7 @@ import DestinationList from "../components/DestinationList";
 import ActivityList from "../components/ActivityList";
 
 import { api } from "../services/api";
+import multistreamLogo from "../assets/multistreams-logo.webp";
 
 /* =========================================================
    DASHBOARD PAGE
@@ -261,16 +262,22 @@ function Dashboard() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <img
+              src={multistreamLogo}
+              alt="Multistreams.id"
+              className="h-14 w-14 shrink-0 rounded-lg object-contain"
+            />
 
-            <h1 className="text-2xl font-bold tracking-tight text-white">
-              Dashboard
-            </h1>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-white">
+                Dashboard
+              </h1>
 
-            <span className="rounded-md border border-violet-500/20 bg-violet-500/10 px-2 py-1 text-[10px] font-medium text-violet-400">
-              OVERVIEW
-            </span>
-
+              <span className="rounded-md border border-violet-500/20 bg-violet-500/10 px-2 py-1 text-[10px] font-medium text-violet-400">
+                OVERVIEW
+              </span>
+            </div>
           </div>
 
           <p className="mt-1 text-sm text-gray-500">
