@@ -1,11 +1,11 @@
 {
-  "lastStartedAt": "2026-12-03T03:21:46.262Z",
+  "lastStartedAt": "2026-12-04T07:17:49.156Z",
   "serverSignature": {
     "hostname": "DESKTOP-KA9I2HR",
     "platform": "win32",
     "operatingSystem": "Windows_NT",
     "architecture": "x64",
     "nodeVersion": "v26.13.0",
-    "environment": "development"
+    "environment": "production"
   }
 }

@@ -1,10 +1,14 @@
+
 /* =========================================================
    MULTISTREAM EXPRESS APPLICATION
    ========================================================= */
-const sourceRoutes = require("./routes/sourceRoutes");
+
 const express = require("express");
 const cors = require("cors");
 const session = require("express-session");
+
+// ROUTES
+const sourceRoutes = require("./routes/sourceRoutes");
 const channelLimitRequestRoutes = require("./routes/channelLimitRequestRoutes");
 const settingsRoutes = require("./routes/settingsRoutes");
 const authRoutes = require("./routes/authRoutes");
@@ -17,11 +21,39 @@ const notificationRoutes = require("./routes/notificationRoutes");
 const systemRoutes = require("./routes/systemRoutes");
 const facebookOAuthRoutes = require("./routes/facebookOAuthRoutes");
 const facebookLiveRoutes = require("./routes/facebookLiveRoutes");
+
 /* =========================================================
-   INITIALIZE EXPRESS
+   ENVIRONMENT
    ========================================================= */
 
 const app = express();
+
+const isProduction = process.env.NODE_ENV === "production";
+
+if (isProduction && !process.env.SESSION_SECRET) {
+  throw new Error(
+    "SESSION_SECRET wajib dikonfigurasi pada production."
+  );
+}
+
+const frontendUrl = (
+  process.env.FRONTEND_URL || "http://localhost:5173"
+).replace(/\/$/, "");
+
+const allowedOrigins = [
+  frontendUrl,
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+];
+
+/* =========================================================
+   TRUST PROXY
+   ========================================================= */
+
+// HTTPS terminates at the VPS reverse proxy.
+if (isProduction) {
+  app.set("trust proxy", 1);
+}
 
 /* =========================================================
    MIDDLEWARE
@@ -29,7 +61,16 @@ const app = express();
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: (origin, callback) => {
+      // Allow requests without Origin, such as server-to-server.
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(
+        new Error(`CORS blocked origin: ${origin}`)
+      );
+    },
     credentials: true,
   })
 );
@@ -44,18 +85,23 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(
   session({
-    secret:
-      process.env.SESSION_SECRET ||
-      "multistream-session-secret",
+    name: "multistream.sid",
+
+    secret: process.env.SESSION_SECRET,
 
     resave: false,
 
     saveUninitialized: false,
 
+    proxy: isProduction,
+
     cookie: {
       httpOnly: true,
-      secure: false,
+
+      secure: isProduction,
+
       sameSite: "lax",
+
       maxAge: 24 * 60 * 60 * 1000,
     },
   })
@@ -101,12 +147,12 @@ app.use("/api/auth", authRoutes);
    ========================================================= */
 
 app.use("/api/destinations", destinationRoutes);
+
 /* =========================================================
    SOURCE ROUTES
    ========================================================= */
 
 app.use("/api/sources", sourceRoutes);
-
 
 /* =========================================================
    SETTINGS ROUTES
@@ -158,6 +204,7 @@ app.use(
   "/api/channel-limit-requests",
   channelLimitRequestRoutes
 );
+
 /* =========================================================
    FACEBOOK OAUTH ROUTES
    ========================================================= */

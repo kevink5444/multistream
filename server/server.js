@@ -1,52 +1,84 @@
+
 require("dotenv").config();
 
 const app = require("./src/app");
 
+const authService = require("./src/services/authService");
 const { startRTMPServer } = require("./src/services/rtmpServer");
 
-const systemMonitorService = require("./src/services/systemMonitorService");
+const systemMonitorService = require(
+  "./src/services/systemMonitorService"
+);
 
 const channelLimitGrantService = require(
   "./src/services/channelLimitGrantService"
 );
 
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
+
+// Alamat publik aplikasi, bukan alamat bind server internal.
+const PUBLIC_APP_URL = (
+  process.env.APP_URL ||
+  process.env.FRONTEND_URL ||
+  `http://localhost:${PORT}`
+).replace(/\/+$/, "");
 
 /* =========================================================
    START BACKEND
    ========================================================= */
 
-app.listen(PORT, () => {
-  console.log("------------------------------------");
-  console.log("MultiStream Backend Started");
-  console.log(`API Server: http://localhost:${PORT}`);
-  console.log("------------------------------------");
+const startBackend = async () => {
+  try {
+    // Sinkronisasi administrator sebelum API menerima login.
+    await authService.syncAdminFromEnv();
 
-  /* =======================================================
-     SYSTEM MONITOR
-     ======================================================= */
+    const server = app.listen(PORT, () => {
+      console.log("------------------------------------");
+      console.log("MultiStream Backend Started");
+      console.log(`Public Website: ${PUBLIC_APP_URL}`);
+      console.log(`Public API: ${PUBLIC_APP_URL}/api`);
+      console.log(`Internal API Port: ${PORT}`);
+      console.log("------------------------------------");
 
-  systemMonitorService.initializeSystemMonitor();
+      /* =====================================================
+         SYSTEM MONITOR
+         ===================================================== */
 
-  /* =======================================================
-     CHANNEL LIMIT GRANT MAINTENANCE
-     ======================================================= */
+      systemMonitorService.initializeSystemMonitor();
 
-  // Pemeriksaan pertama saat backend dinyalakan.
-  channelLimitGrantService.runGrantMaintenance();
+      /* =====================================================
+         CHANNEL LIMIT GRANT MAINTENANCE
+         ===================================================== */
 
-  // Pemeriksaan berikutnya setiap 6 jam.
-  setInterval(() => {
-    channelLimitGrantService.runGrantMaintenance();
-  }, 6 * 60 * 60 * 1000);
+      channelLimitGrantService.runGrantMaintenance();
 
-  console.log(
-    "[Channel Limit Grant] Automatic expiration monitoring started."
-  );
+      setInterval(() => {
+        channelLimitGrantService.runGrantMaintenance();
+      }, 6 * 60 * 60 * 1000);
 
-  /* =======================================================
-     START RTMP SERVER
-     ======================================================= */
+      console.log(
+        "[Channel Limit Grant] Automatic expiration monitoring started."
+      );
 
-  startRTMPServer();
-});
+      /* =====================================================
+         START RTMP SERVER
+         ===================================================== */
+
+      startRTMPServer();
+    });
+
+    server.on("error", (error) => {
+      console.error("[Backend] Server Error:", error);
+      process.exit(1);
+    });
+  } catch (error) {
+    console.error(
+      "[Auth] Administrator synchronization failed:",
+      error.message
+    );
+
+    process.exit(1);
+  }
+};
+
+startBackend();

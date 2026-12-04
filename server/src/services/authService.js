@@ -16,7 +16,7 @@ const USERS_FILE = path.join(
   __dirname,
   "../data/users.json"
 );
-
+const ENV_FILE = path.resolve(__dirname, "../../.env");
 /* =========================================================
    ENSURE USERS FILE EXISTS
    ========================================================= */
@@ -355,6 +355,321 @@ const verifyPassword = async (
 };
 
 /* =========================================================
+   UPDATE ADMIN PASSWORD IN ENV
+   ========================================================= */
+
+const writeFileAtomically = (filePath, content) => {
+  const temporaryFile = `${filePath}.${process.pid}.tmp`;
+  const existingMode = fs.existsSync(filePath)
+    ? fs.statSync(filePath).mode
+    : 0o600;
+
+  try {
+    fs.writeFileSync(temporaryFile, content, {
+      encoding: "utf8",
+      mode: existingMode,
+    });
+
+    fs.chmodSync(temporaryFile, existingMode);
+    fs.renameSync(temporaryFile, filePath);
+  } catch (error) {
+    if (fs.existsSync(temporaryFile)) {
+      fs.unlinkSync(temporaryFile);
+    }
+
+    throw error;
+  }
+};
+
+const updateAdminPasswordInEnv = (password) => {
+  if (!fs.existsSync(ENV_FILE)) {
+    throw new Error("Backend .env file was not found.");
+  }
+
+  const previousContent = fs.readFileSync(
+    ENV_FILE,
+    "utf8"
+  );
+
+  const encodedPassword = JSON.stringify(password);
+  const pattern = /^([ \t]*ADMIN_PASSWORD[ \t]*=[ \t]*).*$/gm;
+
+  let nextContent;
+
+  if (pattern.test(previousContent)) {
+    pattern.lastIndex = 0;
+
+    nextContent = previousContent.replace(
+      pattern,
+      (_match, prefix) => `${prefix}${encodedPassword}`
+    );
+  } else {
+    const separator =
+      previousContent.length > 0 &&
+      !previousContent.endsWith("\n")
+        ? "\n"
+        : "";
+
+    nextContent =
+      `${previousContent}${separator}ADMIN_PASSWORD=${encodedPassword}\n`;
+  }
+
+  writeFileAtomically(ENV_FILE, nextContent);
+
+  return previousContent;
+};
+
+const restoreAdminPasswordEnv = (previousContent) => {
+  writeFileAtomically(ENV_FILE, previousContent);
+};
+
+/* =========================================================
+   SAVE PASSWORD FOR USER
+   ========================================================= */
+
+const savePasswordForUser = async (
+  users,
+  userIndex,
+  newPassword
+) => {
+  const user = users[userIndex];
+
+  const passwordHash = await bcrypt.hash(
+    newPassword,
+    12
+  );
+
+  let previousEnvContent = null;
+
+  if (user.role === "admin") {
+    previousEnvContent =
+      updateAdminPasswordInEnv(newPassword);
+  }
+
+  users[userIndex] = {
+    ...user,
+    passwordHash,
+    updatedAt: new Date().toISOString(),
+  };
+
+  try {
+    saveUsers(users);
+  } catch (error) {
+    if (
+      user.role === "admin" &&
+      previousEnvContent !== null
+    ) {
+      try {
+        restoreAdminPasswordEnv(previousEnvContent);
+      } catch (restoreError) {
+        console.error(
+          "[Auth] Failed to restore .env:",
+          restoreError
+        );
+      }
+    }
+
+    throw error;
+  }
+
+  if (user.role === "admin") {
+    process.env.ADMIN_PASSWORD = newPassword;
+  }
+
+  const updatedUser = users[userIndex];
+
+  return {
+    id: updatedUser.id,
+    name: updatedUser.name,
+    email: updatedUser.email,
+    role: updatedUser.role,
+    channelLimit: updatedUser.channelLimit,
+    status: updatedUser.status,
+    createdAt: updatedUser.createdAt,
+    updatedAt: updatedUser.updatedAt,
+  };
+};
+
+/* =========================================================
+   CHANGE ACCOUNT PASSWORD
+   ========================================================= */
+
+const updatePassword = async ({
+  id,
+  currentPassword,
+  newPassword,
+}) => {
+  if (!id) {
+    throw new Error("User ID is required.");
+  }
+
+  if (
+    typeof currentPassword !== "string" ||
+    !currentPassword ||
+    typeof newPassword !== "string" ||
+    newPassword.length < 8
+  ) {
+    throw new Error(
+      "A valid current password and a new password of at least 8 characters are required."
+    );
+  }
+
+  const users = getAllUsers();
+
+  const userIndex = users.findIndex(
+    (user) => user.id === id
+  );
+
+  if (userIndex === -1) {
+    throw new Error("User not found.");
+  }
+
+  const user = users[userIndex];
+
+  const passwordValid = await bcrypt.compare(
+    currentPassword,
+    user.passwordHash
+  );
+
+  if (!passwordValid) {
+    throw new Error("Current password is incorrect.");
+  }
+
+  if (currentPassword === newPassword) {
+    throw new Error(
+      "New password must be different from the current password."
+    );
+  }
+
+  return savePasswordForUser(
+    users,
+    userIndex,
+    newPassword
+  );
+};
+
+/* =========================================================
+   SYNC ADMIN ACCOUNT FROM ENV
+   ========================================================= */
+
+const syncAdminFromEnv = async () => {
+  const adminName = process.env.ADMIN_NAME?.trim();
+  const adminEmail = process.env.ADMIN_EMAIL
+    ?.trim()
+    .toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD;
+
+  if (!adminName || !adminEmail || !adminPassword) {
+    throw new Error(
+      "ADMIN_NAME, ADMIN_EMAIL, and ADMIN_PASSWORD must be configured."
+    );
+  }
+
+  if (adminPassword.length < 8) {
+    throw new Error(
+      "ADMIN_PASSWORD must contain at least 8 characters."
+    );
+  }
+
+  const users = getAllUsers();
+
+  // Cari akun berdasarkan email terlebih dahulu.
+  let adminIndex = users.findIndex(
+    (user) =>
+      user.email?.trim().toLowerCase() === adminEmail
+  );
+
+  // Jika email belum ditemukan, cari akun admin yang sudah ada.
+  if (adminIndex === -1) {
+    adminIndex = users.findIndex(
+      (user) => user.role === "admin"
+    );
+  }
+
+  // Jangan mengubah akun pengguna biasa menjadi admin.
+  if (
+    adminIndex !== -1 &&
+    users[adminIndex].role !== "admin"
+  ) {
+    throw new Error(
+      "ADMIN_EMAIL is already assigned to a non-admin account."
+    );
+  }
+
+  const now = new Date().toISOString();
+
+  if (adminIndex === -1) {
+    const passwordHash = await bcrypt.hash(
+      adminPassword,
+      12
+    );
+
+    users.push({
+      id: `admin_${Date.now()}`,
+      name: adminName,
+      email: adminEmail,
+      passwordHash,
+      role: "admin",
+      channelLimit: null,
+      status: "active",
+      createdAt: now,
+      updatedAt: now,
+    });
+
+    saveUsers(users);
+
+    console.log("[Auth] Administrator account created.");
+    return;
+  }
+
+  const existingAdmin = users[adminIndex];
+
+  const passwordMatches =
+    typeof existingAdmin.passwordHash === "string" &&
+    await bcrypt.compare(
+      adminPassword,
+      existingAdmin.passwordHash
+    );
+
+  const updatedAdmin = {
+    ...existingAdmin,
+    name: adminName,
+    email: adminEmail,
+    passwordHash: passwordMatches
+      ? existingAdmin.passwordHash
+      : await bcrypt.hash(adminPassword, 12),
+    role: "admin",
+    channelLimit: null,
+    status: "active",
+    updatedAt:
+      !passwordMatches ||
+      existingAdmin.name !== adminName ||
+      existingAdmin.email !== adminEmail
+        ? now
+        : existingAdmin.updatedAt,
+  };
+
+  users[adminIndex] = updatedAdmin;
+
+  if (
+    !passwordMatches ||
+    existingAdmin.name !== adminName ||
+    existingAdmin.email !== adminEmail
+  ) {
+    saveUsers(users);
+
+    console.log(
+      "[Auth] Administrator account synchronized."
+    );
+  } else {
+    console.log(
+      "[Auth] Administrator account is already synchronized."
+    );
+  }
+};
+
+
+/* =========================================================
    CREATE PASSWORD RESET TOKEN
    ========================================================= */
 
@@ -476,7 +791,6 @@ const resetPassword = async ({
 /* =========================================================
    EXPORT SERVICE
    ========================================================= */
-
 module.exports = {
   getAllUsers,
   findUserByEmail,
@@ -485,6 +799,8 @@ module.exports = {
   updateUserProfile,
   updateUserChannelLimit,
   verifyPassword,
+  syncAdminFromEnv,
+  updatePassword,
   createPasswordResetToken,
   resetPassword,
 };

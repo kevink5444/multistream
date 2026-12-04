@@ -11,14 +11,14 @@
   },
   {
     "id": "admin_1795333246880",
-    "name": "Multistream",
+    "name": "Multistream Administrator",
     "email": "admin@example.com",
-    "passwordHash": "$2b$12$lNYJx2e93ajy5ETxEiihtuVJJs/4l12LtqVLhwZF5ol5m6zTMFb1y",
+    "passwordHash": "$2b$12$GXSlvGCEEApwVw.8qU0FEeBFCW/2HsXN0ugdI49IFj7Ss64EyM6re",
     "role": "admin",
     "channelLimit": null,
     "status": "active",
     "createdAt": "2026-11-22T07:40:46.881Z",
-    "updatedAt": "2026-11-26T16:19:20.121Z"
+    "updatedAt": "2026-12-04T04:06:21.017Z"
   },
   {
     "id": "user_1795595260035",

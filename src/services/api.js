@@ -3,7 +3,9 @@
    MULTISTREAM API SERVICE
    ========================================================= */
 
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ??
+  (import.meta.env.DEV ? "http://localhost:5000" : "");
 
 /* =========================================================
    API REQUEST HELPER
@@ -277,6 +279,25 @@ export const api = {
       body: JSON.stringify({
         note: rejectionNote,
       }),
+    });
+  },
+
+  /* =========================================================
+     YOUTUBE OAUTH & LIVE API
+     ========================================================= */
+
+  async getYouTubeStatus() {
+    return apiRequest("/api/oauth/status");
+  },
+
+  async disconnectYouTube() {
+    return apiRequest("/api/oauth/youtube", { method: "DELETE" });
+  },
+
+  async createYouTubeLive(configuration) {
+    return apiRequest("/api/youtube/live/configuration", {
+      method: "POST",
+      body: JSON.stringify(configuration),
     });
   },
 

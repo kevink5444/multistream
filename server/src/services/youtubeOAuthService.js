@@ -1,63 +1,56 @@
 const { google } = require("googleapis");
 
-/* =========================================================
-   YOUTUBE OAUTH CONFIGURATION
-   ========================================================= */
+const getOAuthClient = () => {
+    const clientId = process.env.YOUTUBE_CLIENT_ID;
+    const clientSecret = process.env.YOUTUBE_CLIENT_SECRET;
+    const redirectUri = process.env.YOUTUBE_REDIRECT_URI;
 
-const oauth2Client = new google.auth.OAuth2(
-    process.env.YOUTUBE_CLIENT_ID,
-    process.env.YOUTUBE_CLIENT_SECRET,
-    process.env.YOUTUBE_REDIRECT_URI
-);
+    if (!clientId || !clientSecret || !redirectUri) {
+        throw new Error("YouTube OAuth configuration is incomplete. Check YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, and YOUTUBE_REDIRECT_URI.");
+    }
 
-/* =========================================================
-   GENERATE AUTHORIZATION URL
-   ========================================================= */
+    return new google.auth.OAuth2(clientId, clientSecret, redirectUri);
+};
 
 const generateAuthUrl = (state) => {
-    return oauth2Client.generateAuthUrl({
+    if (!state) throw new Error("OAuth state is required.");
+
+    return getOAuthClient().generateAuthUrl({
         access_type: "offline",
         prompt: "consent",
-        scope: [
-            "https://www.googleapis.com/auth/youtube",
-        ],
+        include_granted_scopes: true,
+        scope: ["https://www.googleapis.com/auth/youtube"],
         state,
     });
 };
 
-/* =========================================================
-   EXCHANGE AUTHORIZATION CODE
-   ========================================================= */
-
 const exchangeCode = async (code) => {
-    const { tokens } = await oauth2Client.getToken(code);
-
+    if (!code) throw new Error("YouTube authorization code is missing.");
+    const { tokens } = await getOAuthClient().getToken(code);
     return tokens;
 };
 
-/* =========================================================
-   GET AUTHENTICATED YOUTUBE CHANNEL
-   ========================================================= */
-
 const getChannelInfo = async (tokens) => {
-    oauth2Client.setCredentials(tokens);
+    if (!tokens || typeof tokens !== "object") {
+        throw new Error("YouTube OAuth tokens are required to retrieve channel information.");
+    }
 
-    const youtube = google.youtube({
-        version: "v3",
-        auth: oauth2Client,
-    });
-
+    const client = getOAuthClient();
+    client.setCredentials(tokens);
+    const youtube = google.youtube({ version: "v3", auth: client });
     const response = await youtube.channels.list({
         part: ["snippet", "id"],
         mine: true,
     });
 
-    return response.data;
-};
+    const channel = response.data.items?.[0];
+    if (!channel) throw new Error("No YouTube channel found for this authenticated account.");
 
-/* =========================================================
-   EXPORT SERVICE
-   ========================================================= */
+    return {
+        id: channel.id,
+        title: channel.snippet?.title || null,
+    };
+};
 
 module.exports = {
     generateAuthUrl,

@@ -38,6 +38,14 @@ function Profile({ user, onProfileUpdated }) {
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
+  const [isSavingPassword, setIsSavingPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState("");
+  const [passwordSuccess, setPasswordSuccess] = useState("");
+
   // =====================================
   // SYNC USER DATA
   // =====================================
@@ -188,6 +196,93 @@ function Profile({ user, onProfileUpdated }) {
       setIsSaving(false);
     }
   };
+
+/* =========================================================
+   CHANGE PASSWORD
+   ========================================================= */
+
+const handleChangePassword = async () => {
+  setPasswordError("");
+  setPasswordSuccess("");
+
+  if (
+    !currentPassword ||
+    !newPassword ||
+    !confirmPassword
+  ) {
+    setPasswordError(
+      "Please complete all password fields."
+    );
+    return;
+  }
+
+  if (newPassword.length < 8) {
+    setPasswordError(
+      "New password must contain at least 8 characters."
+    );
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    setPasswordError(
+      "New password and confirmation do not match."
+    );
+    return;
+  }
+
+  if (currentPassword === newPassword) {
+    setPasswordError(
+      "New password must be different from the current password."
+    );
+    return;
+  }
+
+  setIsSavingPassword(true);
+
+  try {
+    const response = await api.updateProfile({
+      name: profileName,
+      currentPassword,
+      newPassword,
+      confirmPassword,
+    });
+
+    if (
+      !response?.success ||
+      !response?.data?.user
+    ) {
+      throw new Error(
+        response?.message ||
+        "Failed to update password."
+      );
+    }
+
+    if (typeof onProfileUpdated === "function") {
+      onProfileUpdated(response.data.user);
+    }
+
+    setCurrentPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
+
+    setPasswordSuccess(
+      response.message ||
+      "Password updated successfully."
+    );
+  } catch (error) {
+    console.error(
+      "Change Password Error:",
+      error
+    );
+
+    setPasswordError(
+      error.message ||
+      "Failed to update password."
+    );
+  } finally {
+    setIsSavingPassword(false);
+  }
+};
 
   // =====================================
   // ACCOUNT INFORMATION
@@ -546,6 +641,116 @@ function Profile({ user, onProfileUpdated }) {
 
         </div>
       </section>
+
+{/* =====================================
+    CHANGE PASSWORD
+===================================== */}
+
+<section className="rounded-2xl border border-white/[0.06] bg-[#11141B] p-5 sm:p-6">
+
+  <div className="mb-5 flex items-center gap-3">
+    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10">
+      <LockKeyhole className="h-5 w-5 text-violet-400" />
+    </div>
+
+    <div>
+      <h3 className="text-base font-semibold text-white">
+        Change Password
+      </h3>
+
+      <p className="mt-1 text-sm text-gray-500">
+        Update your account password securely.
+      </p>
+    </div>
+  </div>
+
+  <div className="space-y-4">
+
+    <div>
+      <label className="mb-2 block text-sm text-gray-300">
+        Current Password
+      </label>
+
+      <input
+        type="password"
+        autoComplete="current-password"
+        value={currentPassword}
+        onChange={(e) => setCurrentPassword(e.target.value)}
+        disabled={isSavingPassword}
+        className="h-11 w-full rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 text-sm text-white outline-none focus:border-violet-500/40"
+        placeholder="Enter current password"
+      />
+    </div>
+
+    <div>
+      <label className="mb-2 block text-sm text-gray-300">
+        New Password
+      </label>
+
+      <input
+        type="password"
+        autoComplete="new-password"
+        value={newPassword}
+        onChange={(e) => setNewPassword(e.target.value)}
+        disabled={isSavingPassword}
+        className="h-11 w-full rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 text-sm text-white outline-none focus:border-violet-500/40"
+        placeholder="Enter new password"
+      />
+    </div>
+
+    <div>
+      <label className="mb-2 block text-sm text-gray-300">
+        Confirm New Password
+      </label>
+
+      <input
+        type="password"
+        autoComplete="new-password"
+        value={confirmPassword}
+        onChange={(e) => setConfirmPassword(e.target.value)}
+        disabled={isSavingPassword}
+        className="h-11 w-full rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 text-sm text-white outline-none focus:border-violet-500/40"
+        placeholder="Confirm new password"
+      />
+    </div>
+
+    {passwordError && (
+      <div className="rounded-xl border border-red-500/20 bg-red-500/[0.06] p-3 text-sm text-red-400">
+        {passwordError}
+      </div>
+    )}
+
+    {passwordSuccess && (
+      <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] p-3 text-sm text-emerald-400">
+        {passwordSuccess}
+      </div>
+    )}
+
+    <div className="flex justify-end border-t border-white/[0.06] pt-4">
+
+      <button
+        type="button"
+        onClick={handleChangePassword}
+        disabled={isSavingPassword}
+        className="inline-flex items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {isSavingPassword ? (
+          <>
+            <LoaderCircle className="h-4 w-4 animate-spin" />
+            Updating...
+          </>
+        ) : (
+          <>
+            <LockKeyhole className="h-4 w-4" />
+            Update Password
+          </>
+        )}
+      </button>
+
+    </div>
+
+  </div>
+</section>
 
       {/* =====================================
           SECURITY INFORMATION

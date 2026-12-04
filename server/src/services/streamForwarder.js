@@ -4,7 +4,11 @@ const { spawn } = require("child_process");
    FFMPEG CONFIGURATION
 ========================================================= */
 
-const FFMPEG_PATH = "C:\\ffmpeg\\bin\\ffmpeg.exe";
+const FFMPEG_PATH =
+    process.env.FFMPEG_PATH ||
+    (process.platform === "win32"
+        ? "C:\\ffmpeg\\bin\\ffmpeg.exe"
+        : "ffmpeg");
 
 const MAX_RETRIES = 3;
 const RETRY_DELAYS = [2000, 5000, 10000];

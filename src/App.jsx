@@ -176,12 +176,13 @@ function AppRoutes() {
 
     async function loadTheme() {
       try {
-        const response = await fetch(
-          "http://localhost:5000/api/settings",
-          {
-            credentials: "include",
-          }
-        );
+        const response = await fetch("/api/settings", {
+          method: "GET",
+          credentials: "include",
+          headers: {
+            Accept: "application/json",
+          },
+        });
 
         if (!response.ok) {
           return;

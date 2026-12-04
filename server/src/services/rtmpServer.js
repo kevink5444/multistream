@@ -17,9 +17,18 @@ const sourceService = require("./sourceService");
    RTMP SERVER CONFIGURATION
 ========================================================= */
 
+const RTMP_PORT = Number.parseInt(process.env.RTMP_PORT || "1935", 10);
+
+if (!Number.isInteger(RTMP_PORT) || RTMP_PORT < 1 || RTMP_PORT > 65535) {
+  throw new Error("RTMP_PORT must be a valid TCP port (1-65535).");
+}
+
+const RTMP_PUBLIC_HOST =
+  process.env.RTMP_PUBLIC_HOST || "localhost";
+
 const config = {
   rtmp: {
-    port: 1935,
+    port: RTMP_PORT,
     chunk_size: 60000,
     gop_cache: true,
     ping: 30,
@@ -884,8 +893,10 @@ nms.on("postPublish", (session) => {
      SOURCE URL
   ===================================================== */
 
+  // The forwarder reads the ingest stream locally on the same machine.
+  // Do not use RTMP_PUBLIC_HOST here: this is an internal loopback URL.
   const sourceUrl =
-    `rtmp://127.0.0.1:1935${streamPath}`;
+    `rtmp://127.0.0.1:${RTMP_PORT}${streamPath}`;
 
   /* =====================================================
      RETRIEVE OWNER DESTINATIONS
@@ -1168,7 +1179,7 @@ function startRTMPServer() {
     console.log("------------------------------------");
     console.log("MultiStream RTMP Server Started");
     console.log(
-      "RTMP Ingest: rtmp://localhost:1935/live"
+      `RTMP Ingest: rtmp://${RTMP_PUBLIC_HOST}:${RTMP_PORT}/live`
     );
     console.log(
       "Input Stream Key: required and validated"

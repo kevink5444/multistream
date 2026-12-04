@@ -1,5 +1,250 @@
 [
   {
+    "id": 1796368670241,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T07:17:31.560Z",
+      "currentStartedAt": "2026-12-04T07:17:49.156Z"
+    },
+    "timestamp": "2026-12-04T07:17:49.418Z",
+    "createdAt": "2026-12-04T07:17:49.418Z"
+  },
+  {
+    "id": 1796368652408,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T07:17:19.327Z",
+      "currentStartedAt": "2026-12-04T07:17:31.560Z"
+    },
+    "timestamp": "2026-12-04T07:17:31.815Z",
+    "createdAt": "2026-12-04T07:17:31.815Z"
+  },
+  {
+    "id": 1796368640292,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T06:47:38.976Z",
+      "currentStartedAt": "2026-12-04T07:17:19.327Z"
+    },
+    "timestamp": "2026-12-04T07:17:19.581Z",
+    "createdAt": "2026-12-04T07:17:19.581Z"
+  },
+  {
+    "id": 1796366860098,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T06:25:55.717Z",
+      "currentStartedAt": "2026-12-04T06:47:38.976Z"
+    },
+    "timestamp": "2026-12-04T06:47:39.210Z",
+    "createdAt": "2026-12-04T06:47:39.210Z"
+  },
+  {
+    "id": 1796365557003,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Server environment changed",
+    "description": "MultiStream detected a change in the server environment.",
+    "destination": "System",
+    "metadata": {
+      "changes": [
+        {
+          "field": "environment",
+          "previous": "development",
+          "current": "production"
+        }
+      ]
+    },
+    "timestamp": "2026-12-04T06:25:56.228Z",
+    "createdAt": "2026-12-04T06:25:56.228Z"
+  },
+  {
+    "id": 1796365557153,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T05:56:16.366Z",
+      "currentStartedAt": "2026-12-04T06:25:55.717Z"
+    },
+    "timestamp": "2026-12-04T06:25:56.216Z",
+    "createdAt": "2026-12-04T06:25:56.216Z"
+  },
+  {
+    "id": 1796363777308,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T05:04:29.113Z",
+      "currentStartedAt": "2026-12-04T05:56:16.366Z"
+    },
+    "timestamp": "2026-12-04T05:56:16.602Z",
+    "createdAt": "2026-12-04T05:56:16.602Z"
+  },
+  {
+    "id": 1796360670368,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T05:04:04.550Z",
+      "currentStartedAt": "2026-12-04T05:04:29.113Z"
+    },
+    "timestamp": "2026-12-04T05:04:29.389Z",
+    "createdAt": "2026-12-04T05:04:29.389Z"
+  },
+  {
+    "id": 1796360645161,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T04:59:12.231Z",
+      "currentStartedAt": "2026-12-04T05:04:04.550Z"
+    },
+    "timestamp": "2026-12-04T05:04:04.799Z",
+    "createdAt": "2026-12-04T05:04:04.799Z"
+  },
+  {
+    "id": 1796360352962,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T04:48:25.601Z",
+      "currentStartedAt": "2026-12-04T04:59:12.231Z"
+    },
+    "timestamp": "2026-12-04T04:59:12.487Z",
+    "createdAt": "2026-12-04T04:59:12.487Z"
+  },
+  {
+    "id": 1796359706428,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T04:05:14.407Z",
+      "currentStartedAt": "2026-12-04T04:48:25.601Z"
+    },
+    "timestamp": "2026-12-04T04:48:25.835Z",
+    "createdAt": "2026-12-04T04:48:25.835Z"
+  },
+  {
+    "id": 1796357115178,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T03:45:50.415Z",
+      "currentStartedAt": "2026-12-04T04:05:14.407Z"
+    },
+    "timestamp": "2026-12-04T04:05:14.657Z",
+    "createdAt": "2026-12-04T04:05:14.657Z"
+  },
+  {
+    "id": 1796355951081,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T03:44:44.232Z",
+      "currentStartedAt": "2026-12-04T03:45:50.415Z"
+    },
+    "timestamp": "2026-12-04T03:45:50.673Z",
+    "createdAt": "2026-12-04T03:45:50.673Z"
+  },
+  {
+    "id": 1796355884832,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T03:44:31.227Z",
+      "currentStartedAt": "2026-12-04T03:44:44.232Z"
+    },
+    "timestamp": "2026-12-04T03:44:44.503Z",
+    "createdAt": "2026-12-04T03:44:44.503Z"
+  },
+  {
+    "id": 1796355872578,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-04T03:42:43.214Z",
+      "currentStartedAt": "2026-12-04T03:44:31.227Z"
+    },
+    "timestamp": "2026-12-04T03:44:31.697Z",
+    "createdAt": "2026-12-04T03:44:31.697Z"
+  },
+  {
+    "id": 1796355764472,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-03T03:21:46.262Z",
+      "currentStartedAt": "2026-12-04T03:42:43.214Z"
+    },
+    "timestamp": "2026-12-04T03:42:44.362Z",
+    "createdAt": "2026-12-04T03:42:44.362Z"
+  },
+  {
     "id": 1796268432767,
     "userId": null,
     "type": "success",

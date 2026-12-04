@@ -801,7 +801,12 @@ function SourceSettingsModal({
                   type="text"
                   value={rtmpUrl}
                   onChange={(event) => setRtmpUrl(event.target.value)}
-                  placeholder="rtmp://localhost:1935/live/stream"
+                  placeholder={
+                    import.meta.env.VITE_RTMP_SERVER_URL ||
+                    (import.meta.env.DEV
+                      ? "rtmp://localhost:1935/live/<stream-key>"
+                      : `rtmp://${import.meta.env.VITE_RTMP_PUBLIC_HOST || window.location.hostname}:1935/live/<stream-key>`)
+                  }
                   className="w-full rounded-lg border border-white/10 bg-[#1c1c27] px-3 py-2.5 text-sm text-white outline-none placeholder:text-slate-600 focus:border-violet-500/50"
                 />
               </div>

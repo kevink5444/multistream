@@ -230,15 +230,29 @@ const getCurrentUser = (req, res) => {
     },
   });
 };
+
 /* =========================================================
    UPDATE PROFILE
    ========================================================= */
 
 const updateProfile = async (req, res) => {
   try {
-    const { name } = req.body;
+    const {
+      name,
+      currentPassword,
+      newPassword,
+      confirmPassword,
+    } = req.body;
 
-    // VALIDATION
+    const userId = req.session.user?.id;
+
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized.",
+      });
+    }
+
     if (
       typeof name !== "string" ||
       !name.trim()
@@ -265,27 +279,61 @@ const updateProfile = async (req, res) => {
       });
     }
 
-    // GET AUTHENTICATED USER ID
-    const userId = req.session.user?.id;
+    const passwordChangeRequested =
+      currentPassword !== undefined ||
+      newPassword !== undefined ||
+      confirmPassword !== undefined;
 
-    if (!userId) {
-      return res.status(401).json({
-        success: false,
-        message: "Unauthorized.",
+    if (passwordChangeRequested) {
+      if (
+        typeof currentPassword !== "string" ||
+        !currentPassword ||
+        typeof newPassword !== "string" ||
+        !newPassword ||
+        typeof confirmPassword !== "string" ||
+        !confirmPassword
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "All password fields are required.",
+        });
+      }
+
+      if (newPassword.length < 8) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "New password must be at least 8 characters.",
+        });
+      }
+
+      if (newPassword !== confirmPassword) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "New password and confirmation do not match.",
+        });
+      }
+    }
+
+    // Verify and update password first.
+    if (passwordChangeRequested) {
+      await authService.updatePassword({
+        id: userId,
+        currentPassword,
+        newPassword,
       });
     }
 
-    // UPDATE USER IN JSON STORAGE
+    // Update profile name.
     const updatedUser =
       authService.updateUserProfile({
         id: userId,
         name: trimmedName,
       });
 
-    // UPDATE CURRENT SESSION
     req.session.user = updatedUser;
 
-    // SAVE SESSION
     req.session.save((error) => {
       if (error) {
         console.error(
@@ -295,13 +343,16 @@ const updateProfile = async (req, res) => {
 
         return res.status(500).json({
           success: false,
-          message: "Failed to update session.",
+          message:
+            "Profile updated, but session could not be saved.",
         });
       }
 
       return res.status(200).json({
         success: true,
-        message: "Profile updated successfully.",
+        message: passwordChangeRequested
+          ? "Profile and password updated successfully."
+          : "Profile updated successfully.",
         data: {
           user: updatedUser,
         },
@@ -316,6 +367,7 @@ const updateProfile = async (req, res) => {
     });
   }
 };
+
 
 /* =========================================================
    LOGOUT
@@ -332,10 +384,11 @@ const logout = (req, res) => {
       });
     }
 
-    res.clearCookie("connect.sid", {
+    res.clearCookie("multistream.sid", {
       httpOnly: true,
-      secure: false,
+      secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
+      path: "/",
     });
 
     return res.status(200).json({

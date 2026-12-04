@@ -95,29 +95,6 @@ const platformConfig = {
 };
 
 /* =====================================================
-   PROTOCOL CONFIGURATION
-===================================================== */
-
-const protocols = [
-  {
-    id: "RTMP",
-    description: "Standard RTMP connection",
-  },
-  {
-    id: "RTMPS",
-    description: "Encrypted RTMP connection",
-  },
-  {
-    id: "SRT",
-    description: "Secure Reliable Transport",
-  },
-  {
-    id: "WHIP",
-    description: "WebRTC HTTP Ingestion Protocol",
-  },
-];
-
-/* =====================================================
    DATA MAPPING
    BACKEND DATA -> FRONTEND DATA
 ===================================================== */
@@ -1404,11 +1381,20 @@ function FacebookLiveModal({
 
   /* ENCODER CONFIGURATION */
 
-  const [protocol, setProtocol] = useState("RTMP");
+  const [encoderUrl, setEncoderUrl] = useState(() => {
+    const configuredUrl = import.meta.env.VITE_RTMP_SERVER_URL?.trim();
 
-  const [encoderUrl, setEncoderUrl] = useState(
-    "rtmp://localhost:1935/live"
-  );
+    if (configuredUrl) {
+      return configuredUrl.replace(/\/$/, "");
+    }
+
+    // Local development uses loopback; production follows the website hostname.
+    const ingestHost = import.meta.env.DEV
+      ? "localhost"
+      : (import.meta.env.VITE_RTMP_PUBLIC_HOST || window.location.hostname);
+
+    return `rtmp://${ingestHost}:1935/live`;
+  });
 
   const [showEncoderKey, setShowEncoderKey] = useState(false);
 
@@ -1550,16 +1536,9 @@ const checkChannelCreationPermission = async () => {
 
   const fetchYouTubeConnectionStatus = async () => {
     try {
-      const response = await fetch(
-  "http://localhost:5000/api/oauth/status",
-  {
-    credentials: "include",
-  }
+      const result = await api.getYouTubeStatus();
 
-);
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
+      if (!result.success) {
         throw new Error(result.message || "Failed to check YouTube connection.");
       }
 
@@ -1578,7 +1557,7 @@ const connectYouTube = () => {
   setError("");
 
   const oauthTab = window.open(
-    "http://localhost:5173/oauth/youtube/connecting",
+    `${window.location.origin}/oauth/youtube/connecting`,
     "_blank"
   );
 
@@ -1602,16 +1581,9 @@ const connectYouTube = () => {
       setYoutubeActionLoading(true);
       setError("");
 
-     const response = await fetch(
-  "http://localhost:5000/api/oauth/youtube",
-  {
-    method: "DELETE",
-    credentials: "include",
-  }
-);
-      const result = await response.json();
+      const result = await api.disconnectYouTube();
 
-      if (!response.ok || !result.success) {
+      if (!result.success) {
         throw new Error(result.message || "Failed to disconnect YouTube.");
       }
 
@@ -1794,22 +1766,10 @@ const connectYouTube = () => {
     setSuccessLink("");
 
     // Request ke backend untuk membuat YouTube Live
-    const response = await fetch(
-      "http://localhost:5000/api/youtube/live/configuration",
-      {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(configuration),
-      }
-    );
-
-    const result = await response.json();
+    const result = await api.createYouTubeLive(configuration);
 
     // Periksa apakah request berhasil
-    if (!response.ok || !result.success) {
+    if (!result.success) {
       throw new Error(
         result.message || "Failed to create YouTube Live configuration."
       );
@@ -2697,35 +2657,20 @@ const connectYouTube = () => {
 
             </div>
 
-            {/* PROTOCOL TABS */}
+            {/* RTMP PROTOCOL */}
 
-            <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
-
-              {protocols.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => setProtocol(item.id)}
-                  className={`rounded-lg border px-4 py-3 text-sm font-medium transition ${
-                    protocol === item.id
-                      ? "border-indigo-500/40 bg-indigo-500/10 text-indigo-400"
-                      : "border-white/10 bg-white/[0.02] text-zinc-400 hover:bg-white/5 hover:text-white"
-                  }`}
-                >
-                  {item.id}
-                </button>
-              ))}
-
+            <div className="mt-6">
+              <div
+                className="flex w-full items-center justify-center rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-4 py-3 text-sm font-medium text-indigo-400"
+                aria-label="Selected encoder protocol: RTMP"
+                aria-current="true"
+              >
+                RTMP
+              </div>
+              <p className="mt-3 text-xs text-zinc-500">
+                Standard RTMP connection
+              </p>
             </div>
-
-            {/* PROTOCOL DESCRIPTION */}
-
-            <p className="mt-3 text-xs text-zinc-500">
-              {
-                protocols.find(
-                  (item) => item.id === protocol
-                )?.description
-              }
-            </p>
 
             {/* RTMP SOURCE SELECTOR */}
 
