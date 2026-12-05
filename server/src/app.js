@@ -37,11 +37,15 @@ if (isProduction && !process.env.SESSION_SECRET) {
 }
 
 const frontendUrl = (
-  process.env.FRONTEND_URL || "http://localhost:5173"
+  process.env.FRONTEND_URL ||
+  process.env.APP_URL ||
+  "https://multistreams.id"
 ).replace(/\/$/, "");
 
 const allowedOrigins = [
   frontendUrl,
+  "https://multistreams.id",
+  "https://www.multistreams.id",
   "http://localhost:5173",
   "http://127.0.0.1:5173",
 ];

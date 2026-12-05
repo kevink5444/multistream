@@ -2,7 +2,7 @@
    YOUTUBE LIVE CONTROLLER
    ========================================================= */
 
-const youtubeLiveService = require("../services/youtubeliveservice");
+const youtubeLiveService = require("../services/youtubeLiveService");
 const destinationService = require("../services/destinationService");
 
 /* =========================================================
@@ -11,10 +11,22 @@ const destinationService = require("../services/destinationService");
 
 const verifyConnection = async (req, res) => {
     try {
-        const result =
-            await youtubeLiveService.verifyYouTubeConnection();
+        // Ambil ID pengguna dari session login
+        const userId = req.session.user?.id;
 
-        res.status(200).json({
+        // Pastikan pengguna sudah login
+        if (!userId) {
+            return res.status(401).json({
+                success: false,
+                message: "Unauthorized. Please sign in first.",
+            });
+        }
+
+        // Verifikasi koneksi YouTube berdasarkan pengguna
+        const result =
+            await youtubeLiveService.verifyYouTubeConnection(userId);
+
+        return res.status(200).json({
             success: true,
             message: "YouTube connection verified successfully.",
             data: result,
@@ -26,7 +38,7 @@ const verifyConnection = async (req, res) => {
             error.message
         );
 
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             message: "Failed to verify YouTube connection.",
         });
@@ -46,7 +58,16 @@ const createLiveConfiguration = async (req, res) => {
             resolution,
             fps,
         } = req.body;
+        // Ambil ID pengguna dari session
+        const userId = req.session.user?.id;
 
+        // Pastikan pengguna sudah login
+        if (!userId) {
+            return res.status(401).json({
+                success: false,
+                message: "Unauthorized. Please sign in first.",
+            });
+        }
         /* VALIDATION */
 
         if (!title || !title.trim()) {
@@ -107,13 +128,14 @@ const createLiveConfiguration = async (req, res) => {
         /* CREATE YOUTUBE LIVE */
 
         const configuration =
-            await youtubeLiveService.createYouTubeLiveConfiguration({
-                title: title.trim(),
-                description: description || "",
-                privacyStatus: selectedPrivacy,
-                resolution: selectedResolution,
-                frameRate: selectedFps,
-            });
+        await youtubeLiveService.createYouTubeLiveConfiguration({
+        userId,
+        title: title.trim(),
+        description: description || "",
+        privacyStatus: selectedPrivacy,
+        resolution: selectedResolution,
+        frameRate: selectedFps,
+    });
 
         /* VALIDATE CONFIGURATION */
 

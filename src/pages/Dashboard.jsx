@@ -451,7 +451,7 @@ function Dashboard() {
 
               return (
                 <div
-                  key={forwarder.destinationId}
+                  key={`${forwarder.streamId || "stream"}_${forwarder.destinationId || forwarder.platform || "destination"}`}
                   className="flex flex-col gap-3 rounded-xl border border-white/[0.05] bg-white/[0.02] p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
 

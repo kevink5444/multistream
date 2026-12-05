@@ -3,9 +3,11 @@
    MULTISTREAM API SERVICE
    ========================================================= */
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ??
-  (import.meta.env.DEV ? "http://localhost:5000" : "");
+// Development may use the local backend. Production always uses the
+// current website origin (https://multistreams.id) through the Nginx proxy.
+const API_BASE_URL = import.meta.env.DEV
+  ? (import.meta.env.VITE_API_BASE_URL || "http://localhost:5000")
+  : "";
 
 /* =========================================================
    API REQUEST HELPER

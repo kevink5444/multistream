@@ -6,7 +6,7 @@ function YouTubeOAuthConnecting() {
   useEffect(() => {
     const timer = setTimeout(() => {
       window.location.replace(
-        "http://localhost:5000/api/oauth/youtube"
+        "/api/oauth/youtube"
       );
     }, 1200);
 
@@ -47,7 +47,7 @@ function YouTubeOAuthConnecting() {
           </p>
 
           <p className="mt-1 text-sm text-gray-300">
-            localhost:5173/oauth/youtube/connecting
+            multistreams.id/oauth/youtube/connecting
           </p>
         </div>
       </div>

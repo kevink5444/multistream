@@ -522,23 +522,84 @@ function launchForwarder(
             /error opening output|i\/o error|connection refused|connection reset|broken pipe|timed out|timeout|failed to update header|could not write header|unable to connect|authentication failed|server error|error writing trailer|av_interleaved_write_frame.*error|failed to connect|invalid argument.*output|network is unreachable|host is unreachable/i
                 .test(line);
 
-        if (isOutputError) {
-            hasOutputError = true;
+        
+if (isOutputError) {
+    // Cegah satu error memicu beberapa proses terminasi.
+    if (hasOutputError) {
+        return;
+    }
 
-            const currentStatus =
-                forwarderStatuses.get(streamId)?.status;
+    hasOutputError = true;
 
-            if (
-                currentStatus === "connecting" ||
-                currentStatus === "connected"
-            ) {
-                updateStatus(streamId, currentStatus, {
-                    lastError: safeMessage,
-                });
-            }
+    const currentStatus =
+        forwarderStatuses.get(streamId)?.status;
 
-            return;
+    if (
+        currentStatus !== "stopping" &&
+        currentStatus !== "stopped"
+    ) {
+        // Ubah status agar tidak tetap connected saat output gagal.
+        updateStatus(streamId, "reconnecting", {
+            lastError: safeMessage,
+            connectedAt: null,
+        });
+
+        console.warn(
+            `[Forwarder] Output failure detected; restarting FFmpeg: ${streamId}`
+        );
+
+        try {
+            // Hentikan FFmpeg agar event close dapat memproses retry.
+            ffmpeg.kill("SIGTERM");
+
+            clearStopTimer(streamId);
+
+            const timer = setTimeout(() => {
+                const currentProcess =
+                    activeForwarders.get(streamId);
+
+                if (
+                    currentProcess === ffmpeg &&
+                    !closeHandled
+                ) {
+                    console.warn(
+                        `[Forwarder] Force terminating failed output process: ${streamId}`
+                    );
+
+                    try {
+                        ffmpeg.kill("SIGKILL");
+                    } catch (error) {
+                        const forceStopError =
+                            sanitizeLog(error.message, secrets);
+
+                        console.error(
+                            `[Forwarder] Force termination error (${streamId}): ${forceStopError}`
+                        );
+                    }
+                }
+
+                stopTimers.delete(streamId);
+            }, STOP_TIMEOUT_MS);
+
+            stopTimers.set(streamId, timer);
+
+        } catch (error) {
+            const terminationError =
+                sanitizeLog(error.message, secrets);
+
+            updateStatus(streamId, "failed", {
+                lastError:
+                    `${safeMessage} | Termination error: ${terminationError}`,
+            });
+
+            console.error(
+                `[Forwarder] Could not terminate failed process (${streamId}): ${terminationError}`
+            );
         }
+    }
+
+    return;
+}
 
         /* ================================================
            CONNECTION INFORMATION

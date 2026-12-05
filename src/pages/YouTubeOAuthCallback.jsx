@@ -9,7 +9,7 @@ import {
 
 import { FaYoutube } from "react-icons/fa";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "";
 
 function YouTubeOAuthCallback() {
   const navigate = useNavigate();
@@ -48,7 +48,7 @@ function YouTubeOAuthCallback() {
                 {
                   type: "YOUTUBE_OAUTH_SUCCESS",
                 },
-                "http://localhost:5173"
+                window.location.origin
               );
             }
 

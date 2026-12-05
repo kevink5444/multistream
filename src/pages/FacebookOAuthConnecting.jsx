@@ -6,7 +6,7 @@ function FacebookOAuthConnecting() {
   useEffect(() => {
     const timer = setTimeout(() => {
       window.location.replace(
-        "http://localhost:5000/api/oauth/facebook/connect"
+        "/api/oauth/facebook/connect"
       );
     }, 1200);
 
@@ -47,7 +47,7 @@ function FacebookOAuthConnecting() {
           </p>
 
           <p className="mt-1 text-sm text-gray-300">
-            localhost:5173/oauth/facebook/connecting
+            multistreams.id/oauth/facebook/connecting
           </p>
         </div>
       </div>
