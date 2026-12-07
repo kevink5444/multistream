@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import multistreamLogo from "../assets/multistreams-logo.webp";
+import { useLanguage } from "../contexts/LanguageContext";
 
 /* =========================================================
    NAVIGATION ITEMS
@@ -22,34 +23,34 @@ import multistreamLogo from "../assets/multistreams-logo.webp";
 
 const navigationItems = [
   {
-    title: "Overview",
+    title: "Overview", translationKey: "overview",
     items: [
-      { name: "Dashboard", icon: LayoutDashboard, id: "dashboard" },
-      { name: "Sources", icon: Video, id: "sources" },
-      { name: "Destinations", icon: Radio, id: "destinations" },
+      { name: "Dashboard", translationKey: "dashboard", icon: LayoutDashboard, id: "dashboard" },
+      { name: "Sources", translationKey: "sources", icon: Video, id: "sources" },
+      { name: "Destinations", translationKey: "destinations", icon: Radio, id: "destinations" },
     ],
   },
   {
-    title: "Monitoring",
+    title: "Monitoring", translationKey: "monitoring",
     items: [
-      { name: "Analytics", icon: BarChart3, id: "analytics" },
-      { name: "Activity Logs", icon: Terminal, id: "logs" },
+      { name: "Analytics", translationKey: "analytics", icon: BarChart3, id: "analytics" },
+      { name: "Activity Logs", translationKey: "activityLogs", icon: Terminal, id: "logs" },
     ],
   },
   {
-    title: "System",
+    title: "System", translationKey: "system",
     items: [
-      { name: "Channel Limit Request", icon: Layers3, id: "channel-limit-request" },
-      { name: "Settings", icon: Settings, id: "settings" },
-      { name: "Help Center", icon: CircleHelp, id: "help" },
+      { name: "Channel Limit Request", translationKey: "channelLimitRequest", icon: Layers3, id: "channel-limit-request" },
+      { name: "Settings", translationKey: "settings", icon: Settings, id: "settings" },
+      { name: "Help Center", translationKey: "helpCenter", icon: CircleHelp, id: "help" },
     ],
   },
   {
-    title: "Administration",
+    title: "Administration", translationKey: "administration",
     adminOnly: true,
     items: [
       {
-        name: "Channel Limit Requests",
+        name: "Channel Limit Requests", translationKey: "channelLimitRequests",
         icon: ClipboardCheck,
         id: "admin-channel-limit-requests",
       },
@@ -70,6 +71,7 @@ function Sidebar({
   mobileOpen = false,
   onCloseMobile,
 }) {
+  const { t } = useLanguage();
   const isAdmin = user?.role === "admin";
 
   const visibleNavigationItems = navigationItems.filter((section) => {
@@ -89,7 +91,7 @@ function Sidebar({
           type="button"
           className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
           onClick={onCloseMobile}
-          aria-label="Close sidebar"
+          aria-label={t("closeSidebar")}
         />
       )}
 
@@ -135,7 +137,7 @@ function Sidebar({
                   Multistreams.id
                 </h1>
                 <p className="text-[11px] text-gray-500">
-                  Stream on multiple platforms
+                  {t("streamOnMultiplePlatforms")}
                 </p>
               </div>
             )}
@@ -145,7 +147,7 @@ function Sidebar({
             type="button"
             onClick={onCloseMobile}
             className="ml-2 rounded-lg p-2 text-gray-400 transition hover:bg-white/5 hover:text-white lg:hidden"
-            aria-label="Close sidebar"
+            aria-label={t("closeSidebar")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -154,10 +156,10 @@ function Sidebar({
         {/* NAVIGATION */}
         <div className="flex-1 overflow-y-auto px-3 py-5">
           {visibleNavigationItems.map((section) => (
-            <div key={section.title} className="mb-7">
+            <div key={t(section.translationKey)} className="mb-7">
               {!isCollapsed && (
                 <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-gray-500">
-                  {section.title}
+                  {t(section.translationKey)}
                 </p>
               )}
 
@@ -202,7 +204,7 @@ function Sidebar({
 
                       {!isCollapsed && (
                         <span className="flex-1 text-left font-medium">
-                          {item.name}
+                          {t(item.translationKey)}
                         </span>
                       )}
                     </button>
@@ -229,9 +231,9 @@ function Sidebar({
 
             {!isCollapsed && (
               <div className="min-w-0">
-                <p className="text-xs font-medium text-white">System Status</p>
+                <p className="text-xs font-medium text-white">{t("systemStatus")}</p>
                 <p className="mt-0.5 text-[10px] text-emerald-400">
-                  All systems operational
+                  {t("allSystemsOperational")}
                 </p>
               </div>
             )}
@@ -259,7 +261,7 @@ function Sidebar({
             )}
 
             {!isCollapsed && (
-              <span className="text-xs font-medium">Collapse Sidebar</span>
+              <span className="text-xs font-medium">{t("collapseSidebar")}</span>
             )}
           </button>
         </div>

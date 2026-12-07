@@ -1,0 +1,145 @@
+import { createContext, useContext, useMemo, useState } from "react";
+
+const translations = {
+  en: {
+    language: "Language", openSidebar: "Open sidebar", critical: "CRITICAL", degraded: "DEGRADED", qualityGood: "GOOD",
+    overview: "Overview", dashboard: "Dashboard", sources: "Sources",
+    destinations: "Destinations", monitoring: "Monitoring", analytics: "Analytics",
+    activityLogs: "Activity Logs", system: "System", channelLimitRequest: "Channel Limit Request",
+    settings: "Settings", helpCenter: "Help Center", administration: "Administration",
+    channelLimitRequests: "Channel Limit Requests", streamOnMultiplePlatforms: "Stream on multiple platforms",
+    systemStatus: "System Status", allSystemsOperational: "All systems operational",
+    collapseSidebar: "Collapse Sidebar", closeSidebar: "Close sidebar",
+    searchAnything: "Search anything...", clearSearch: "Clear search",
+    systemOnline: "System Online", systemOffline: "System Offline",
+    notifications: "Notifications", unreadNotifications: "unread notifications", close: "Close",
+    noNotifications: "No notifications", allCaughtUp: "You're all caught up.",
+    markAllAsRead: "Mark all as read", user: "User", administrator: "Administrator",
+    myProfile: "My Profile", signOut: "Sign Out", logoutFailed: "Logout failed. Please try again.",
+    monitorPerformance: "Monitor your streaming performance.",
+    streamSources: "Stream Sources", manageIncomingSources: "Manage your incoming stream sources.",
+    managePlatforms: "Manage your streaming platforms.", analyzePerformance: "Analyze your streaming performance.",
+    systemLogs: "System Logs", monitorEvents: "Monitor system events and logs.",
+    configureApp: "Configure your MultiStream application.", getHelp: "Get help using MultiStream.",
+    manageAccount: "Manage your account information.", requestCapacity: "Request additional streaming channel capacity.",
+    reviewRequests: "Review and manage channel limit requests.",
+    totalConfigured: "Total configured destinations", enabled: "enabled", configuredDestinations: "Configured destinations",
+    connected: "Connected", ffmpegActive: "FFmpeg output processing active",
+    forwardingNotVerified: "Forwarding active; platform Live is not verified",
+    reconnecting: "Reconnecting", awaitingRetry: "Destinations awaiting retry",
+    retryScheduled: "Automatic retry scheduled", noReconnecting: "No reconnecting",
+    automaticReconnection: "Automatic reconnection", failed: "Failed",
+    failedDescription: "Forwarders that exhausted retries or stopped unexpectedly",
+    requiresAttention: "Requires attention", noFailed: "No failed forwarders",
+    forwardingStatus: "Destination forwarding status", overviewBadge: "OVERVIEW",
+    dashboardDescription: "Monitor your streaming destinations and system status.",
+    forwarderMonitoring: "Forwarder Monitoring", forwarderDescription: "Real-time FFmpeg forwarding process status",
+    loadingForwarder: "Loading forwarder status...", unableForwarder: "Unable to retrieve forwarder status",
+    noActiveForwarders: "No active forwarders", startObs: "Start streaming from OBS to activate destinations.",
+    connectedStatus: "CONNECTED", reconnectingStatus: "RECONNECTING", connectingStatus: "CONNECTING",
+    stoppingStatus: "STOPPING", failedStatus: "FAILED", stoppedStatus: "STOPPED", startingStatus: "STARTING",
+    unknown: "UNKNOWN", nextAttempt: "Next attempt:", outputBitrate: "Output bitrate", uptime: "Uptime",
+    frames: "Frames", outputSize: "Output size", ffmpegSpeed: "FFmpeg speed", streamQuality: "Stream quality",
+    noQualityIssues: "No quality issues detected", recentlyStopped: "Recently stopped",
+    showingRecords: "Showing up to", records: "records", refreshEvery: "Automatic refresh every 3 seconds",
+    processMonitoring: "Process monitoring", qualityAlerts: "Quality Alerts & Incident History",
+    qualitySubtitle: "Output quality changes and recovery for each destination",
+    recentEvents: "recent events", noIncidents: "No quality incidents recorded",
+    qualityAlertInfo: "Alerts appear when destination quality changes from normal conditions.",
+    recovered: "RECOVERED", alert: "ALERT", timeUnavailable: "Time unavailable",
+    incidentHistoryInfo: "Incident history is stored in the backend and remains available after restart. Intentionally stopping OBS does not generate a quality incident alert.",
+    streamingArchitecture: "Streaming Architecture", singleMulti: "Single input · Multi-output",
+    networkConnection: "Network Connection", connectionMonitored: "Connection status monitored",
+    systemHealth: "System Health", checkingBackend: "Checking backend connection...",
+    backendConnected: "Backend connected successfully", backendUnavailable: "Backend connection unavailable",
+    checkingAuth: "Checking authentication...", creatingYoutube: "Creating YouTube Live",
+    youtubeWait: "Please wait while your Live Control Room is being prepared.",
+    creatingFacebook: "Creating Facebook Live", facebookWait: "Please wait while your Facebook Live Producer is being prepared."
+  },
+  id: {
+    language: "Bahasa", openSidebar: "Buka sidebar", critical: "KRITIS", degraded: "MENURUN", qualityGood: "BAIK", overview: "Ringkasan", dashboard: "Dasbor", sources: "Sumber",
+    destinations: "Tujuan Streaming", monitoring: "Pemantauan", analytics: "Analitik",
+    activityLogs: "Log Aktivitas", system: "Sistem", channelLimitRequest: "Permintaan Batas Kanal",
+    settings: "Pengaturan", helpCenter: "Pusat Bantuan", administration: "Administrasi",
+    channelLimitRequests: "Permintaan Batas Kanal", streamOnMultiplePlatforms: "Streaming ke berbagai platform",
+    systemStatus: "Status Sistem", allSystemsOperational: "Semua sistem beroperasi normal",
+    collapseSidebar: "Ciutkan Sidebar", closeSidebar: "Tutup sidebar",
+    searchAnything: "Cari apa saja...", clearSearch: "Hapus pencarian",
+    systemOnline: "Sistem Online", systemOffline: "Sistem Offline",
+    notifications: "Notifikasi", unreadNotifications: "notifikasi belum dibaca", close: "Tutup",
+    noNotifications: "Tidak ada notifikasi", allCaughtUp: "Semua notifikasi sudah diperiksa.",
+    markAllAsRead: "Tandai semua telah dibaca", user: "Pengguna", administrator: "Administrator",
+    myProfile: "Profil Saya", signOut: "Keluar", logoutFailed: "Gagal keluar. Silakan coba lagi.",
+    monitorPerformance: "Pantau performa streaming Anda.",
+    streamSources: "Sumber Streaming", manageIncomingSources: "Kelola sumber streaming yang masuk.",
+    managePlatforms: "Kelola platform streaming Anda.", analyzePerformance: "Analisis performa streaming Anda.",
+    systemLogs: "Log Sistem", monitorEvents: "Pantau aktivitas dan log sistem.",
+    configureApp: "Atur preferensi aplikasi MultiStream.", getHelp: "Dapatkan bantuan menggunakan MultiStream.",
+    manageAccount: "Kelola informasi akun Anda.", requestCapacity: "Ajukan penambahan kapasitas kanal streaming.",
+    reviewRequests: "Tinjau dan kelola permintaan batas kanal.",
+    totalConfigured: "Total tujuan streaming yang dikonfigurasi", enabled: "aktif", configuredDestinations: "Tujuan streaming terkonfigurasi",
+    connected: "Terhubung", ffmpegActive: "Proses output FFmpeg aktif",
+    forwardingNotVerified: "Penerusan aktif; status Live platform belum terverifikasi",
+    reconnecting: "Menghubungkan ulang", awaitingRetry: "Tujuan menunggu percobaan ulang",
+    retryScheduled: "Percobaan ulang otomatis dijadwalkan", noReconnecting: "Tidak ada koneksi ulang",
+    automaticReconnection: "Koneksi ulang otomatis", failed: "Gagal",
+    failedDescription: "Forwarder kehabisan percobaan ulang atau berhenti tiba-tiba",
+    requiresAttention: "Memerlukan perhatian", noFailed: "Tidak ada forwarder yang gagal",
+    forwardingStatus: "Status penerusan tujuan", overviewBadge: "RINGKASAN",
+    dashboardDescription: "Pantau tujuan streaming dan status sistem Anda.",
+    forwarderMonitoring: "Pemantauan Forwarder", forwarderDescription: "Status proses penerusan FFmpeg secara real-time",
+    loadingForwarder: "Memuat status forwarder...", unableForwarder: "Tidak dapat mengambil status forwarder",
+    noActiveForwarders: "Tidak ada forwarder aktif", startObs: "Mulai streaming dari OBS untuk mengaktifkan tujuan.",
+    connectedStatus: "TERHUBUNG", reconnectingStatus: "MENGHUBUNGKAN ULANG", connectingStatus: "MENGHUBUNGKAN",
+    stoppingStatus: "MENGHENTIKAN", failedStatus: "GAGAL", stoppedStatus: "BERHENTI", startingStatus: "MEMULAI",
+    unknown: "TIDAK DIKETAHUI", nextAttempt: "Percobaan berikutnya:", outputBitrate: "Bitrate output", uptime: "Durasi aktif",
+    frames: "Frame", outputSize: "Ukuran output", ffmpegSpeed: "Kecepatan FFmpeg", streamQuality: "Kualitas streaming",
+    noQualityIssues: "Tidak ditemukan masalah kualitas", recentlyStopped: "Baru saja dihentikan",
+    showingRecords: "Menampilkan hingga", records: "catatan", refreshEvery: "Pembaruan otomatis setiap 3 detik",
+    processMonitoring: "Pemantauan proses", qualityAlerts: "Peringatan Kualitas & Riwayat Insiden",
+    qualitySubtitle: "Perubahan kualitas output dan pemulihan setiap tujuan streaming",
+    recentEvents: "kejadian terbaru", noIncidents: "Belum ada insiden kualitas",
+    qualityAlertInfo: "Peringatan muncul ketika kualitas tujuan streaming berubah dari kondisi normal.",
+    recovered: "PULIH", alert: "PERINGATAN", timeUnavailable: "Waktu tidak tersedia",
+    incidentHistoryInfo: "Riwayat insiden tersimpan di backend dan tetap tersedia setelah server dimulai ulang. Menghentikan OBS secara sengaja tidak menghasilkan peringatan gangguan kualitas.",
+    streamingArchitecture: "Arsitektur Streaming", singleMulti: "Satu input · Banyak output",
+    networkConnection: "Koneksi Jaringan", connectionMonitored: "Status koneksi dipantau",
+    systemHealth: "Kesehatan Sistem", checkingBackend: "Memeriksa koneksi backend...",
+    backendConnected: "Backend berhasil terhubung", backendUnavailable: "Koneksi backend tidak tersedia",
+    checkingAuth: "Memeriksa autentikasi...", creatingYoutube: "Membuat YouTube Live",
+    youtubeWait: "Harap tunggu, Live Control Room sedang disiapkan.",
+    creatingFacebook: "Membuat Facebook Live", facebookWait: "Harap tunggu, Facebook Live Producer sedang disiapkan."
+  }
+};
+
+const LanguageContext = createContext(null);
+
+export function LanguageProvider({ children }) {
+  const [language, setLanguageState] = useState(() => {
+    const saved = typeof window !== "undefined"
+      ? window.localStorage.getItem("multistream-language")
+      : null;
+    return saved === "id" ? "id" : "en";
+  });
+
+  const setLanguage = (nextLanguage) => {
+    const normalized = nextLanguage === "id" ? "id" : "en";
+    setLanguageState(normalized);
+    window.localStorage.setItem("multistream-language", normalized);
+    document.documentElement.lang = normalized;
+  };
+
+  const value = useMemo(() => ({
+    language,
+    setLanguage,
+    t: (key) => translations[language]?.[key] ?? translations.en[key] ?? key,
+  }), [language]);
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+}
+
+export function useLanguage() {
+  const context = useContext(LanguageContext);
+  if (!context) throw new Error("useLanguage must be used within LanguageProvider");
+  return context;
+}

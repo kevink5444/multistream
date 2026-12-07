@@ -7,7 +7,10 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-
+import {
+  LanguageProvider,
+  useLanguage,
+} from "./contexts/LanguageContext";
 import DashboardLayout from "./layouts/DashboardLayout";
 import YouTubeOAuthCallback from "./pages/YouTubeOAuthCallback";
 import FacebookOAuthCallback from "./pages/FacebookOAuthCallback";
@@ -50,13 +53,14 @@ function applyTheme(theme) {
 // =====================================
 
 function LoadingPage() {
+  const { t } = useLanguage();
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#090B10] text-white">
       <div className="text-center">
         <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-violet-500 border-t-transparent" />
 
         <p className="text-sm text-gray-400">
-          Checking authentication...
+          {t("checkingAuth")}
         </p>
       </div>
     </div>
@@ -68,17 +72,18 @@ function LoadingPage() {
 // =====================================
 
 function YouTubeLiveLoading() {
+  const { t } = useLanguage();
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#090B10] text-white">
       <div className="text-center">
         <div className="mx-auto mb-5 h-10 w-10 animate-spin rounded-full border-2 border-violet-500 border-t-transparent" />
 
         <h1 className="text-xl font-semibold">
-          Creating YouTube Live
+          {t("creatingYoutube")}
         </h1>
 
         <p className="mt-2 text-sm text-gray-400">
-          Please wait while your Live Control Room is being prepared.
+          {t("youtubeWait")}
         </p>
       </div>
     </div>
@@ -90,17 +95,18 @@ function YouTubeLiveLoading() {
 // =====================================
 
 function FacebookLiveLoading() {
+  const { t } = useLanguage();
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#090B10] text-white">
       <div className="text-center">
         <div className="mx-auto mb-5 h-10 w-10 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
 
         <h1 className="text-xl font-semibold">
-          Creating Facebook Live
+          {t("creatingFacebook")}
         </h1>
 
         <p className="mt-2 text-sm text-gray-400">
-          Please wait while your Facebook Live Producer is being prepared.
+          {t("facebookWait")}
         </p>
       </div>
     </div>
@@ -496,9 +502,11 @@ function handleProfileUpdated(updatedUser) {
 
 function App() {
   return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
+    <LanguageProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </LanguageProvider>
   );
 }
 

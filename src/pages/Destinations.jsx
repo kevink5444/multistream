@@ -1420,18 +1420,20 @@ function FacebookLiveModal({
     // Local development uses loopback; production follows the website hostname.
     const ingestHost = import.meta.env.DEV
       ? "localhost"
-      : (import.meta.env.VITE_RTMP_PUBLIC_HOST || window.location.hostname);
+      : "rtmp.multistreams.id";
 
     return `rtmp://${ingestHost}:1935/live`;
   });
 
   const [showEncoderKey, setShowEncoderKey] = useState(false);
+  const [accountEncoderKey, setAccountEncoderKey] = useState("");
+  const [resettingEncoderKey, setResettingEncoderKey] = useState(false);
 
   const selectedRtmpSource = rtmpSources.find(
     (source) => String(source.id) === String(selectedRtmpSourceId)
   ) || null;
 
-  const encoderKey = selectedRtmpSource?.settings?.inputStreamKey || "";
+  const encoderKey = accountEncoderKey || selectedRtmpSource?.settings?.inputStreamKey || "";
 
   const [copied, setCopied] = useState("");
   /* =====================================================
@@ -1477,6 +1479,9 @@ const fetchChannelLimitUsage = async () => {
       setRtmpSourcesLoading(true);
       setRtmpSourcesError("");
       const response = await api.getSources();
+      const keyResponse = await api.getAccountStreamKey();
+      setAccountEncoderKey(keyResponse?.data?.streamKey || "");
+      if (keyResponse?.data?.serverUrl) setEncoderUrl(keyResponse.data.serverUrl);
       const availableSources = (response?.data || []).filter(
         (source) => String(source.type).toLowerCase() === "rtmp" &&
           typeof source.settings?.inputStreamKey === "string" &&
@@ -1498,6 +1503,23 @@ const fetchChannelLimitUsage = async () => {
       return [];
     } finally {
       setRtmpSourcesLoading(false);
+    }
+  };
+
+  const handleResetAccountStreamKey = async () => {
+    const confirmed = window.confirm("Reset Stream Key akun? Key lama akan langsung tidak berlaku dan OBS harus diperbarui.");
+    if (!confirmed) return;
+    try {
+      setResettingEncoderKey(true);
+      const response = await api.resetAccountStreamKey();
+      setAccountEncoderKey(response?.data?.streamKey || "");
+      setShowEncoderKey(false);
+      await fetchRtmpSources();
+      window.alert("Stream Key akun berhasil direset. Perbarui konfigurasi OBS.");
+    } catch (error) {
+      window.alert(error.message || "Gagal mereset Stream Key akun.");
+    } finally {
+      setResettingEncoderKey(false);
     }
   };
 
@@ -2833,9 +2855,12 @@ const connectYouTube = () => {
 
               </div>
 
-              <p className="mt-2 text-xs text-zinc-500">
-                Your stream key is private. Never share it with anyone.
-              </p>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs text-zinc-500">One persistent Stream Key for all destinations. Reset only when necessary.</p>
+                <button type="button" onClick={handleResetAccountStreamKey} disabled={!encoderKey || resettingEncoderKey} className="rounded-lg border border-rose-500/30 px-3 py-2 text-xs font-medium text-rose-300 transition hover:bg-rose-500/10 disabled:opacity-40">
+                  {resettingEncoderKey ? "Resetting..." : "Reset Account Stream Key"}
+                </button>
+              </div>
 
             </div>
 

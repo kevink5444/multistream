@@ -805,7 +805,7 @@ function SourceSettingsModal({
                     import.meta.env.VITE_RTMP_SERVER_URL ||
                     (import.meta.env.DEV
                       ? "rtmp://localhost:1935/live/<stream-key>"
-                      : `rtmp://${import.meta.env.VITE_RTMP_PUBLIC_HOST || "multistreams.id"}:${import.meta.env.VITE_RTMP_PORT || "1935"}/live/<stream-key>`)
+                      : `rtmp://rtmp.multistreams.id:${import.meta.env.VITE_RTMP_PORT || "1935"}/live/<stream-key>`)
                   }
                   className="w-full rounded-lg border border-white/10 bg-[#1c1c27] px-3 py-2.5 text-sm text-white outline-none placeholder:text-slate-600 focus:border-violet-500/50"
                 />
@@ -813,10 +813,7 @@ function SourceSettingsModal({
 
               <div className="rounded-lg border border-rose-500/10 bg-rose-500/5 p-3">
                 <p className="text-xs leading-relaxed text-slate-400">
-                  The RTMP server currently accepts incoming streams
-                  through the backend. This field stores the input
-                  configuration, but automatic stream detection and
-                  media preview have not been connected yet.
+                  This RTMP source receives your MultiStream input. Your account Stream Key is persistent and can be reset only by the account owner.
                 </p>
               </div>
             </>

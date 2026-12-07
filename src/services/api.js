@@ -111,6 +111,14 @@ export const api = {
     return apiRequest("/api/sources");
   },
 
+  async getAccountStreamKey() {
+    return apiRequest("/api/sources/stream-key");
+  },
+
+  async resetAccountStreamKey() {
+    return apiRequest("/api/sources/stream-key/reset", { method: "POST" });
+  },
+
   async getSourceById(id) {
     return apiRequest(`/api/sources/${id}`);
   },

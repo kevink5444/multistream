@@ -3,7 +3,8 @@ import { useState, useEffect, useRef } from "react";
 import { logout } from "../services/authService";
 import multistreamLogo from "../assets/multistreams-logo.webp";
 import { api } from "../services/api";
-
+import { Languages } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
 import {
   Bell,
   ChevronDown,
@@ -36,7 +37,7 @@ function Topbar({
   const [notifications, setNotifications] = useState([]);
   const [systemOnline, setSystemOnline] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-
+  const { language, setLanguage, t } = useLanguage();
   const connectionStateRef = useRef(null);
 
   // =====================================
@@ -60,7 +61,7 @@ function Topbar({
       onLogout();
     } catch (error) {
       console.error("Logout failed:", error);
-      alert("Logout failed. Please try again.");
+      alert(t("logoutFailed"));
     }
   };
 
@@ -223,7 +224,7 @@ function Topbar({
           <button
             onClick={onOpenMobileSidebar}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.06] text-gray-400 transition hover:bg-white/[0.05] hover:text-white lg:hidden"
-            aria-label="Open sidebar"
+            aria-label={t("openSidebar")}
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -251,7 +252,7 @@ function Topbar({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search anything..."
+              placeholder={t("searchAnything")}
               className="h-9 w-[200px] rounded-lg border border-white/[0.06] bg-white/[0.02] pl-9 pr-3 text-xs text-white outline-none transition placeholder:text-gray-600 focus:border-violet-500/40 focus:bg-white/[0.04] lg:w-[240px]"
             />
 
@@ -259,7 +260,7 @@ function Topbar({
               <button
                 onClick={() => setSearchQuery("")}
                 className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-500 hover:text-white"
-                aria-label="Clear search"
+                aria-label={t("clearSearch")}
               >
                 ×
               </button>
@@ -296,11 +297,23 @@ function Topbar({
               }`}
             >
               {systemOnline
-                ? "System Online"
-                : "System Offline"}
+                ? t("systemOnline")
+                : t("systemOffline")}
             </span>
           </div>
+          <div className="relative flex items-center gap-1 rounded-lg border border-white/[0.08] bg-white/[0.02] px-2 py-1.5">
+          <Languages className="h-4 w-4 text-gray-400" />
 
+          <select
+           value={language}
+           onChange={(event) => setLanguage(event.target.value)}
+           aria-label={t("language")}
+            className="max-w-[110px] cursor-pointer bg-transparent text-xs text-gray-300 outline-none"
+            >
+            <option value="en" className="bg-[#12151C]">English</option>
+            <option value="id" className="bg-[#12151C]">Indonesia</option>
+          </select>
+        </div>
           {/* NOTIFICATION */}
           <div className="relative">
             <button
@@ -332,7 +345,7 @@ function Topbar({
                     </h3>
 
                     <p className="mt-0.5 text-[10px] text-gray-500">
-                      {unreadCount} unread notifications
+                      {unreadCount} {t("unreadNotifications")}
                     </p>
                   </div>
 
@@ -340,7 +353,7 @@ function Topbar({
                     onClick={() => setNotificationOpen(false)}
                     className="text-xs text-gray-500 hover:text-white"
                   >
-                    Close
+                    {t("close")}
                   </button>
                 </div>
 
@@ -387,11 +400,11 @@ function Topbar({
                       <Bell className="mx-auto h-6 w-6 text-gray-600" />
 
                       <p className="mt-2 text-xs text-gray-400">
-                        No notifications
+                        {t("noNotifications")}
                       </p>
 
                       <p className="mt-1 text-[10px] text-gray-600">
-                        You're all caught up.
+                        {t("allCaughtUp")}
                       </p>
                     </div>
                   )}
@@ -404,7 +417,7 @@ function Topbar({
                   className="flex w-full items-center justify-center gap-2 border-t border-white/[0.06] py-3 text-xs text-gray-400 transition hover:bg-white/[0.03] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Check className="h-3.5 w-3.5" />
-                  Mark all as read
+                  {t("markAllAsRead")}
                 </button>
               </div>
             )}
@@ -435,13 +448,13 @@ function Topbar({
               {/* USER INFORMATION */}
               <div className="hidden text-left xl:block">
                 <p className="text-xs font-medium text-white">
-                  {user?.name || "User"}
+                  {user?.name || t("user")}
                 </p>
 
                 <p className="text-[10px] text-gray-500">
                   {user?.role === "admin"
-                    ? "Administrator"
-                    : "User"}
+                    ? t("administrator")
+                    : t("user")}
                 </p>
               </div>
 
@@ -455,7 +468,7 @@ function Topbar({
                 {/* PROFILE INFORMATION */}
                 <div className="border-b border-white/[0.06] px-4 py-3">
                   <p className="text-sm font-medium text-white">
-                    {user?.name || "User"}
+                    {user?.name || t("user")}
                   </p>
 
                   <p className="mt-1 text-[11px] text-gray-500">
@@ -475,7 +488,7 @@ function Topbar({
                     className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs text-gray-400 transition hover:bg-white/[0.04] hover:text-white"
                   >
                     <User className="h-4 w-4" />
-                    My Profile
+                    {t("myProfile")}
                   </button>
 
                   {/* SETTINGS */}
@@ -484,7 +497,7 @@ function Topbar({
                     className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs text-gray-400 transition hover:bg-white/[0.04] hover:text-white"
                   >
                     <Settings className="h-4 w-4" />
-                    Settings
+                    {t("settings")}
                   </button>
 
                   {/* SIGN OUT */}
@@ -493,7 +506,7 @@ function Topbar({
                     className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs text-red-400 transition hover:bg-red-500/[0.05]"
                   >
                     <LogOut className="h-4 w-4" />
-                    Sign Out
+                    {t("signOut")}
                   </button>
 
                 </div>

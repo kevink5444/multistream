@@ -19,71 +19,23 @@ import HelpCenter from "../pages/HelpCenter";
 import ChannelLimitRequest from "../pages/ChannelLimitRequest";
 
 import AdminChannelLimitRequests from "../pages/AdminChannelLimitRequests";
+import { useLanguage } from "../contexts/LanguageContext";
 
 /* =========================================================
    PAGE CONFIGURATION
 ========================================================= */
 
 const pageConfig = {
-  dashboard: {
-    title: "Dashboard",
-    description:
-      "Monitor your streaming performance.",
-  },
-
-  sources: {
-    title: "Stream Sources",
-    description:
-      "Manage your incoming stream sources.",
-  },
-
-  destinations: {
-    title: "Destinations",
-    description:
-      "Manage your streaming platforms.",
-  },
-
-  analytics: {
-    title: "Analytics",
-    description:
-      "Analyze your streaming performance.",
-  },
-
-  logs: {
-    title: "System Logs",
-    description:
-      "Monitor system events and logs.",
-  },
-
-  settings: {
-    title: "Settings",
-    description:
-      "Configure your MultiStream application.",
-  },
-
-  help: {
-    title: "Help Center",
-    description:
-      "Get help using MultiStream.",
-  },
-
-  profile: {
-    title: "My Profile",
-    description:
-      "Manage your account information.",
-  },
-
-  "channel-limit-request": {
-    title: "Channel Limit Request",
-    description:
-      "Request additional streaming channel capacity.",
-  },
-
-  "admin-channel-limit-requests": {
-    title: "Channel Limit Requests",
-    description:
-      "Review and manage channel limit requests.",
-  },
+  dashboard: { titleKey: "dashboard", descriptionKey: "monitorPerformance" },
+  sources: { titleKey: "streamSources", descriptionKey: "manageIncomingSources" },
+  destinations: { titleKey: "destinations", descriptionKey: "managePlatforms" },
+  analytics: { titleKey: "analytics", descriptionKey: "analyzePerformance" },
+  logs: { titleKey: "systemLogs", descriptionKey: "monitorEvents" },
+  settings: { titleKey: "settings", descriptionKey: "configureApp" },
+  help: { titleKey: "helpCenter", descriptionKey: "getHelp" },
+  profile: { titleKey: "myProfile", descriptionKey: "manageAccount" },
+  "channel-limit-request": { titleKey: "channelLimitRequest", descriptionKey: "requestCapacity" },
+  "admin-channel-limit-requests": { titleKey: "channelLimitRequests", descriptionKey: "reviewRequests" },
 };
 
 /* =========================================================
@@ -95,6 +47,7 @@ function DashboardLayout({
   onLogout,
   onProfileUpdated,
 }) {
+  const { t } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -150,6 +103,9 @@ function DashboardLayout({
   const currentPage =
     pageConfig[activePage] ||
     pageConfig.dashboard;
+
+  const pageTitle = t(currentPage.titleKey);
+  const pageDescription = t(currentPage.descriptionKey);
 
   /* =======================================================
      PAGE CONTENT
@@ -250,8 +206,8 @@ function DashboardLayout({
         ================================================= */}
 
         <Topbar
-          pageTitle={currentPage.title}
-          pageDescription={currentPage.description}
+          pageTitle={pageTitle}
+          pageDescription={pageDescription}
           onOpenMobileSidebar={
             handleOpenMobileSidebar
           }
