@@ -8,6 +8,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const channelLimitGrantService = require("./channelLimitGrantService");
+const accountStreamKeyService = require("./accountStreamKeyService");
 
 /* =========================================================
    DATA STORAGE
@@ -120,12 +121,11 @@ const readSources = () => {
 
     if (migrationRequired) {
       saveSources(sources);
-
-      console.log(
-        "[Source Service] RTMP Stream Key migration completed."
-      );
+      console.log("[Source Service] Legacy RTMP Stream Key migration completed.");
     }
 
+    // Consolidate legacy per-Source keys into one persistent key per account.
+    accountStreamKeyService.synchronizeSources(sources);
     return sources;
   } catch (error) {
     console.error(
@@ -240,10 +240,9 @@ const getSourceByStreamKey = (streamKey) => {
   const sources = readSources();
 
   const source = sources.find((item) => {
-    return (
-      String(item.type).toLowerCase() === "rtmp" &&
-      item.settings?.inputStreamKey === streamKey
-    );
+    if (String(item.type).toLowerCase() !== "rtmp" || !item.userId) return false;
+    const accountKey = accountStreamKeyService.getKeyForUser(item.userId, sources);
+    return accountKey === streamKey;
   });
 
   return source || null;
@@ -338,7 +337,7 @@ const createSource = (data, user) => {
     String(data.type).toLowerCase() === "rtmp"
   ) {
     settings.inputStreamKey =
-      generateUniqueStreamKey(sources);
+      accountStreamKeyService.getKeyForUser(userId, sources);
   }
 
   const newSource = {
@@ -564,4 +563,6 @@ module.exports = {
   updateSource,
   deleteSource,
   setSourceStatus,
+  getAccountStreamKey: (userId) => accountStreamKeyService.getKeyForUser(userId),
+  resetAccountStreamKey: (userId) => accountStreamKeyService.resetKeyForUser(userId),
 };

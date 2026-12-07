@@ -1,4 +1,6 @@
 const { spawn } = require("child_process");
+const fs = require("fs");
+const path = require("path");
 
 /* =========================================================
    FFMPEG CONFIGURATION
@@ -24,6 +26,63 @@ const forwarderConfigs = new Map();
 const retryTimers = new Map();
 const retryAttempts = new Map();
 const stopTimers = new Map();
+const qualityTimers = new Map();
+const bitrateSamples = new Map();
+const fpsSamples = new Map();
+
+// Bounded quality incident history. Events are created only when a
+// destination changes quality state, not on every monitoring poll.
+const MAX_QUALITY_EVENTS = Math.max(
+    50,
+    Number(process.env.FORWARDER_MAX_QUALITY_EVENTS) || 200
+);
+const QUALITY_INCIDENTS_FILE = process.env.FORWARDER_QUALITY_INCIDENTS_FILE
+    ? path.resolve(process.env.FORWARDER_QUALITY_INCIDENTS_FILE)
+    : path.join(__dirname, "../../data/quality_incidents.json");
+
+function loadQualityEvents() {
+    try {
+        if (!fs.existsSync(QUALITY_INCIDENTS_FILE)) {
+            return [];
+        }
+
+        const parsed = JSON.parse(fs.readFileSync(QUALITY_INCIDENTS_FILE, "utf8"));
+        return Array.isArray(parsed)
+            ? parsed.filter((event) => event && typeof event === "object").slice(0, MAX_QUALITY_EVENTS)
+            : [];
+    } catch (error) {
+        console.error("[Forwarder] Could not load quality incident history:", error.message);
+        return [];
+    }
+}
+
+let qualityEvents = loadQualityEvents();
+let qualityEventSequence = 0;
+
+function persistQualityEvents() {
+    try {
+        fs.mkdirSync(path.dirname(QUALITY_INCIDENTS_FILE), { recursive: true });
+        fs.writeFileSync(
+            QUALITY_INCIDENTS_FILE,
+            JSON.stringify(qualityEvents, null, 2),
+            "utf8"
+        );
+    } catch (error) {
+        console.error("[Forwarder] Could not persist quality incident history:", error.message);
+    }
+}
+
+// Thresholds can be tuned through environment variables per deployment.
+const MIN_OUTPUT_FPS = Math.max(1, Number(process.env.FORWARDER_MIN_OUTPUT_FPS) || 20);
+const BITRATE_VARIATION_THRESHOLD = Math.min(
+    1,
+    Math.max(0.05, Number(process.env.FORWARDER_BITRATE_VARIATION_THRESHOLD) || 0.5)
+);
+const BITRATE_SAMPLE_WINDOW = 10;
+const FRAME_STALL_MS = Math.max(
+    5000,
+    Number(process.env.FORWARDER_FRAME_STALL_MS) || 10000
+);
 
 /* =========================================================
    URL / ERROR SANITIZATION
@@ -130,6 +189,247 @@ function sanitizeDetails(streamId, details = {}) {
 }
 
 /* =========================================================
+   FFMPEG PROGRESS METRICS
+========================================================= */
+
+function parseProgressNumber(value) {
+    if (value === undefined || value === null || value === "") {
+        return null;
+    }
+
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : null;
+}
+
+function parseProgressMetrics(progress = {}) {
+    const bitrateMatch = String(progress.bitrate || "").match(/^([0-9.]+)\s*(kbits\/s|Mbits\/s|bits\/s)$/i);
+    const bitrateValue = bitrateMatch ? Number(bitrateMatch[1]) : null;
+    const bitrateUnit = bitrateMatch ? bitrateMatch[2] : null;
+
+    return {
+        fps: parseProgressNumber(progress.fps),
+        frame: parseProgressNumber(progress.frame),
+        totalSizeBytes: parseProgressNumber(progress.total_size),
+        outputTime: progress.out_time || null,
+        outputTimeMs: parseProgressNumber(progress.out_time_ms),
+        bitrate: Number.isFinite(bitrateValue) ? bitrateValue : null,
+        bitrateUnit,
+        speed: progress.speed && progress.speed !== "N/A" ? progress.speed : null,
+        duplicateFrames: parseProgressNumber(progress.dup_frames),
+        droppedFrames: parseProgressNumber(progress.drop_frames),
+    };
+}
+
+function bitrateToKbps(value, unit) {
+    if (!Number.isFinite(value)) return null;
+    const normalizedUnit = String(unit || "").toLowerCase();
+    if (normalizedUnit === "mbits/s") return value * 1000;
+    if (normalizedUnit === "bits/s") return value / 1000;
+    if (normalizedUnit === "kbits/s") return value;
+    return null;
+}
+
+function recordQualityTransition(streamId, previousQualityStatus, nextQualityStatus, quality) {
+    if (previousQualityStatus === nextQualityStatus) {
+        return;
+    }
+
+    // The first healthy sample is a baseline, not an incident.
+    if (nextQualityStatus === "unknown" || (previousQualityStatus === "unknown" && nextQualityStatus === "healthy")) {
+        return;
+    }
+
+    const current = forwarderStatuses.get(streamId) || {};
+    const isRecovery = nextQualityStatus === "healthy";
+    const issues = Array.isArray(quality.issues) ? quality.issues : [];
+
+    qualityEventSequence += 1;
+
+    qualityEvents.unshift({
+        id: `${Date.now()}-${qualityEventSequence}`,
+        streamId,
+        destinationId: current.destinationId ?? null,
+        platform: current.platform ?? null,
+        destinationName: current.destinationName ?? current.platform ?? "Destination",
+        type: isRecovery ? "recovery" : "alert",
+        fromStatus: previousQualityStatus || "unknown",
+        toStatus: nextQualityStatus,
+        severity: nextQualityStatus,
+        message: isRecovery
+            ? "Kualitas output kembali normal"
+            : issues.map((issue) => issue.message).filter(Boolean).join("; ") || "Kualitas output menurun",
+        issues: issues.map((issue) => ({
+            code: issue.code,
+            severity: issue.severity,
+            message: issue.message,
+            value: issue.value,
+            threshold: issue.threshold,
+            variation: issue.variation,
+            stalledForMs: issue.stalledForMs,
+            thresholdMs: issue.thresholdMs,
+        })),
+        occurredAt: quality.checkedAt || new Date().toISOString(),
+    });
+
+    if (qualityEvents.length > MAX_QUALITY_EVENTS) {
+        qualityEvents.length = MAX_QUALITY_EVENTS;
+    }
+
+    persistQualityEvents();
+}
+
+function getQualityEvents() {
+    return qualityEvents.slice();
+}
+
+function evaluateQuality(streamId, { checkFrameStall = false } = {}) {
+    const previous = forwarderStatuses.get(streamId);
+    if (!previous || !["connecting", "connected"].includes(previous.status)) return;
+
+    const issues = [];
+    let severity = "healthy";
+    const now = Date.now();
+
+    const currentFpsSamples = fpsSamples.get(streamId) || [];
+    const averageFps = currentFpsSamples.length
+        ? currentFpsSamples.reduce((sum, value) => sum + value, 0) / currentFpsSamples.length
+        : null;
+    if (
+        currentFpsSamples.length >= 3 &&
+        Number.isFinite(averageFps) &&
+        averageFps > 0 &&
+        averageFps < MIN_OUTPUT_FPS
+    ) {
+        issues.push({
+            code: "low_fps",
+            severity: "warning",
+            message: `Rata-rata output FPS di bawah ${MIN_OUTPUT_FPS} FPS`,
+            value: Number(averageFps.toFixed(2)),
+            threshold: MIN_OUTPUT_FPS,
+            samples: currentFpsSamples.length,
+        });
+        severity = "degraded";
+    }
+
+    const samples = bitrateSamples.get(streamId) || [];
+    if (samples.length >= 5) {
+        const mean = samples.reduce((sum, value) => sum + value, 0) / samples.length;
+        const variance = samples.reduce((sum, value) => sum + ((value - mean) ** 2), 0) / samples.length;
+        const coefficientOfVariation = mean > 0 ? Math.sqrt(variance) / mean : 0;
+        if (coefficientOfVariation >= BITRATE_VARIATION_THRESHOLD) {
+            issues.push({
+                code: "bitrate_unstable",
+                severity: "warning",
+                message: "Bitrate output berubah secara signifikan",
+                variation: Number(coefficientOfVariation.toFixed(3)),
+                threshold: BITRATE_VARIATION_THRESHOLD,
+            });
+            severity = "degraded";
+        }
+    }
+
+    const lastFrameAt = previous.lastFrameAt ? new Date(previous.lastFrameAt).getTime() : null;
+    if (
+        checkFrameStall &&
+        Number.isFinite(previous.frame) &&
+        previous.frame > 0 &&
+        lastFrameAt &&
+        now - lastFrameAt >= FRAME_STALL_MS
+    ) {
+        issues.push({
+            code: "frame_stalled",
+            severity: "critical",
+            message: "Output tidak menghasilkan frame baru",
+            stalledForMs: now - lastFrameAt,
+            thresholdMs: FRAME_STALL_MS,
+        });
+        severity = "critical";
+    }
+
+    const quality = {
+        status: severity,
+        issues,
+        checkedAt: new Date(now).toISOString(),
+        thresholds: {
+            minFps: MIN_OUTPUT_FPS,
+            bitrateVariation: BITRATE_VARIATION_THRESHOLD,
+            frameStallMs: FRAME_STALL_MS,
+        },
+    };
+
+    const previousQualityStatus = previous.qualityStatus || previous.quality?.status || "unknown";
+
+    forwarderStatuses.set(streamId, {
+        ...previous,
+        quality,
+        qualityStatus: severity,
+        qualityUpdatedAt: quality.checkedAt,
+    });
+
+    recordQualityTransition(
+        streamId,
+        previousQualityStatus,
+        severity,
+        quality
+    );
+}
+
+function startQualityMonitor(streamId) {
+    clearQualityMonitor(streamId);
+    const timer = setInterval(() => evaluateQuality(streamId, { checkFrameStall: true }), 3000);
+    if (typeof timer.unref === "function") timer.unref();
+    qualityTimers.set(streamId, timer);
+}
+
+function clearQualityMonitor(streamId) {
+    const timer = qualityTimers.get(streamId);
+    if (timer) {
+        clearInterval(timer);
+        qualityTimers.delete(streamId);
+    }
+    bitrateSamples.delete(streamId);
+    fpsSamples.delete(streamId);
+}
+
+function updateProgressMetrics(streamId, metrics) {
+    const previous = forwarderStatuses.get(streamId) || {};
+    const now = Date.now();
+    const connectedAt = previous.connectedAt;
+    const uptimeSeconds = connectedAt
+        ? Math.max(0, Math.floor((now - new Date(connectedAt).getTime()) / 1000))
+        : null;
+    const frameAdvanced = Number.isFinite(metrics.frame) &&
+        (!Number.isFinite(previous.frame) || metrics.frame > previous.frame);
+    const bitrateKbps = bitrateToKbps(metrics.bitrate, metrics.bitrateUnit);
+
+    if (Number.isFinite(metrics.fps) && metrics.fps > 0) {
+        const samples = fpsSamples.get(streamId) || [];
+        samples.push(metrics.fps);
+        if (samples.length > BITRATE_SAMPLE_WINDOW) samples.shift();
+        fpsSamples.set(streamId, samples);
+    }
+
+    if (bitrateKbps !== null && bitrateKbps > 0) {
+        const samples = bitrateSamples.get(streamId) || [];
+        samples.push(bitrateKbps);
+        if (samples.length > BITRATE_SAMPLE_WINDOW) samples.shift();
+        bitrateSamples.set(streamId, samples);
+    }
+
+    forwarderStatuses.set(streamId, {
+        ...previous,
+        ...metrics,
+        lastFrameAt: frameAdvanced ? new Date(now).toISOString() : previous.lastFrameAt || null,
+        bitrateKbps,
+        uptimeSeconds,
+        metricsUpdatedAt: new Date(now).toISOString(),
+        updatedAt: new Date(now).toISOString(),
+    });
+
+    evaluateQuality(streamId);
+}
+
+/* =========================================================
    UPDATE FORWARDER STATUS
 ========================================================= */
 
@@ -189,6 +489,7 @@ function cleanupForwarderState(
 ) {
     clearRetryTimer(streamId);
     clearStopTimer(streamId);
+    clearQualityMonitor(streamId);
 
     retryAttempts.delete(streamId);
 
@@ -213,6 +514,8 @@ function scheduleRetry(streamId) {
         updateStatus(streamId, "failed", {
             retryAttempt: attempts,
             maxRetries: MAX_RETRIES,
+            retryDelayMs: null,
+            nextRetryAt: null,
             lastError: "Maximum retry attempts reached",
         });
 
@@ -232,9 +535,13 @@ function scheduleRetry(streamId) {
 
     retryAttempts.set(streamId, nextAttempt);
 
+    const nextRetryAt = new Date(Date.now() + delay).toISOString();
+
     updateStatus(streamId, "reconnecting", {
         retryAttempt: nextAttempt,
         maxRetries: MAX_RETRIES,
+        retryDelayMs: delay,
+        nextRetryAt,
     });
 
     console.log(
@@ -276,6 +583,14 @@ function scheduleRetry(streamId) {
 
             return;
         }
+
+        updateStatus(streamId, "connecting", {
+            retryAttempt: nextAttempt,
+            maxRetries: MAX_RETRIES,
+            retryDelayMs: null,
+            nextRetryAt: null,
+            lastAttemptAt: new Date().toISOString(),
+        });
 
         console.log(
             `[Forwarder] Retrying relay: ${streamId}`
@@ -331,6 +646,26 @@ function launchForwarder(
 
         connectedAt: null,
         stoppedAt: null,
+        fps: null,
+        frame: null,
+        totalSizeBytes: null,
+        outputTime: null,
+        outputTimeMs: null,
+        bitrate: null,
+        bitrateUnit: null,
+        speed: null,
+        duplicateFrames: null,
+        droppedFrames: null,
+        uptimeSeconds: null,
+        metricsUpdatedAt: null,
+        lastFrameAt: null,
+        bitrateKbps: null,
+        quality: { status: "unknown", issues: [], checkedAt: null, thresholds: null },
+        qualityStatus: "unknown",
+        qualityUpdatedAt: null,
+        lastAttemptAt: new Date().toISOString(),
+        nextRetryAt: null,
+        retryDelayMs: null,
         lastError: null,
         exitCode: null,
         signal: null,
@@ -403,6 +738,7 @@ function launchForwarder(
     }
 
     activeForwarders.set(streamId, ffmpeg);
+    startQualityMonitor(streamId);
 
     let stderrBuffer = "";
     let stdoutBuffer = "";
@@ -416,40 +752,34 @@ function launchForwarder(
        HANDLE FFMPEG PROGRESS
     ===================================================== */
 
+    const progressSnapshot = {};
+
     function handleProgressLine(rawLine) {
         const line = String(rawLine || "").trim();
 
-        if (!line) {
-            return;
-        }
+        if (!line) return;
 
-        const [key, ...valueParts] =
-            line.split("=");
+        const separatorIndex = line.indexOf("=");
+        if (separatorIndex <= 0) return;
 
-        const value = valueParts.join("=").trim();
+        const key = line.slice(0, separatorIndex).trim();
+        const value = line.slice(separatorIndex + 1).trim();
+        if (!key) return;
 
-        if (!key || !value) {
-            return;
-        }
+        progressSnapshot[key] = value;
 
         /* ================================================
-           PROGRESS FRAME DETECTION
+           FIRST OUTPUT FRAME / CONNECTION DETECTION
         ================================================ */
-
         if (
             key === "frame" &&
             Number(value) > 0 &&
             !hasOutputError
         ) {
-            const currentStatus =
-                forwarderStatuses.get(streamId)?.status;
+            const currentStatus = forwarderStatuses.get(streamId)?.status;
 
-            if (
-                currentStatus === "connecting" &&
-                !hasConnected
-            ) {
+            if (currentStatus === "connecting" && !hasConnected) {
                 hasConnected = true;
-
                 retryAttempts.delete(streamId);
 
                 updateStatus(streamId, "connected", {
@@ -457,22 +787,28 @@ function launchForwarder(
                     lastError: null,
                     retryAttempt: 0,
                     maxRetries: MAX_RETRIES,
+                    retryDelayMs: null,
+                    nextRetryAt: null,
                 });
 
-                console.log(
-                    `[Forwarder] Output processing detected: ${streamId}`
-                );
+                console.log(`[Forwarder] Output processing detected: ${streamId}`);
             }
         }
 
         /* ================================================
-           PROGRESS END
+           PUBLISH A COMPLETE PROGRESS SNAPSHOT
         ================================================ */
+        if (key === "progress" && ["continue", "end"].includes(value)) {
+            if (!hasOutputError) {
+                updateProgressMetrics(
+                    streamId,
+                    parseProgressMetrics(progressSnapshot)
+                );
+            }
 
-        if (key === "progress" && value === "end") {
-            console.log(
-                `[Forwarder] FFmpeg progress ended: ${streamId}`
-            );
+            if (value === "end") {
+                console.log(`[Forwarder] FFmpeg progress ended: ${streamId}`);
+            }
         }
     }
 
@@ -701,6 +1037,7 @@ if (isOutputError) {
         }
 
         closeHandled = true;
+        clearQualityMonitor(streamId);
 
         console.log(
             `[Forwarder] Process closed: ${streamId}`
@@ -742,6 +1079,8 @@ if (isOutputError) {
                 exitCode: code,
                 signal: signal || null,
                 lastError: null,
+                nextRetryAt: null,
+                retryDelayMs: null,
             });
 
             return;
@@ -964,6 +1303,8 @@ function stopForwarder(streamId) {
             updateStatus(streamId, "stopped", {
                 stoppedAt: new Date().toISOString(),
                 lastError: null,
+                nextRetryAt: null,
+                retryDelayMs: null,
             });
 
             console.log(
@@ -988,7 +1329,10 @@ function stopForwarder(streamId) {
         `[Forwarder] Stopping: ${streamId}`
     );
 
-    updateStatus(streamId, "stopping");
+    updateStatus(streamId, "stopping", {
+        nextRetryAt: null,
+        retryDelayMs: null,
+    });
 
     try {
         ffmpeg.kill("SIGTERM");
@@ -1177,4 +1521,5 @@ module.exports = {
     getActiveForwarders,
     getForwarderStatus,
     getForwarderStatuses,
+    getQualityEvents,
 };

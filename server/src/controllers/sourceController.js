@@ -327,6 +327,38 @@ const deleteSource = (req, res) => {
   }
 };
 
+
+
+/* =========================================================
+   ACCOUNT RTMP STREAM KEY
+   GET /api/sources/stream-key
+   POST /api/sources/stream-key/reset
+   ========================================================= */
+
+const getAccountStreamKey = (req, res) => {
+  try {
+    const userId = req.session.user.id;
+    const streamKey = sourceService.getAccountStreamKey(userId);
+    return res.status(200).json({ success: true, data: { streamKey, serverUrl: process.env.RTMP_SERVER_URL || `rtmp://${process.env.RTMP_PUBLIC_HOST || "rtmp.multistreams.id"}:${process.env.RTMP_PORT || "1935"}/live` } });
+  } catch (error) {
+    console.error("[Source Controller] Stream key retrieval failed:", error.message);
+    return res.status(500).json({ success: false, message: "Failed to retrieve account Stream Key" });
+  }
+};
+
+const resetAccountStreamKey = (req, res) => {
+  try {
+    const userId = req.session.user.id;
+    const streamKey = sourceService.resetAccountStreamKey(userId);
+    return res.status(200).json({ success: true, message: "Account Stream Key has been reset. The previous key is no longer valid.", data: { streamKey, serverUrl: process.env.RTMP_SERVER_URL || `rtmp://${process.env.RTMP_PUBLIC_HOST || "rtmp.multistreams.id"}:${process.env.RTMP_PORT || "1935"}/live` } });
+  } catch (error) {
+    console.error("[Source Controller] Stream key reset failed:", error.message);
+    return res.status(500).json({ success: false, message: "Failed to reset account Stream Key" });
+  }
+};
+
+
+
 /* =========================================================
    EXPORT CONTROLLER
    ========================================================= */
@@ -337,4 +369,6 @@ module.exports = {
   createSource,
   updateSource,
   deleteSource,
+  getAccountStreamKey,
+  resetAccountStreamKey,
 };

@@ -9,10 +9,12 @@ const Context = require("node-media-server/src/core/context.js");
 const {
   startForwarder,
   stopForwardersByStream,
+  stopForwardersByDestination,
 } = require("./streamForwarder");
 
 const destinationService = require("./destinationService");
 const sourceService = require("./sourceService");
+const accountStreamKeyService = require("./accountStreamKeyService");
 
 /* =========================================================
    RTMP SERVER CONFIGURATION
@@ -25,7 +27,7 @@ if (!Number.isInteger(RTMP_PORT) || RTMP_PORT < 1 || RTMP_PORT > 65535) {
 }
 
 const RTMP_PUBLIC_HOST =
-  process.env.RTMP_PUBLIC_HOST || "multistreams.id";
+  process.env.RTMP_PUBLIC_HOST || "rtmp.multistreams.id";
 
 const config = {
   bind: process.env.RTMP_BIND_HOST || "0.0.0.0",
@@ -60,8 +62,51 @@ const SUPPORTED_PLATFORMS = [
 
 const processedStreams = new Set();
 const authorizedStreams = new Map();
+// Currently published sources, retained even when they have no active destinations.
+const publishedSources = new Map();
 const rejectedSessions = new Set();
 const activeSourceSessions = new Map();
+const publisherSessions = new Map();
+
+// A key reset invalidates active publishers for that account immediately.
+accountStreamKeyService.onKeyReset(({ userId }) => {
+  const ownerId = String(userId);
+  const affectedSources = new Set();
+
+  for (const [sessionId, source] of authorizedStreams.entries()) {
+    if (String(source?.userId) !== ownerId) continue;
+
+    const sourceId = getSourceId(source);
+    if (sourceId) affectedSources.add(String(sourceId));
+
+    const session = publisherSessions.get(sessionId);
+    try {
+      if (session?.socket && !session.socket.destroyed) {
+        session.socket.destroy();
+      } else if (typeof session?.close === "function") {
+        session.close();
+      }
+    } catch (error) {
+      console.warn(`[RTMP] Failed to close publisher after key reset (${sessionId}): ${error.message}`);
+    }
+
+    cleanupSession(sessionId);
+  }
+
+  for (const sourceId of affectedSources) {
+    publishedSources.delete(sourceId);
+    try {
+      const stopped = stopForwardersByStream(sourceId);
+      console.log(`[RTMP] Key reset stopped ${stopped} forwarder(s) for source ${sourceId}`);
+    } catch (error) {
+      console.error(`[RTMP] Forwarder cleanup after key reset failed (${sourceId}): ${error.message}`);
+    }
+
+    activeSourceSessions.delete(sourceId);
+  }
+
+  console.log(`[RTMP] Account Stream Key reset applied; active publishers revoked for account ${ownerId}`);
+});
 
 /* =========================================================
    HELPER FUNCTIONS
@@ -216,6 +261,7 @@ const cleanupSession = (sessionId) => {
   if (!sessionId) return;
   processedStreams.delete(String(sessionId));
   authorizedStreams.delete(String(sessionId));
+  publisherSessions.delete(String(sessionId));
   rejectedSessions.delete(String(sessionId));
 };
 
@@ -258,6 +304,7 @@ function rejectSession(
   rejectedSessions.add(sessionId);
 
   authorizedStreams.delete(sessionId);
+  publisherSessions.delete(sessionId);
   processedStreams.delete(sessionId);
 
   /*
@@ -524,6 +571,92 @@ const validateDestination = (destination) => {
 };
 
 /* =========================================================
+   START ONE DESTINATION FOR AN ACTIVE SOURCE
+========================================================= */
+
+const startDestinationForwarder = (publishedSource, destination) => {
+  const source = publishedSource?.source;
+  const sourceId = getSourceId(source);
+  const destinationId = destination?.id ?? destination?._id;
+
+  if (!source || !sourceId || destinationId === undefined || destinationId === null) {
+    console.warn("[Forwarder] Cannot start destination: source or destination ID is missing");
+    return false;
+  }
+
+  const validation = validateDestination(destination);
+  if (!validation.valid) {
+    console.log(`[Forwarder] Destination skipped (${destination.name || destinationId}): ${validation.reason}`);
+    return false;
+  }
+
+  try {
+    const streamUrl = String(destination.streamUrl || "").trim();
+    const destinationUrl = buildDestinationUrl(streamUrl, destination.streamKey);
+    const forwarderId = `${sourceId}_destination_${destinationId}`;
+    const metadata = {
+      streamId: String(sourceId),
+      sourceId: String(sourceId),
+      sourceName: source.name || "Unnamed Source",
+      userId: source.userId,
+      destinationId,
+      platform: validation.platform,
+      destinationName: destination.name || "Unnamed Destination",
+      destinationUrl: sanitizeUrl(streamUrl),
+    };
+
+    const started = startForwarder(
+      forwarderId,
+      publishedSource.sourceUrl,
+      destinationUrl,
+      metadata
+    );
+
+    if (!started) {
+      console.warn(`[Forwarder] Failed to start destination ${destinationId} for source ${sourceId}`);
+    }
+
+    return Boolean(started);
+  } catch (error) {
+    console.error(`[Forwarder] Destination processing error (${destinationId}):`, error.message);
+    return false;
+  }
+};
+
+/* =========================================================
+   SYNCHRONIZE A DESTINATION WITH ALL LIVE SOURCES OF ITS OWNER
+========================================================= */
+
+const syncDestinationForActiveSources = (destination, ownerId) => {
+  if (!destination || ownerId === undefined || ownerId === null) return 0;
+
+  const destinationId = destination.id ?? destination._id;
+  if (destinationId === undefined || destinationId === null) return 0;
+
+  let affectedSources = 0;
+  for (const publishedSource of publishedSources.values()) {
+    if (String(publishedSource.source?.userId) !== String(ownerId)) continue;
+    affectedSources += 1;
+
+    const validation = validateDestination(destination);
+
+    if (!validation.valid) {
+      // Invalid/disabled configuration must not leave a stale relay running.
+      try {
+        stopForwardersByDestination(destinationId);
+      } catch (error) {
+        console.error(`[Forwarder] Failed stopping destination ${destinationId}:`, error.message);
+      }
+      continue;
+    }
+
+    startDestinationForwarder(publishedSource, destination);
+  }
+
+  return affectedSources;
+};
+
+/* =========================================================
    SYNCHRONOUS PUBLISH AUTHENTICATION
 
    NMS 4.4.6 defines BroadcastServer.postPublish as an instance class
@@ -577,6 +710,7 @@ Context.multistreamAuthorizePublish = function multistreamAuthorizePublish(sessi
     startedAt: previousLock?.startedAt || new Date().toISOString(),
   });
   authorizedStreams.set(sessionId, source);
+  publisherSessions.set(sessionId, session);
   rejectedSessions.delete(sessionId);
   bindSocketCleanup(session, sessionId);
 
@@ -590,6 +724,7 @@ Context.multistreamPublishRejected = (session, reason) => {
   const source = authorizedStreams.get(sessionId);
   const sourceId = source ? String(getSourceId(source) || "") : "";
   authorizedStreams.delete(sessionId);
+  publisherSessions.delete(sessionId);
   processedStreams.delete(sessionId);
   if (sourceId) {
     const lock = activeSourceSessions.get(sourceId);
@@ -739,6 +874,12 @@ nms.on("postPublish", (session) => {
   const sourceUrl =
     `rtmp://127.0.0.1:${RTMP_PORT}${streamPath}`;
 
+  publishedSources.set(String(sourceId), {
+    source,
+    sourceUrl,
+    sessionId,
+  });
+
   /* =====================================================
      RETRIEVE OWNER DESTINATIONS
   ===================================================== */
@@ -760,182 +901,29 @@ nms.on("postPublish", (session) => {
   }
 
   /* =====================================================
-     VALIDATE DESTINATIONS
-  ===================================================== */
-
-  const activeDestinations = [];
-
-  destinations.forEach((destination) => {
-    const validation =
-      validateDestination(destination);
-
-    if (!validation.valid) {
-      const destinationName =
-        destination?.name ||
-        destination?.id ||
-        "Unknown Destination";
-
-      console.log(
-        `[Forwarder] Destination skipped (${destinationName}): ${validation.reason}`
-      );
-
-      return;
-    }
-
-    activeDestinations.push({
-      destination,
-      platform: validation.platform,
-    });
-  });
-
-  /* =====================================================
-     NO ACTIVE DESTINATION
-  ===================================================== */
-
-  if (
-    activeDestinations.length === 0
-  ) {
-    const ownerStatuses =
-      destinations.map((destination) => {
-        const name =
-          destination?.name ||
-          destination?.id ||
-          "Unknown";
-
-        const status =
-          destination?.status ||
-          "unknown";
-
-        return `${name}:${status}`;
-      });
-
-    console.log(
-      `[Forwarder] No active destination for owner ${source.userId}${
-        ownerStatuses.length > 0
-          ? ` (found: ${ownerStatuses.join(", ")})`
-          : ""
-      }`
-    );
-
-    return;
-  }
-
-  console.log(
-    `[Forwarder] Found ${activeDestinations.length} active destination(s)`
-  );
-
-  /* =====================================================
      START DESTINATION FORWARDERS
   ===================================================== */
 
-  activeDestinations.forEach(
-    ({ destination, platform }, index) => {
-      try {
-        /* ================================================
-           DESTINATION SERVER URL
-        ================================================ */
+  const activeDestinations = destinations.filter((destination) =>
+    validateDestination(destination).valid
+  );
 
-        const streamUrl =
-          String(destination.streamUrl || "")
-            .trim();
+  if (activeDestinations.length === 0) {
+    const ownerStatuses = destinations.map((destination) =>
+      `${destination?.name || destination?.id || "Unknown"}:${destination?.status || "unknown"}`
+    );
+    console.log(
+      `[Forwarder] No active destination for owner ${source.userId}${
+        ownerStatuses.length > 0 ? ` (found: ${ownerStatuses.join(", ")})` : ""
+      }`
+    );
+    return;
+  }
 
-        const streamKey =
-          String(destination.streamKey || "")
-            .trim();
-
-        /* ================================================
-           BUILD FINAL RTMP URL
-        ================================================ */
-
-        const destinationUrl =
-          buildDestinationUrl(
-            streamUrl,
-            streamKey
-          );
-
-        /* ================================================
-           DESTINATION ID
-        ================================================ */
-
-        const destinationId =
-          destination.id ??
-          destination._id ??
-          `${platform}_${index}`;
-
-        const forwarderId =
-          `${sourceId}_destination_${destinationId}`;
-
-        /* ================================================
-           METADATA
-        ================================================ */
-
-        const metadata = {
-          // Stable logical stream identity; reconnect creates a new RTMP session ID.
-          streamId: sourceId,
-          sourceId,
-          sourceName:
-            source.name || "Unnamed Source",
-          userId: source.userId,
-          destinationId,
-          platform,
-          destinationName:
-            destination.name ||
-            "Unnamed Destination",
-
-          /*
-            Store only the base server URL.
-            Never include the stream key in metadata.
-          */
-
-          destinationUrl: sanitizeUrl(
-            streamUrl
-          ),
-        };
-
-        /* ================================================
-           LOG DESTINATION
-        ================================================ */
-
-        console.log("------------------------------------");
-        console.log(
-          "[Forwarder] Destination selected"
-        );
-        console.log(`Platform: ${platform}`);
-        console.log(
-          `Channel: ${destination.name || "Unnamed"}`
-        );
-        console.log(
-          `Destination ID: ${destinationId}`
-        );
-        console.log(
-          `Owner ID: ${source.userId}`
-        );
-        console.log("------------------------------------");
-
-        /* ================================================
-           START FORWARDER
-        ================================================ */
-
-        const started =
-          startForwarder(
-            forwarderId,
-            sourceUrl,
-            destinationUrl,
-            metadata
-          );
-
-        if (!started) {
-          console.warn(
-            `[Forwarder] Failed to start: ${destinationId}`
-          );
-        }
-      } catch (error) {
-        console.error(
-          `[Forwarder] Destination processing error (${index}):`,
-          error.message
-        );
-      }
-    }
+  console.log(`[Forwarder] Found ${activeDestinations.length} active destination(s)`);
+  const publishedSource = publishedSources.get(String(sourceId));
+  activeDestinations.forEach((destination) =>
+    startDestinationForwarder(publishedSource, destination)
   );
 });
 
@@ -957,17 +945,24 @@ nms.on("donePublish", (session) => {
   console.log("------------------------------------");
 
   if (sourceId) {
-    try {
-      const stoppedCount = stopForwardersByStream(sourceId);
-      console.log(`[Forwarder] Final cleanup stopped ${stoppedCount} destination(s) for source ${sourceId}`);
-    } catch (error) {
-      console.error("[Forwarder] Final cleanup failed:", error.message);
-    }
-
     const lock = activeSourceSessions.get(sourceId);
-    if (lock && lock.activeSessionId === sessionId) {
+    const isCurrentPublisher = Boolean(
+      lock && lock.activeSessionId === sessionId
+    );
+
+    if (isCurrentPublisher) {
+      try {
+        const stoppedCount = stopForwardersByStream(sourceId);
+        console.log(`[Forwarder] Final cleanup stopped ${stoppedCount} destination(s) for source ${sourceId}`);
+      } catch (error) {
+        console.error("[Forwarder] Final cleanup failed:", error.message);
+      }
+
+      publishedSources.delete(sourceId);
       activeSourceSessions.delete(sourceId);
       updateSourceRuntimeStatus(source, "inactive");
+    } else {
+      console.log(`[RTMP] Ignoring stale donePublish cleanup for source ${sourceId}; a newer publisher session is active.`);
     }
   }
 
@@ -1027,4 +1022,5 @@ function startRTMPServer() {
 
 module.exports = {
   startRTMPServer,
+  syncDestinationForActiveSources,
 };

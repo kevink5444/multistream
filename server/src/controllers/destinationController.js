@@ -8,6 +8,9 @@ const activityLogService = require("../services/activityLogService");
 const {
   stopForwardersByDestination,
 } = require("../services/streamForwarder");
+const {
+  syncDestinationForActiveSources,
+} = require("../services/rtmpServer");
 
 /* =========================================================
    ACTIVITY LOG HELPER
@@ -287,6 +290,19 @@ const createDestination = (req, res) => {
         req.session.user
       );
 
+    // If an OBS source is already live, start forwarding this new destination immediately.
+    try {
+      syncDestinationForActiveSources(
+        newDestination,
+        newDestination.userId
+      );
+    } catch (error) {
+      console.error(
+        "[Destination Controller] Live destination synchronization failed:",
+        error.message
+      );
+    }
+
     /* =====================================================
        ACTIVITY LOG
        ===================================================== */
@@ -398,9 +414,9 @@ const updateDestination = (req, res) => {
       );
 
     /*
-      Stop the previous FFmpeg process if the destination is disabled
-      or its RTMP configuration changes. The new configuration will be
-      picked up when the source starts publishing again.
+      Stop the previous FFmpeg process when disabled or when its RTMP
+      configuration changes. Then synchronize the updated destination
+      against every currently live source owned by this account.
     */
     if (
       updatedDestination.status === "disabled" ||
@@ -416,6 +432,18 @@ const updateDestination = (req, res) => {
           error.message
         );
       }
+    }
+
+    try {
+      syncDestinationForActiveSources(
+        updatedDestination,
+        updatedDestination.userId
+      );
+    } catch (error) {
+      console.error(
+        "[Destination Controller] Live destination synchronization failed:",
+        error.message
+      );
     }
 
     /* =====================================================

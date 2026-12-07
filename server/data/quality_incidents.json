@@ -1,0 +1,2702 @@
+[
+  {
+    "id": "1796656436110-70",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:56.110Z"
+  },
+  {
+    "id": "1796656436108-69",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:56.108Z"
+  },
+  {
+    "id": "1796656436106-68",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:56.106Z"
+  },
+  {
+    "id": "1796656436104-67",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:56.104Z"
+  },
+  {
+    "id": "1796656436070-66",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:56.070Z"
+  },
+  {
+    "id": "1796656435818-65",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 28076,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:55.818Z"
+  },
+  {
+    "id": "1796656435817-64",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 28075,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:55.817Z"
+  },
+  {
+    "id": "1796656435815-63",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 28073,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:55.815Z"
+  },
+  {
+    "id": "1796656435814-62",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 28072,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:55.814Z"
+  },
+  {
+    "id": "1796656435784-61",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 28089,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:55.784Z"
+  },
+  {
+    "id": "1796656433004-60",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:53.004Z"
+  },
+  {
+    "id": "1796656433003-59",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:53.003Z"
+  },
+  {
+    "id": "1796656433002-58",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:53.002Z"
+  },
+  {
+    "id": "1796656433001-57",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:53.000Z"
+  },
+  {
+    "id": "1796656432970-56",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:52.970Z"
+  },
+  {
+    "id": "1796656432808-55",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 25066,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:52.808Z"
+  },
+  {
+    "id": "1796656432804-54",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 25062,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:52.804Z"
+  },
+  {
+    "id": "1796656432802-53",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 25060,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:52.802Z"
+  },
+  {
+    "id": "1796656432800-52",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 25058,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:52.800Z"
+  },
+  {
+    "id": "1796656432784-51",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 25089,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:52.784Z"
+  },
+  {
+    "id": "1796656429912-50",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:49.912Z"
+  },
+  {
+    "id": "1796656429911-49",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:49.911Z"
+  },
+  {
+    "id": "1796656429910-48",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:49.910Z"
+  },
+  {
+    "id": "1796656429908-47",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:49.908Z"
+  },
+  {
+    "id": "1796656429877-46",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:49.877Z"
+  },
+  {
+    "id": "1796656429803-45",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 22061,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:49.803Z"
+  },
+  {
+    "id": "1796656429800-44",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 22058,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:49.800Z"
+  },
+  {
+    "id": "1796656429799-43",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 22057,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:49.799Z"
+  },
+  {
+    "id": "1796656429798-42",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 22056,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:49.798Z"
+  },
+  {
+    "id": "1796656429783-41",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 22088,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:49.783Z"
+  },
+  {
+    "id": "1796656426824-40",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:46.824Z"
+  },
+  {
+    "id": "1796656426822-39",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:46.822Z"
+  },
+  {
+    "id": "1796656426821-38",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:46.821Z"
+  },
+  {
+    "id": "1796656426819-37",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:46.819Z"
+  },
+  {
+    "id": "1796656426794-36",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:46.794Z"
+  },
+  {
+    "id": "1796656426793-35",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 19051,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:46.793Z"
+  },
+  {
+    "id": "1796656426792-34",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 19050,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:46.792Z"
+  },
+  {
+    "id": "1796656426790-33",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 19048,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:46.790Z"
+  },
+  {
+    "id": "1796656426787-32",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 19045,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:46.787Z"
+  },
+  {
+    "id": "1796656426771-31",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 19076,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:46.771Z"
+  },
+  {
+    "id": "1796656424247-30",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:44.247Z"
+  },
+  {
+    "id": "1796656424246-29",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:44.246Z"
+  },
+  {
+    "id": "1796656424246-28",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:44.246Z"
+  },
+  {
+    "id": "1796656424244-27",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:44.244Z"
+  },
+  {
+    "id": "1796656424213-26",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:44.213Z"
+  },
+  {
+    "id": "1796656423781-25",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 16039,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:43.781Z"
+  },
+  {
+    "id": "1796656423778-24",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 16036,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:43.778Z"
+  },
+  {
+    "id": "1796656423777-23",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 16034,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:43.776Z"
+  },
+  {
+    "id": "1796656423775-22",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 16033,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:43.775Z"
+  },
+  {
+    "id": "1796656423760-21",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 16065,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:43.760Z"
+  },
+  {
+    "id": "1796656421156-20",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:41.156Z"
+  },
+  {
+    "id": "1796656421155-19",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:41.155Z"
+  },
+  {
+    "id": "1796656421154-18",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:41.154Z"
+  },
+  {
+    "id": "1796656421153-17",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:41.153Z"
+  },
+  {
+    "id": "1796656421121-16",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:41.121Z"
+  },
+  {
+    "id": "1796656420768-15",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 13026,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:40.768Z"
+  },
+  {
+    "id": "1796656420767-14",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 13025,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:40.767Z"
+  },
+  {
+    "id": "1796656420765-13",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 13023,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:40.765Z"
+  },
+  {
+    "id": "1796656420764-12",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 13022,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:40.764Z"
+  },
+  {
+    "id": "1796656420748-11",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 13053,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:40.748Z"
+  },
+  {
+    "id": "1796656418055-10",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:38.055Z"
+  },
+  {
+    "id": "1796656418054-9",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:38.054Z"
+  },
+  {
+    "id": "1796656418053-8",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:38.053Z"
+  },
+  {
+    "id": "1796656418051-7",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:38.051Z"
+  },
+  {
+    "id": "1796656418020-6",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T15:13:38.020Z"
+  },
+  {
+    "id": "1796656417760-5",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 10017,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:37.759Z"
+  },
+  {
+    "id": "1796656417758-4",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 10016,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:37.758Z"
+  },
+  {
+    "id": "1796656417757-3",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 10015,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:37.757Z"
+  },
+  {
+    "id": "1796656417755-2",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 10013,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:37.755Z"
+  },
+  {
+    "id": "1796656417739-1",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 10044,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T15:13:37.739Z"
+  },
+  {
+    "id": "1796652990264-80",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:30.264Z"
+  },
+  {
+    "id": "1796652990248-79",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:30.248Z"
+  },
+  {
+    "id": "1796652990236-78",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:30.236Z"
+  },
+  {
+    "id": "1796652990234-77",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:30.234Z"
+  },
+  {
+    "id": "1796652989804-76",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 29450,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:29.804Z"
+  },
+  {
+    "id": "1796652989802-75",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 28964,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:29.802Z"
+  },
+  {
+    "id": "1796652989799-74",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 29445,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:29.799Z"
+  },
+  {
+    "id": "1796652989782-73",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 28944,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:29.782Z"
+  },
+  {
+    "id": "1796652987179-72",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:27.179Z"
+  },
+  {
+    "id": "1796652987164-71",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:27.164Z"
+  },
+  {
+    "id": "1796652987148-70",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:27.148Z"
+  },
+  {
+    "id": "1796652987147-69",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:27.147Z"
+  },
+  {
+    "id": "1796652986795-68",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 26441,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:26.795Z"
+  },
+  {
+    "id": "1796652986793-67",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 25955,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:26.793Z"
+  },
+  {
+    "id": "1796652986791-66",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 26437,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:26.791Z"
+  },
+  {
+    "id": "1796652986776-65",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 25938,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:26.776Z"
+  },
+  {
+    "id": "1796652984064-64",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:24.064Z"
+  },
+  {
+    "id": "1796652984062-63",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:24.062Z"
+  },
+  {
+    "id": "1796652984033-62",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:24.033Z"
+  },
+  {
+    "id": "1796652984031-61",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:24.031Z"
+  },
+  {
+    "id": "1796652983786-60",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 23432,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:23.786Z"
+  },
+  {
+    "id": "1796652983784-59",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 22946,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:23.784Z"
+  },
+  {
+    "id": "1796652983781-58",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 23427,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:23.781Z"
+  },
+  {
+    "id": "1796652983765-57",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 22927,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:23.765Z"
+  },
+  {
+    "id": "1796652980973-56",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:20.973Z"
+  },
+  {
+    "id": "1796652980971-55",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:20.971Z"
+  },
+  {
+    "id": "1796652980942-54",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:20.942Z"
+  },
+  {
+    "id": "1796652980940-53",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:20.940Z"
+  },
+  {
+    "id": "1796652980777-52",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 20423,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:20.777Z"
+  },
+  {
+    "id": "1796652980776-51",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 19938,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:20.776Z"
+  },
+  {
+    "id": "1796652980775-50",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 20421,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:20.775Z"
+  },
+  {
+    "id": "1796652980763-49",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 19925,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:20.763Z"
+  },
+  {
+    "id": "1796652977880-48",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:17.880Z"
+  },
+  {
+    "id": "1796652977879-47",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:17.879Z"
+  },
+  {
+    "id": "1796652977850-46",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:17.849Z"
+  },
+  {
+    "id": "1796652977848-45",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:17.848Z"
+  },
+  {
+    "id": "1796652977772-44",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 17418,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:17.772Z"
+  },
+  {
+    "id": "1796652977771-43",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 16933,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:17.771Z"
+  },
+  {
+    "id": "1796652977769-42",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 17415,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:17.769Z"
+  },
+  {
+    "id": "1796652977753-41",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 16915,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:17.753Z"
+  },
+  {
+    "id": "1796652975270-40",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:15.270Z"
+  },
+  {
+    "id": "1796652974788-39",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:14.788Z"
+  },
+  {
+    "id": "1796652974787-38",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:14.787Z"
+  },
+  {
+    "id": "1796652974763-37",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 14408,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:14.762Z"
+  },
+  {
+    "id": "1796652974761-36",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 13923,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:14.761Z"
+  },
+  {
+    "id": "1796652974760-35",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:14.760Z"
+  },
+  {
+    "id": "1796652974756-34",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 14402,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:14.756Z"
+  },
+  {
+    "id": "1796652974740-33",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 13902,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:14.740Z"
+  },
+  {
+    "id": "1796652972215-32",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:12.215Z"
+  },
+  {
+    "id": "1796652972214-31",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:12.214Z"
+  },
+  {
+    "id": "1796652972181-30",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:12.181Z"
+  },
+  {
+    "id": "1796652972181-29",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:16:12.181Z"
+  },
+  {
+    "id": "1796652971758-28",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 11404,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:11.758Z"
+  },
+  {
+    "id": "1796652971757-27",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 10919,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:11.757Z"
+  },
+  {
+    "id": "1796652971742-26",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 11388,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:11.742Z"
+  },
+  {
+    "id": "1796652971725-25",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 10887,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:16:11.725Z"
+  },
+  {
+    "id": "1796652877455-24",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:14:37.455Z"
+  },
+  {
+    "id": "1796652877442-23",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:14:37.442Z"
+  },
+  {
+    "id": "1796652877439-22",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:14:37.439Z"
+  },
+  {
+    "id": "1796652877392-21",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:14:37.392Z"
+  },
+  {
+    "id": "1796652877320-20",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 16386,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:14:37.320Z"
+  },
+  {
+    "id": "1796652877277-19",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 16359,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:14:37.277Z"
+  },
+  {
+    "id": "1796652877266-18",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 16316,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:14:37.265Z"
+  },
+  {
+    "id": "1796652877260-17",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 16358,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:14:37.260Z"
+  },
+  {
+    "id": "1796652874365-16",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:14:34.365Z"
+  },
+  {
+    "id": "1796652874350-15",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:14:34.350Z"
+  },
+  {
+    "id": "1796652874348-14",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:14:34.348Z"
+  },
+  {
+    "id": "1796652874317-13",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 13383,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:14:34.317Z"
+  },
+  {
+    "id": "1796652874301-12",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:14:34.301Z"
+  },
+  {
+    "id": "1796652874277-11",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 13359,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:14:34.277Z"
+  },
+  {
+    "id": "1796652874262-10",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 13313,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:14:34.262Z"
+  },
+  {
+    "id": "1796652874258-9",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 13356,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:14:34.258Z"
+  },
+  {
+    "id": "1796652871765-8",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:14:31.765Z"
+  },
+  {
+    "id": "1796652871749-7",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:14:31.749Z"
+  },
+  {
+    "id": "1796652871733-6",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:14:31.733Z"
+  },
+  {
+    "id": "1796652871718-5",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "critical",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-07T14:14:31.718Z"
+  },
+  {
+    "id": "1796652871308-4",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 10374,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:14:31.308Z"
+  },
+  {
+    "id": "1796652871275-3",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 10357,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:14:31.275Z"
+  },
+  {
+    "id": "1796652871260-2",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 10311,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:14:31.260Z"
+  },
+  {
+    "id": "1796652871257-1",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "critical",
+    "severity": "critical",
+    "message": "Output tidak menghasilkan frame baru",
+    "issues": [
+      {
+        "code": "frame_stalled",
+        "severity": "critical",
+        "message": "Output tidak menghasilkan frame baru",
+        "stalledForMs": 10355,
+        "thresholdMs": 10000
+      }
+    ],
+    "occurredAt": "2026-12-07T14:14:31.257Z"
+  }
+]

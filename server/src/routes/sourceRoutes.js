@@ -15,6 +15,8 @@ const {
   createSource,
   updateSource,
   deleteSource,
+  getAccountStreamKey,
+  resetAccountStreamKey,
 } = require("../controllers/sourceController");
 
 /* =========================================================
@@ -33,6 +35,10 @@ router.use(requireAuth);
 /* =========================================================
    ROUTES
    ========================================================= */
+
+// Account-wide persistent RTMP key. Keep these routes before /:id.
+router.get("/stream-key", getAccountStreamKey);
+router.post("/stream-key/reset", resetAccountStreamKey);
 
 // GET all sources
 // Admin: seluruh Sources

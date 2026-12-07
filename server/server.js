@@ -1,89 +1,199 @@
-
 require("dotenv").config();
+
+/* =========================================================
+   REQUIRED ENVIRONMENT VALIDATION
+========================================================= */
+
+if (!process.env.SESSION_SECRET || !process.env.SESSION_SECRET.trim()) {
+  console.error("[Config] SESSION_SECRET is required in every environment.");
+  process.exit(1);
+}
+
 console.log("[Session Diagnostic]", {
-  nodeEnv: process.env.NODE_ENV,
-  sessionSecretLoaded: Boolean(process.env.SESSION_SECRET),
-  port: process.env.PORT,
+  nodeEnv: process.env.NODE_ENV || "development",
+  sessionSecretLoaded: true,
+  port: process.env.PORT || 5000,
 });
 
+// dotenv must be loaded and required variables validated before app.js
+// or any service reads process.env during module initialization.
 const app = require("./src/app");
-
 const authService = require("./src/services/authService");
-const { startRTMPServer } = require("./src/services/rtmpServer");
-
-const systemMonitorService = require(
-  "./src/services/systemMonitorService"
-);
-
-const channelLimitGrantService = require(
-  "./src/services/channelLimitGrantService"
-);
+const {
+  startRTMPServer,
+  stopRTMPServer,
+} = require("./src/services/rtmpServer");
+const systemMonitorService = require("./src/services/systemMonitorService");
+const channelLimitGrantService = require("./src/services/channelLimitGrantService");
 
 const PORT = Number(process.env.PORT) || 5000;
+const HOST = process.env.HOST || "0.0.0.0";
 
-// Alamat publik aplikasi, bukan alamat bind server internal.
+// Public URL is informational; HOST controls the internal listener binding.
 const PUBLIC_APP_URL = (
   process.env.APP_URL ||
   process.env.FRONTEND_URL ||
   "https://multistreams.id"
 ).replace(/\/+$/, "");
 
+const GRANT_MAINTENANCE_INTERVAL = 6 * 60 * 60 * 1000;
+
+let httpServer = null;
+let grantMaintenanceTimer = null;
+let shutdownPromise = null;
+let shuttingDown = false;
+
+/* =========================================================
+   SAFE BACKGROUND MAINTENANCE
+========================================================= */
+
+const runGrantMaintenanceSafely = () => {
+  try {
+    channelLimitGrantService.runGrantMaintenance();
+  } catch (error) {
+    // Keep the HTTP/RTMP services alive if an auxiliary maintenance pass fails.
+    console.error("[Channel Limit Grant] Maintenance invocation failed:", error.message);
+  }
+};
+
+/* =========================================================
+   GRACEFUL SHUTDOWN
+========================================================= */
+
+const closeHttpServer = () => {
+  if (!httpServer || !httpServer.listening) {
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve, reject) => {
+    httpServer.close((error) => {
+      if (error) return reject(error);
+      resolve();
+    });
+
+    // Stop accepting new connections while allowing active requests to finish.
+    if (typeof httpServer.closeIdleConnections === "function") {
+      httpServer.closeIdleConnections();
+    }
+  });
+};
+
+const shutdown = (signal = "shutdown", exitCode = 0) => {
+  if (shutdownPromise) return shutdownPromise;
+
+  shuttingDown = true;
+  console.log(`[Backend] ${signal} received. Starting graceful shutdown...`);
+
+  shutdownPromise = (async () => {
+    if (grantMaintenanceTimer) {
+      clearInterval(grantMaintenanceTimer);
+      grantMaintenanceTimer = null;
+    }
+
+    const shutdownErrors = [];
+
+    try {
+      await stopRTMPServer();
+    } catch (error) {
+      shutdownErrors.push(`RTMP: ${error.message}`);
+      console.error("[Backend] RTMP shutdown failed:", error);
+    }
+
+    try {
+      await closeHttpServer();
+    } catch (error) {
+      shutdownErrors.push(`HTTP: ${error.message}`);
+      console.error("[Backend] HTTP shutdown failed:", error);
+    }
+
+    if (shutdownErrors.length > 0) {
+      process.exitCode = 1;
+      console.error("[Backend] Shutdown completed with errors:", shutdownErrors.join(" | "));
+    } else {
+      process.exitCode = exitCode;
+      console.log("[Backend] Graceful shutdown completed.");
+    }
+  })();
+
+  return shutdownPromise;
+};
+
 /* =========================================================
    START BACKEND
-   ========================================================= */
+========================================================= */
 
 const startBackend = async () => {
   try {
-    // Sinkronisasi administrator sebelum API menerima login.
+    // Synchronize administrator before the API starts accepting login requests.
     await authService.syncAdminFromEnv();
 
-    const server = app.listen(PORT, () => {
-      console.log("------------------------------------");
-      console.log("MultiStream Backend Started");
-      console.log(`Public Website: ${PUBLIC_APP_URL}`);
-      console.log(`Public API: ${PUBLIC_APP_URL}/api`);
-      console.log(`Internal API Port: ${PORT}`);
-      console.log("------------------------------------");
+    httpServer = app.listen(PORT, HOST);
 
-      /* =====================================================
-         SYSTEM MONITOR
-         ===================================================== */
+    await new Promise((resolve, reject) => {
+      const onListening = () => {
+        httpServer.removeListener("error", onError);
+        resolve();
+      };
 
+      const onError = (error) => {
+        httpServer.removeListener("listening", onListening);
+        reject(error);
+      };
+
+      httpServer.once("listening", onListening);
+      httpServer.once("error", onError);
+    });
+
+    console.log("------------------------------------");
+    console.log("MultiStream Backend Started");
+    console.log(`Public Website: ${PUBLIC_APP_URL}`);
+    console.log(`Public API: ${PUBLIC_APP_URL}/api`);
+    console.log(`Internal API: ${HOST}:${PORT}`);
+    console.log("------------------------------------");
+
+    try {
       systemMonitorService.initializeSystemMonitor();
+    } catch (error) {
+      console.error("[System Monitor] Initialization failed:", error.message);
+    }
 
-      /* =====================================================
-         CHANNEL LIMIT GRANT MAINTENANCE
-         ===================================================== */
-
-      channelLimitGrantService.runGrantMaintenance();
-
-      setInterval(() => {
-        channelLimitGrantService.runGrantMaintenance();
-      }, 6 * 60 * 60 * 1000);
-
-      console.log(
-        "[Channel Limit Grant] Automatic expiration monitoring started."
-      );
-
-      /* =====================================================
-         START RTMP SERVER
-         ===================================================== */
-
-      startRTMPServer();
-    });
-
-    server.on("error", (error) => {
-      console.error("[Backend] Server Error:", error);
-      process.exit(1);
-    });
-  } catch (error) {
-    console.error(
-      "[Auth] Administrator synchronization failed:",
-      error.message
+    runGrantMaintenanceSafely();
+    grantMaintenanceTimer = setInterval(
+      runGrantMaintenanceSafely,
+      GRANT_MAINTENANCE_INTERVAL
     );
 
-    process.exit(1);
+    console.log("[Channel Limit Grant] Automatic expiration monitoring started.");
+
+    // RTMP startup is awaited so startup failures are not silently swallowed.
+    await startRTMPServer();
+
+    httpServer.on("error", (error) => {
+      console.error("[Backend] HTTP server error:", error);
+      void shutdown("HTTP server error", 1);
+    });
+  } catch (error) {
+    console.error("[Backend] Startup failed:", error);
+
+    if (httpServer?.listening) {
+      await shutdown("startup failure", 1);
+    } else {
+      process.exitCode = 1;
+    }
   }
 };
+
+process.once("SIGINT", () => {
+  void shutdown("SIGINT", 0);
+});
+
+process.once("SIGTERM", () => {
+  void shutdown("SIGTERM", 0);
+});
+
+process.on("unhandledRejection", (reason) => {
+  console.error("[Backend] Unhandled promise rejection:", reason);
+  void shutdown("unhandled promise rejection", 1);
+});
 
 startBackend();

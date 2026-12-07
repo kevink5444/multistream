@@ -15,7 +15,39 @@ const facebookTokenStorageService = require(
 const FRONTEND_URL =
   process.env.FRONTEND_URL ||
   "http://localhost:5173";
+/* =========================================================
+   TEMPORARY SESSION DIAGNOSTICS
+   ========================================================= */
 
+const getSessionDiagnostics = (req) => {
+  const cookieHeader = req.headers?.cookie || "";
+
+  const hasSessionCookie = cookieHeader
+    .split(";")
+    .some((part) =>
+      part.trim().startsWith("multistream.sid=")
+    );
+
+  const sessionFingerprint = req.sessionID
+    ? crypto
+        .createHash("sha256")
+        .update(req.sessionID)
+        .digest("hex")
+        .slice(0, 12)
+    : null;
+
+  return {
+    hasSession: Boolean(req.session),
+    sessionFingerprint,
+    hasSessionCookie,
+    hasAuthenticatedUser: Boolean(
+      req.session?.user?.id
+    ),
+    hasFacebookOAuthState: Boolean(
+      req.session?.facebookOAuthState
+    ),
+  };
+};
 /* =========================================================
    CONNECT FACEBOOK
    ========================================================= */
@@ -31,6 +63,10 @@ const connectFacebook = (req, res) => {
       userId: req.session?.user?.id || null,
       createdAt: Date.now(),
     };
+    console.info(
+  "[Facebook OAuth][Session Diagnostic] Connect request:",
+  getSessionDiagnostics(req)
+);
 
     const authUrl =
       facebookOAuthService.generateAuthUrl(
@@ -48,6 +84,10 @@ const connectFacebook = (req, res) => {
           message: "Failed to initiate Facebook OAuth.",
         });
       }
+      console.info(
+  "[Facebook OAuth][Session Diagnostic] Session saved before redirect:",
+  getSessionDiagnostics(req)
+);
 
       return res.redirect(authUrl);
     });
@@ -80,7 +120,10 @@ const facebookCallback = async (
       error,
       error_description,
     } = req.query;
-
+    console.info(
+  "[Facebook OAuth][Session Diagnostic] Callback request:",
+  getSessionDiagnostics(req)
+);
     /* ==========================================
        FACEBOOK AUTHORIZATION ERROR
        ========================================== */
@@ -117,13 +160,21 @@ const facebookCallback = async (
       req.session.facebookOAuthState;
 
     if (!sessionState) {
-      return res.redirect(
-        `${FRONTEND_URL}/oauth/facebook/callback?status=error&message=${encodeURIComponent(
-          "Facebook OAuth session is invalid."
-        )}`
-      );
-    }
+  console.error(
+    "[Facebook OAuth][Session Diagnostic] State missing on callback:",
+    getSessionDiagnostics(req)
+  );
 
+  return res.redirect(
+    `${FRONTEND_URL}/oauth/facebook/callback?status=error&message=${encodeURIComponent(
+      "Facebook OAuth session is invalid."
+    )}`
+  );
+}
+console.error(
+  "[Facebook OAuth][Session Diagnostic] State missing on callback:",
+  getSessionDiagnostics(req)
+);
     if (sessionState.state !== state) {
       delete req.session.facebookOAuthState;
 

@@ -1,5 +1,18 @@
 [
   {
+    "id": "1796648727099",
+    "userId": "admin_1795333246880",
+    "name": "tes23",
+    "type": "rtmp",
+    "status": "inactive",
+    "wasActive": true,
+    "settings": {
+      "inputStreamKey": "ms_live_294c8cfc2c932d0b3fb8960419ffd1baa9decaf76cd452d767e42c710f87275a"
+    },
+    "createdAt": "2026-12-07T13:05:27.099Z",
+    "updatedAt": "2026-12-07T15:13:57.417Z"
+  },
+  {
     "id": "1796569064650",
     "userId": "admin_1795333246880",
     "name": "test123",
@@ -7,7 +20,7 @@
     "status": "inactive",
     "wasActive": true,
     "settings": {
-      "inputStreamKey": "ms_live_0965895792541fb75ce10af5114d75f7ef2741f2769159d2fdee9a7a4335b620",
+      "inputStreamKey": "ms_live_294c8cfc2c932d0b3fb8960419ffd1baa9decaf76cd452d767e42c710f87275a",
       "deviceId": "",
       "rtmpUrl": "rtmp://localhost:1935/live",
       "device": "rtmp://localhost:1935/live",
@@ -15,7 +28,7 @@
       "fileSize": 0
     },
     "createdAt": "2026-12-06T14:57:44.650Z",
-    "updatedAt": "2026-12-06T16:56:18.543Z"
+    "updatedAt": "2026-12-07T13:05:54.670Z"
   },
   {
     "id": "1796041603318",
@@ -38,7 +51,7 @@
     "status": "inactive",
     "wasActive": true,
     "settings": {
-      "inputStreamKey": "ms_live_c6b393d36dd0aa7d13f26249754faf8e05940f3463d5352aded6c1baf4ed4520",
+      "inputStreamKey": "ms_live_a846eb61e41187dcdefb408a965c15a1aa828299ada09bcc82a67de629f9a504",
       "deviceId": "",
       "rtmpUrl": "rtmp://localhost:1935/live",
       "device": "rtmp://localhost:1935/live",
@@ -46,7 +59,7 @@
       "fileSize": 0
     },
     "createdAt": "2026-11-30T12:05:28.986Z",
-    "updatedAt": "2026-11-30T12:27:26.173Z"
+    "updatedAt": "2026-12-07T12:45:57.503Z"
   },
   {
     "id": "1795781080861",
@@ -129,10 +142,10 @@
       "device": "",
       "fileName": "",
       "fileSize": 0,
-      "inputStreamKey": "ms_live_6595a17014ded7141dd0ab5712fc93a6b95e4c3ffcfee4890bd1a000e15bdb9e"
+      "inputStreamKey": "ms_live_294c8cfc2c932d0b3fb8960419ffd1baa9decaf76cd452d767e42c710f87275a"
     },
     "createdAt": "2026-11-27T07:15:00.000Z",
-    "updatedAt": "2026-12-03T03:31:59.878Z"
+    "updatedAt": "2026-12-07T13:05:54.670Z"
   },
   {
     "id": "1795700340130",

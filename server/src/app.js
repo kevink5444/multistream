@@ -6,7 +6,7 @@
 const express = require("express");
 const cors = require("cors");
 const session = require("express-session");
-const FileStore = require("session-file-store")(session);
+const FileStoreFactory = require("session-file-store")(session);
 const fs = require("fs");
 const path = require("path");
 
@@ -91,13 +91,17 @@ app.use(express.urlencoded({ extended: true }));
    ========================================================= */
 
 const sessionDirectory = path.join(__dirname, "..", "data", "sessions");
+
+// Persist sessions across backend restarts. Keep this directory private
+// and writable by the Node.js process on the VPS.
 fs.mkdirSync(sessionDirectory, { recursive: true, mode: 0o700 });
 
-const sessionStore = new FileStore({
+const sessionStore = new FileStoreFactory({
   path: sessionDirectory,
   ttl: 24 * 60 * 60,
   reapInterval: 60 * 60,
-  retries: 0,
+  retries: 1,
+  logFn: () => {},
 });
 
 app.use(
