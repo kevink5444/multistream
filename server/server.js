@@ -1,5 +1,10 @@
 
 require("dotenv").config();
+console.log("[Session Diagnostic]", {
+  nodeEnv: process.env.NODE_ENV,
+  sessionSecretLoaded: Boolean(process.env.SESSION_SECRET),
+  port: process.env.PORT,
+});
 
 const app = require("./src/app");
 

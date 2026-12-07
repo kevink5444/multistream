@@ -263,6 +263,15 @@ const createDestination = (data, user) => {
     "pending"
   );
 
+  const facebookTargetType =
+    cleanPlatform === "facebook"
+      ? normalizeString(data.metadata?.facebookTargetType || data.facebookTargetType || "page").toLowerCase()
+      : null;
+
+  if (cleanPlatform === "facebook" && !["page", "profile"].includes(facebookTargetType)) {
+    throw new Error("Facebook destination type must be page or profile.");
+  }
+
   const hasStreamConfiguration =
     Boolean(cleanStreamUrl && cleanStreamKey);
 
@@ -295,7 +304,7 @@ const createDestination = (data, user) => {
     streamUrl: cleanStreamUrl,
     ...(data.metadata && typeof data.metadata === "object"
       ? {
-          facebookTargetType: data.metadata.facebookTargetType || null,
+          facebookTargetType: facebookTargetType || data.metadata.facebookTargetType || null,
           facebookPageId: data.metadata.facebookPageId || null,
           facebookTargetName: data.metadata.facebookTargetName || null,
           facebookLiveVideoId: data.metadata.facebookLiveVideoId || null,
@@ -391,6 +400,19 @@ const updateDestination = (id, data, user) => {
     }
 
     sanitizedData.connectionMethod = cleanConnectionMethod;
+  }
+
+  /* FACEBOOK TARGET METADATA */
+
+  if (normalizePlatform(sanitizedData.platform || existingDestination.platform) === "facebook") {
+    const suppliedTargetType = data.metadata?.facebookTargetType || data.facebookTargetType;
+    if (suppliedTargetType !== undefined) {
+      const targetType = normalizeString(suppliedTargetType).toLowerCase();
+      if (!["page", "profile"].includes(targetType)) {
+        throw new Error("Facebook destination type must be page or profile.");
+      }
+      sanitizedData.facebookTargetType = targetType;
+    }
   }
 
   /* STATUS */

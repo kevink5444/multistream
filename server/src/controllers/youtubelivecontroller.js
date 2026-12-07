@@ -162,6 +162,7 @@ const createLiveConfiguration = async (req, res) => {
         {
             name: title.trim(),
             platform: "youtube",
+            connectionMethod: "automatic",
             status: "connected",
             streamUrl:
                 configuration.rtmp.serverUrl,

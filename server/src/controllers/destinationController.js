@@ -247,6 +247,7 @@ const createDestination = (req, res) => {
       streamKey,
       streamUrl,
       connectionMethod,
+      metadata,
     } = req.body || {};
 
     /* =====================================================
@@ -281,6 +282,7 @@ const createDestination = (req, res) => {
           streamKey,
           streamUrl,
           connectionMethod,
+          metadata,
         },
         req.session.user
       );

@@ -524,10 +524,11 @@
     "name": "test1",
     "platform": "facebook",
     "connectionMethod": "automatic",
-    "status": "connected",
+    "status": "disabled",
     "streamKey": "2446731129405810?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab4n10K8ZH7J3tvgryHrJDSr",
     "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
-    "createdAt": "2026-12-02T14:56:52.343Z"
+    "createdAt": "2026-12-02T14:56:52.343Z",
+    "updatedAt": "2026-12-06T14:11:16.884Z"
   },
   {
     "id": 61,
@@ -535,10 +536,11 @@
     "name": "test1",
     "platform": "facebook",
     "connectionMethod": "automatic",
-    "status": "connected",
+    "status": "disabled",
     "streamKey": "2446732906072299?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab4j561jvfYaX7KbfV0ic40s",
     "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
-    "createdAt": "2026-12-02T14:58:01.417Z"
+    "createdAt": "2026-12-02T14:58:01.417Z",
+    "updatedAt": "2026-12-06T14:11:16.884Z"
   },
   {
     "id": 62,
@@ -546,10 +548,11 @@
     "name": "test1",
     "platform": "facebook",
     "connectionMethod": "automatic",
-    "status": "connected",
+    "status": "disabled",
     "streamKey": "2446738702738386?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab7U-xYZRSZHL1v_U4Verof6",
     "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
-    "createdAt": "2026-12-02T15:04:09.556Z"
+    "createdAt": "2026-12-02T15:04:09.556Z",
+    "updatedAt": "2026-12-06T14:11:16.884Z"
   },
   {
     "id": 63,
@@ -557,10 +560,11 @@
     "name": "test1",
     "platform": "facebook",
     "connectionMethod": "automatic",
-    "status": "connected",
+    "status": "disabled",
     "streamKey": "2446749519403971?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab6mve2R_pHseJh10m3PcNbT",
     "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
-    "createdAt": "2026-12-02T15:14:57.833Z"
+    "createdAt": "2026-12-02T15:14:57.833Z",
+    "updatedAt": "2026-12-06T14:11:16.884Z"
   },
   {
     "id": 64,
@@ -572,5 +576,140 @@
     "streamKey": "1530239312345231?s_bl=1&s_fbp=sin2-3&s_ow=10&s_prp=cgk2-1&s_sw=0&s_tids=1&s_vt=ig&a=Ab4kqb5A37VqeG9_oqzEXXg5",
     "streamUrl": "rtmps://edgetee-upload-cgk2-1.xx.fbcdn.net:443/rtmp",
     "createdAt": "2026-12-03T03:27:12.667Z"
+  },
+  {
+    "id": 65,
+    "userId": "admin_1795333246880",
+    "name": "test2",
+    "platform": "facebook",
+    "connectionMethod": "automatic",
+    "status": "disabled",
+    "streamKey": "2451286668950256?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab4FOLTejCTKZM4srdQCQtu2",
+    "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
+    "facebookTargetType": "profile",
+    "facebookPageId": null,
+    "facebookTargetName": "Nathaniel Kevin",
+    "facebookLiveVideoId": "2451286668950256",
+    "createdAt": "2026-12-06T14:11:16.879Z",
+    "updatedAt": "2026-12-06T15:09:42.051Z"
+  },
+  {
+    "id": 66,
+    "userId": "admin_1795333246880",
+    "name": "test123",
+    "platform": "youtube",
+    "connectionMethod": "automatic",
+    "status": "connected",
+    "streamKey": "tbxh-cq0h-tcyd-pvaf-f7cg",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-12-06T14:56:16.383Z",
+    "updatedAt": "2026-12-06T14:59:37.715Z"
+  },
+  {
+    "id": 67,
+    "userId": "admin_1795333246880",
+    "name": "test123",
+    "platform": "youtube",
+    "connectionMethod": "automatic",
+    "status": "connected",
+    "streamKey": "ktb7-gmyu-91fb-0usf-534u",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-12-06T14:59:49.371Z"
+  },
+  {
+    "id": 68,
+    "userId": "admin_1795333246880",
+    "name": "test12212",
+    "platform": "youtube",
+    "connectionMethod": "automatic",
+    "status": "connected",
+    "streamKey": "7bfx-ka6w-bw0t-1ud3-crzh",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-12-06T15:08:52.266Z"
+  },
+  {
+    "id": 69,
+    "userId": "admin_1795333246880",
+    "name": "test1",
+    "platform": "facebook",
+    "connectionMethod": "automatic",
+    "status": "disabled",
+    "streamKey": "2451347902277466?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab7Fy5N-t245sAvWOLHcnvrM",
+    "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
+    "facebookTargetType": "profile",
+    "facebookPageId": null,
+    "facebookTargetName": "Nathaniel Kevin",
+    "facebookLiveVideoId": "2451347902277466",
+    "createdAt": "2026-12-06T15:09:42.045Z",
+    "updatedAt": "2026-12-06T15:35:08.321Z"
+  },
+  {
+    "id": 70,
+    "userId": "admin_1795333246880",
+    "name": "test2",
+    "platform": "facebook",
+    "connectionMethod": "automatic",
+    "status": "disabled",
+    "streamKey": "2451373562274900?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab6qyxz0TE-2faXgc77Svx0c",
+    "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
+    "facebookTargetType": "profile",
+    "facebookPageId": null,
+    "facebookTargetName": "Nathaniel Kevin",
+    "facebookLiveVideoId": "2451373562274900",
+    "createdAt": "2026-12-06T15:35:08.315Z",
+    "updatedAt": "2026-12-06T16:09:49.429Z"
+  },
+  {
+    "id": 71,
+    "userId": "admin_1795333246880",
+    "name": "test3",
+    "platform": "facebook",
+    "connectionMethod": "automatic",
+    "status": "disabled",
+    "streamKey": "2451408795604710?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab5vembFRPv8wgt5Qx4U9Z-9",
+    "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
+    "facebookTargetType": "profile",
+    "facebookPageId": null,
+    "facebookTargetName": "Nathaniel Kevin",
+    "facebookLiveVideoId": "2451408795604710",
+    "createdAt": "2026-12-06T16:09:49.423Z",
+    "updatedAt": "2026-12-06T16:52:42.686Z"
+  },
+  {
+    "id": 72,
+    "userId": "admin_1795333246880",
+    "name": "test1234",
+    "platform": "youtube",
+    "connectionMethod": "automatic",
+    "status": "connected",
+    "streamKey": "zc00-1ahy-8c9m-3ekw-3hbw",
+    "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
+    "createdAt": "2026-12-06T16:51:59.202Z"
+  },
+  {
+    "id": 73,
+    "userId": "admin_1795333246880",
+    "name": "test1234",
+    "platform": "facebook",
+    "connectionMethod": "automatic",
+    "status": "connected",
+    "streamKey": "2451450952267161?s_bl=1&s_ow=10&s_psm=1&s_pub=1&s_sw=0&s_tids=1&s_vt=api-s&a=Ab7uII6Rils6-ZEOK81FNOF9",
+    "streamUrl": "rtmps://live-api-s.facebook.com:443/rtmp",
+    "facebookTargetType": "profile",
+    "facebookPageId": null,
+    "facebookTargetName": "Nathaniel Kevin",
+    "facebookLiveVideoId": "2451450952267161",
+    "createdAt": "2026-12-06T16:52:42.679Z"
+  },
+  {
+    "id": 74,
+    "userId": "admin_1795333246880",
+    "name": "ig1",
+    "platform": "instagram",
+    "connectionMethod": "manual",
+    "status": "connected",
+    "streamKey": "1059943253783636?s_bl=1&s_fbp=sin2-3&s_ow=10&s_prp=cgk2-1&s_sw=0&s_tids=1&s_vt=ig&a=Ab4VRTLk8eTwVItAOY8wShre",
+    "streamUrl": "rtmps://edgetee-upload-cgk2-1.xx.fbcdn.net:443/rtmp",
+    "createdAt": "2026-12-06T16:55:36.392Z"
   }
 ]

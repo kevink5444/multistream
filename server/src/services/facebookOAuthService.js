@@ -416,6 +416,23 @@ const createLiveVideo = async ({
     );
   }
 const rtmp = splitRtmpStreamUrl(preferredStreamUrl);
+
+// Safe diagnostics: never log the RTMP URL, stream key, or access token.
+try {
+  const parsedRtmpUrl = new URL(rtmp.fullStreamUrl);
+  console.info("[Facebook Live RTMP] Stream endpoint prepared", {
+    sourceField: details.secure_stream_url ? "secure_stream_url" : "stream_url",
+    protocol: parsedRtmpUrl.protocol,
+    hostname: parsedRtmpUrl.hostname,
+    port: parsedRtmpUrl.port || (parsedRtmpUrl.protocol === "rtmps:" ? "443" : "1935"),
+    pathSegments: parsedRtmpUrl.pathname.split("/").filter(Boolean).length,
+    queryParameterNames: [...new URLSearchParams(parsedRtmpUrl.search).keys()],
+    streamKeyLength: rtmp.streamKey.split("?")[0].length,
+  });
+} catch (diagnosticError) {
+  console.warn("[Facebook Live RTMP] Endpoint diagnostics unavailable.");
+}
+
 const liveProducerUrl = "https://www.facebook.com/live/producer";
 
 return {

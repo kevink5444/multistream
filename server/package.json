@@ -20,7 +20,8 @@
     "express-session": "^1.19.0",
     "googleapis": "^190.0.0",
     "node-media-server": "^4.4.6",
-    "nodemailer": "^10.6.1"
+    "nodemailer": "^10.6.1",
+    "session-file-store": "^1.5.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

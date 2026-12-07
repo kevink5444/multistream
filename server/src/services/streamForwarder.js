@@ -301,11 +301,11 @@ function launchForwarder(
     { isRetry = false } = {}
 ) {
     if (activeForwarders.has(streamId)) {
-        console.warn(
-            `[Forwarder] Forwarder already active: ${streamId}`
+        console.log(
+            `[Forwarder] Existing FFmpeg process retained: ${streamId}`
         );
 
-        return false;
+        return true;
     }
 
     clearRetryTimer(streamId);
@@ -869,10 +869,10 @@ function startForwarder(
 
     if (activeForwarders.has(streamId)) {
         console.log(
-            `[Forwarder] Forwarder already active: ${streamId}`
+            `[Forwarder] Existing FFmpeg process retained for reconnect: ${streamId}`
         );
 
-        return false;
+        return true;
     }
 
     clearRetryTimer(streamId);

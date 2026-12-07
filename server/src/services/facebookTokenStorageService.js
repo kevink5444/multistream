@@ -213,11 +213,8 @@ const loadTokens = (userId = null) => {
   }
 
   if (userId) {
-    const userTokens = store.users?.[String(userId)] || null;
-
-    if (userTokens) {
-      return userTokens;
-    }
+    // Never expose an ownerless legacy token to a different authenticated user.
+    return store.users?.[String(userId)] || null;
   }
 
   return store.legacy || null;

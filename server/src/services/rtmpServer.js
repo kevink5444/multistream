@@ -4,6 +4,7 @@
    ========================================================= */
 
 const NodeMediaServer = require("node-media-server");
+const Context = require("node-media-server/src/core/context.js");
 
 const {
   startForwarder,
@@ -24,9 +25,10 @@ if (!Number.isInteger(RTMP_PORT) || RTMP_PORT < 1 || RTMP_PORT > 65535) {
 }
 
 const RTMP_PUBLIC_HOST =
-  process.env.RTMP_PUBLIC_HOST || "localhost";
+  process.env.RTMP_PUBLIC_HOST || "multistreams.id";
 
 const config = {
+  bind: process.env.RTMP_BIND_HOST || "0.0.0.0",
   rtmp: {
     port: RTMP_PORT,
     chunk_size: 60000,
@@ -205,113 +207,32 @@ const updateSourceRuntimeStatus = (
 };
 
 /* =========================================================
-   RELEASE SOURCE SESSION LOCK
-========================================================= */
-
-const releaseSourceSession = (
-  sourceId,
-  sessionId
-) => {
-  if (!sourceId || !sessionId) {
-    return;
-  }
-
-  const currentSession =
-    activeSourceSessions.get(sourceId);
-
-  if (
-    currentSession === String(sessionId)
-  ) {
-    activeSourceSessions.delete(sourceId);
-  }
-};
-
-/* =========================================================
-   CLEANUP SESSION
+   SESSION BOOKKEEPING
+   Socket disconnect is not final: Node Media Server retains the
+   publisher for a 30-second reconnect grace period.
 ========================================================= */
 
 const cleanupSession = (sessionId) => {
-  if (!sessionId) {
-    return;
-  }
-
-  const source =
-    authorizedStreams.get(sessionId);
-
-  const sourceId = source
-    ? getSourceId(source)
-    : null;
-
-  try {
-    stopForwardersByStream(sessionId);
-  } catch (error) {
-    console.error(
-      "[Forwarder] Cleanup failed:",
-      error.message
-    );
-  }
-
-  if (source) {
-    const currentSession =
-      activeSourceSessions.get(sourceId);
-
-    /*
-      Only mark source inactive if this session
-      still owns the source publishing lock.
-    */
-
-    if (
-      currentSession === sessionId ||
-      !currentSession
-    ) {
-      updateSourceRuntimeStatus(
-        source,
-        "inactive"
-      );
-    }
-  }
-
-  processedStreams.delete(sessionId);
-  authorizedStreams.delete(sessionId);
-  rejectedSessions.delete(sessionId);
-
-  releaseSourceSession(
-    sourceId,
-    sessionId
-  );
+  if (!sessionId) return;
+  processedStreams.delete(String(sessionId));
+  authorizedStreams.delete(String(sessionId));
+  rejectedSessions.delete(String(sessionId));
 };
 
 /* =========================================================
    BIND SOCKET CLEANUP
 ========================================================= */
 
-const bindSocketCleanup = (
-  session,
-  sessionId
-) => {
-  if (
-    !session?.socket ||
-    session.socket._multistreamCleanupBound
-  ) {
-    return;
-  }
-
+const bindSocketCleanup = (session, sessionId) => {
+  if (!session?.socket || session.socket._multistreamCleanupBound) return;
   session.socket._multistreamCleanupBound = true;
 
   session.socket.on("close", () => {
-    console.log(
-      `[RTMP] Socket closed. Session: ${sessionId}`
-    );
-
-    cleanupSession(sessionId);
+    console.log(`[RTMP] Publisher socket closed; waiting for reconnect grace. Session: ${sessionId}`);
   });
 
-  session.socket.on("error", (err) => {
-    console.warn(
-      `[RTMP] Session socket error (${sessionId}): ${err.message}`
-    );
-
-    cleanupSession(sessionId);
+  session.socket.on("error", (error) => {
+    console.warn(`[RTMP] Publisher socket error (${sessionId}): ${error.message}`);
   });
 };
 
@@ -344,15 +265,8 @@ function rejectSession(
     to the rejected session.
   */
 
-  for (
-    const [
-      sourceId,
-      lockedSessionId,
-    ] of activeSourceSessions.entries()
-  ) {
-    if (
-      lockedSessionId === sessionId
-    ) {
+  for (const [sourceId, lock] of activeSourceSessions.entries()) {
+    if (lock?.activeSessionId === sessionId) {
       activeSourceSessions.delete(sourceId);
     }
   }
@@ -610,6 +524,81 @@ const validateDestination = (destination) => {
 };
 
 /* =========================================================
+   SYNCHRONOUS PUBLISH AUTHENTICATION
+
+   NMS 4.4.6 defines BroadcastServer.postPublish as an instance class
+   field (arrow function), not a prototype method. The package's
+   broadcast_server.js calls this Context hook before accepting a publisher.
+========================================================= */
+
+const getClientAddress = (ip) => String(ip || "").replace(/:\d+$/, "");
+
+Context.multistreamAuthorizePublish = function multistreamAuthorizePublish(session) {
+  const sessionId = getSessionId(session);
+  const streamPath = getStreamPath(session);
+  const streamKey = extractStreamKey(streamPath);
+
+  if (!sessionId || !streamKey) {
+    return "Invalid RTMP publish session or stream path";
+  }
+
+  let source;
+  try {
+    source = sourceService.getSourceByStreamKey(streamKey);
+  } catch (error) {
+    console.error("[RTMP] Source lookup failed:", error.message);
+    return "Source authentication failed";
+  }
+
+  if (!source) return "Invalid Input Stream Key";
+
+  const sourceId = getSourceId(source);
+  if (!sourceId || !source.userId) return "Source owner or source ID is missing";
+
+  const clientAddress = getClientAddress(session.ip);
+  const currentLock = activeSourceSessions.get(String(sourceId));
+  const isGraceReconnect = Boolean(
+    currentLock &&
+    this._publishGraceTimer !== null &&
+    this.publisher &&
+    getClientAddress(this.publisher.ip) === clientAddress &&
+    currentLock.clientAddress === clientAddress
+  );
+
+  if (currentLock && !isGraceReconnect) {
+    return "Source is already publishing from another active connection";
+  }
+
+  const previousLock = currentLock || null;
+  activeSourceSessions.set(String(sourceId), {
+    source,
+    clientAddress,
+    activeSessionId: sessionId,
+    startedAt: previousLock?.startedAt || new Date().toISOString(),
+  });
+  authorizedStreams.set(sessionId, source);
+  rejectedSessions.delete(sessionId);
+  bindSocketCleanup(session, sessionId);
+
+  console.log(`[RTMP] Source authenticated: ${sourceId}; session ${sessionId}`);
+  return null;
+};
+
+Context.multistreamPublishRejected = (session, reason) => {
+  const sessionId = getSessionId(session);
+  if (!sessionId) return;
+  const source = authorizedStreams.get(sessionId);
+  const sourceId = source ? String(getSourceId(source) || "") : "";
+  authorizedStreams.delete(sessionId);
+  processedStreams.delete(sessionId);
+  if (sourceId) {
+    const lock = activeSourceSessions.get(sourceId);
+    if (lock?.activeSessionId === sessionId) activeSourceSessions.delete(sourceId);
+  }
+  console.warn(`[RTMP] NMS rejected publish (${sessionId}): ${reason}`);
+};
+
+/* =========================================================
    RTMP CONNECTION EVENTS
 ========================================================= */
 
@@ -630,160 +619,12 @@ nms.on("postConnect", (id) => {
 ========================================================= */
 
 nms.on("prePublish", (session) => {
-  const sessionId =
-    getSessionId(session);
-
-  const streamPath =
-    getStreamPath(session);
-
-  if (!sessionId) {
-    console.error(
-      "[RTMP] Invalid session received in prePublish"
-    );
-
-    rejectSession(
-      session,
-      "Invalid session"
-    );
-
-    return;
-  }
-
-  bindSocketCleanup(
-    session,
-    sessionId
-  );
-
+  const sessionId = getSessionId(session);
+  bindSocketCleanup(session, sessionId);
   console.log("------------------------------------");
-  console.log("[RTMP] Publish attempt");
-  console.log(`Session ID: ${sessionId}`);
-  console.log(
-    `Stream Path: ${sanitizeStreamPath(streamPath)}`
-  );
-  console.log("------------------------------------");
-
-  /* =====================================================
-     STREAM PATH VALIDATION
-  ===================================================== */
-
-  const streamKey =
-    extractStreamKey(streamPath);
-
-  if (!streamKey) {
-    rejectSession(
-      session,
-      "Invalid RTMP application or stream path"
-    );
-
-    return;
-  }
-
-  /* =====================================================
-     SOURCE AUTHENTICATION
-  ===================================================== */
-
-  let source = null;
-
-  try {
-    source =
-      sourceService.getSourceByStreamKey(
-        streamKey
-      );
-  } catch (error) {
-    console.error(
-      "[RTMP] Source lookup failed:",
-      error.message
-    );
-
-    rejectSession(
-      session,
-      "Source lookup failed"
-    );
-
-    return;
-  }
-
-  if (!source) {
-    rejectSession(
-      session,
-      "Invalid Input Stream Key"
-    );
-
-    return;
-  }
-
-  /* =====================================================
-     SOURCE ID VALIDATION
-  ===================================================== */
-
-  const sourceId =
-    getSourceId(source);
-
-  if (!sourceId) {
-    rejectSession(
-      session,
-      "Source ID is missing"
-    );
-
-    return;
-  }
-
-  /* =====================================================
-     OWNER VALIDATION
-  ===================================================== */
-
-  if (!source.userId) {
-    rejectSession(
-      session,
-      "Source owner is missing"
-    );
-
-    return;
-  }
-
-  /* =====================================================
-     PREVENT DUPLICATE SOURCE PUBLISHING
-  ===================================================== */
-
-  const existingSession =
-    activeSourceSessions.get(sourceId);
-
-  if (
-    existingSession &&
-    existingSession !== sessionId
-  ) {
-    rejectSession(
-      session,
-      "Source is already publishing"
-    );
-
-    return;
-  }
-
-  /* =====================================================
-     AUTHORIZE SESSION
-  ===================================================== */
-
-  authorizedStreams.set(
-    sessionId,
-    source
-  );
-
-  activeSourceSessions.set(
-    sourceId,
-    sessionId
-  );
-
-  rejectedSessions.delete(sessionId);
-
-  console.log("------------------------------------");
-  console.log("[RTMP] Stream Key authenticated");
-  console.log(`Session ID: ${sessionId}`);
-  console.log(`Source ID: ${sourceId}`);
-  console.log(
-    `Source Name: ${source.name || "Unnamed Source"}`
-  );
-  console.log(`Owner ID: ${source.userId}`);
+  console.log("[RTMP] Authenticated publish accepted by synchronous gate");
+  console.log(`Session ID: ${sessionId || "Unknown"}`);
+  console.log(`Stream Path: ${sanitizeStreamPath(getStreamPath(session))}`);
   console.log("------------------------------------");
 });
 
@@ -1022,14 +863,15 @@ nms.on("postPublish", (session) => {
           `${platform}_${index}`;
 
         const forwarderId =
-          `${sessionId}_destination_${destinationId}`;
+          `${sourceId}_destination_${destinationId}`;
 
         /* ================================================
            METADATA
         ================================================ */
 
         const metadata = {
-          streamId: sessionId,
+          // Stable logical stream identity; reconnect creates a new RTMP session ID.
+          streamId: sourceId,
           sourceId,
           sourceName:
             source.name || "Unnamed Source",
@@ -1102,48 +944,31 @@ nms.on("postPublish", (session) => {
 ========================================================= */
 
 nms.on("donePublish", (session) => {
-  const sessionId =
-    getSessionId(session);
+  const sessionId = getSessionId(session);
+  if (!sessionId) return;
 
-  if (!sessionId) {
-    return;
-  }
-
-  const streamPath =
-    getStreamPath(session);
-
-  const source =
-    authorizedStreams.get(sessionId);
-
-  const sourceId =
-    source ? getSourceId(source) : null;
+  const source = authorizedStreams.get(sessionId);
+  const sourceId = source ? String(getSourceId(source) || "") : "";
 
   console.log("------------------------------------");
-  console.log("[RTMP] Stream unpublished");
+  console.log("[RTMP] Publish ended after reconnect grace period");
   console.log(`Session ID: ${sessionId}`);
-  console.log(
-    `Stream Path: ${sanitizeStreamPath(streamPath)}`
-  );
-
-  if (source) {
-    console.log(`Source ID: ${sourceId}`);
-    console.log(`Owner ID: ${source.userId}`);
-  }
-
+  console.log(`Source ID: ${sourceId || "Unknown"}`);
   console.log("------------------------------------");
 
-  try {
-    const stoppedCount =
-      stopForwardersByStream(sessionId);
+  if (sourceId) {
+    try {
+      const stoppedCount = stopForwardersByStream(sourceId);
+      console.log(`[Forwarder] Final cleanup stopped ${stoppedCount} destination(s) for source ${sourceId}`);
+    } catch (error) {
+      console.error("[Forwarder] Final cleanup failed:", error.message);
+    }
 
-    console.log(
-      `[Forwarder] Stop requested for ${stoppedCount} destination(s)`
-    );
-  } catch (error) {
-    console.error(
-      "[Forwarder] Stop error:",
-      error.message
-    );
+    const lock = activeSourceSessions.get(sourceId);
+    if (lock && lock.activeSessionId === sessionId) {
+      activeSourceSessions.delete(sourceId);
+      updateSourceRuntimeStatus(source, "inactive");
+    }
   }
 
   cleanupSession(sessionId);
@@ -1151,21 +976,14 @@ nms.on("donePublish", (session) => {
 
 /* =========================================================
    CLIENT DISCONNECT
+   Do not clean publisher state here. NMS owns the 30-second
+   grace timer and emits donePublish only after it expires.
 ========================================================= */
 
 nms.on("doneConnect", (sessionOrId) => {
-  const sessionId =
-    getSessionId(sessionOrId);
-
-  if (!sessionId) {
-    return;
-  }
-
-  console.log(
-    `[RTMP] Client disconnected. Session: ${sessionId}`
-  );
-
-  cleanupSession(sessionId);
+  const sessionId = getSessionId(sessionOrId);
+  if (!sessionId) return;
+  console.log(`[RTMP] Client disconnected. Session: ${sessionId}; publisher cleanup deferred to donePublish.`);
 });
 
 /* =========================================================
@@ -1182,8 +1000,9 @@ function startRTMPServer() {
       `RTMP Ingest: rtmp://${RTMP_PUBLIC_HOST}:${RTMP_PORT}/live`
     );
     console.log(
-      "Input Stream Key: required and validated"
+      "Input Stream Key: required and synchronously validated"
     );
+    console.log("Reconnect Grace: 30 seconds; FFmpeg relays remain active during reconnect");
     console.log(
       "Destination Routing: owner-isolated"
     );

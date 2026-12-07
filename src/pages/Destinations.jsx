@@ -331,6 +331,10 @@ function DestinationModal({
 
   const [showKey, setShowKey] = useState(false);
 
+  const [facebookTargetType, setFacebookTargetType] = useState(
+    destination?.facebookTargetType || "page"
+  );
+
   const [connectionMethod, setConnectionMethod] = useState(
     ["instagram", "tiktok"].includes(destination?.platform)
       ? "manual"
@@ -459,6 +463,9 @@ function DestinationModal({
         ? { streamKey: trimmedStreamKey }
         : {}),
       status: "connected",
+      ...(platform === "facebook"
+        ? { metadata: { facebookTargetType } }
+        : {}),
     };
 
     try {
@@ -571,6 +578,28 @@ function DestinationModal({
             </select>
 
           </div>
+
+          {/* FACEBOOK TARGET TYPE */}
+
+          {platform === "facebook" && connectionMethod === "manual" && (
+            <div>
+              <label className="mb-2 block text-sm text-zinc-300">
+                Facebook Destination Type
+              </label>
+              <select
+                value={facebookTargetType}
+                onChange={(e) => setFacebookTargetType(e.target.value)}
+                disabled={saving}
+                className="w-full rounded-xl border border-white/10 bg-[#1c1c26] px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-500/50 disabled:opacity-50"
+              >
+                <option value="page">Facebook Page</option>
+                <option value="profile">Personal Profile</option>
+              </select>
+              <p className="mt-2 text-xs leading-5 text-zinc-500">
+                Use the RTMP server and stream key provided by Facebook Live Producer for the selected destination.
+              </p>
+            </div>
+          )}
 
           {/* CONNECTION METHOD */}
 

@@ -6,6 +6,9 @@
 const express = require("express");
 const cors = require("cors");
 const session = require("express-session");
+const FileStore = require("session-file-store")(session);
+const fs = require("fs");
+const path = require("path");
 
 // ROUTES
 const sourceRoutes = require("./routes/sourceRoutes");
@@ -87,25 +90,28 @@ app.use(express.urlencoded({ extended: true }));
    SESSION CONFIGURATION
    ========================================================= */
 
+const sessionDirectory = path.join(__dirname, "..", "data", "sessions");
+fs.mkdirSync(sessionDirectory, { recursive: true, mode: 0o700 });
+
+const sessionStore = new FileStore({
+  path: sessionDirectory,
+  ttl: 24 * 60 * 60,
+  reapInterval: 60 * 60,
+  retries: 0,
+});
+
 app.use(
   session({
     name: "multistream.sid",
-
+    store: sessionStore,
     secret: process.env.SESSION_SECRET,
-
     resave: false,
-
     saveUninitialized: false,
-
     proxy: isProduction,
-
     cookie: {
       httpOnly: true,
-
       secure: isProduction,
-
       sameSite: "lax",
-
       maxAge: 24 * 60 * 60 * 1000,
     },
   })

@@ -1,5 +1,23 @@
 [
   {
+    "id": "1796569064650",
+    "userId": "admin_1795333246880",
+    "name": "test123",
+    "type": "rtmp",
+    "status": "inactive",
+    "wasActive": true,
+    "settings": {
+      "inputStreamKey": "ms_live_0965895792541fb75ce10af5114d75f7ef2741f2769159d2fdee9a7a4335b620",
+      "deviceId": "",
+      "rtmpUrl": "rtmp://localhost:1935/live",
+      "device": "rtmp://localhost:1935/live",
+      "fileName": "",
+      "fileSize": 0
+    },
+    "createdAt": "2026-12-06T14:57:44.650Z",
+    "updatedAt": "2026-12-06T16:56:18.543Z"
+  },
+  {
     "id": "1796041603318",
     "userId": "user_1795709223413",
     "name": "test14",
@@ -10,7 +28,7 @@
       "inputStreamKey": "ms_live_a846eb61e41187dcdefb408a965c15a1aa828299ada09bcc82a67de629f9a504"
     },
     "createdAt": "2026-11-30T12:26:43.318Z",
-    "updatedAt": "2026-12-02T15:04:25.346Z"
+    "updatedAt": "2026-12-06T14:59:17.502Z"
   },
   {
     "id": "1796040328986",
