@@ -1,84 +1,62 @@
-
 import { useState } from "react";
 import { forgotPassword } from "../services/authService";
+import { useLanguage } from "../contexts/LanguageContext";
 import multistreamLogo from "../assets/multistreams-logo.webp";
 
-export default function ForgotPassword({
-  onNavigateLogin,
-}) {
-  const [email, setEmail] = useState("");
+export default function ForgotPassword({ onNavigateLogin }) {
+  const { language } = useLanguage();
+  const isIndonesian = language === "id";
 
+  const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  /* =========================================================
-     HANDLE SUBMIT
-     ========================================================= */
-
   const handleSubmit = async (event) => {
     event.preventDefault();
-
     setError("");
     setSuccess("");
 
     const normalizedEmail = email.trim();
 
     if (!normalizedEmail) {
-      setError("Email is required.");
+      setError(isIndonesian ? "Email wajib diisi." : "Email is required.");
       return;
     }
 
     setLoading(true);
 
     try {
-      const result = await forgotPassword
-        (email.trim());
-      
-
+      const result = await forgotPassword(normalizedEmail);
       setSuccess(result.message);
-
     } catch (error) {
       setError(error.message);
-
     } finally {
       setLoading(false);
     }
   };
 
-  /* =========================================================
-     RENDER
-     ========================================================= */
-
   return (
     <div className="min-h-screen bg-[#09090f] flex items-center justify-center p-6">
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#11111b] p-8">
-
-        {/* HEADER */}
         <div className="mb-8 flex flex-col items-center text-center">
           <img
             src={multistreamLogo}
             alt="Multistreams.id"
             className="mb-5 h-auto w-full max-w-[210px] object-contain"
           />
-
           <p className="text-sm text-gray-400">
-            Forgot your password?
+            {isIndonesian ? "Lupa kata sandi?" : "Forgot your password?"}
           </p>
         </div>
 
-        {/* DESCRIPTION */}
         <p className="mb-6 text-sm leading-6 text-gray-400">
-          Enter your email address and we'll send
-          you a link to reset your password.
+          {isIndonesian
+            ? "Masukkan alamat email Anda. Kami akan mengirimkan tautan untuk mengatur ulang kata sandi."
+            : "Enter your email address and we'll send you a link to reset your password."}
         </p>
 
-        {/* FORM */}
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-5"
-        >
-          {/* EMAIL */}
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label
               htmlFor="forgot-password-email"
@@ -86,14 +64,12 @@ export default function ForgotPassword({
             >
               Email
             </label>
-
             <input
               id="forgot-password-email"
               type="email"
               value={email}
               onChange={(event) => {
                 setEmail(event.target.value);
-
                 setError("");
                 setSuccess("");
               }}
@@ -105,33 +81,29 @@ export default function ForgotPassword({
             />
           </div>
 
-          {/* ERROR */}
           {error && (
             <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">
               {error}
             </div>
           )}
 
-          {/* SUCCESS */}
           {success && (
             <div className="rounded-lg border border-green-500/20 bg-green-500/10 p-3 text-sm leading-6 text-green-400">
               {success}
             </div>
           )}
 
-          {/* SUBMIT */}
           <button
             type="submit"
             disabled={loading || !email.trim()}
             className="w-full rounded-lg bg-indigo-600 py-3 font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading
-              ? "Sending..."
-              : "Send Reset Link"}
+              ? (isIndonesian ? "Mengirim..." : "Sending...")
+              : (isIndonesian ? "Kirim Tautan Reset" : "Send Reset Link")}
           </button>
         </form>
 
-        {/* BACK TO LOGIN */}
         <div className="mt-6 text-center">
           <button
             type="button"
@@ -139,10 +111,9 @@ export default function ForgotPassword({
             disabled={loading}
             className="text-sm text-indigo-400 transition hover:text-indigo-300 disabled:opacity-50"
           >
-            ← Back to Login
+            {isIndonesian ? "← Kembali ke Login" : "← Back to Login"}
           </button>
         </div>
-
       </div>
     </div>
   );

@@ -379,11 +379,18 @@ function DestinationModal({
   const handleAutomatic = () => {
     setError("");
 
+    if (platform === "tiktok") {
+      setConnectionMethod("manual");
+      setError(
+        "TikTok automatic publishing is not integrated yet. Switch to Manual and enter the Server URL and Stream Key provided by TikTok LIVE."
+      );
+      return;
+    }
+
     if (platform !== "youtube" && platform !== "facebook") {
       setError(
         "Automatic connection is currently available for YouTube and Facebook only."
       );
-
       return;
     }
 
@@ -610,7 +617,8 @@ function DestinationModal({
             </label>
 
             {(platform === "youtube" ||
-              platform === "facebook") ? (
+              platform === "facebook" ||
+              platform === "tiktok") ? (
 
               <div className="grid grid-cols-2 gap-3">
 
@@ -618,12 +626,12 @@ function DestinationModal({
 
                 <button
                   type="button"
-                  disabled={!isAutomaticAvailable || saving}
+                  disabled={saving}
                   onClick={handleAutomatic}
                   className={`rounded-xl border p-4 text-left transition ${
                     isAutomaticAvailable
                       ? "border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/15"
-                      : "cursor-not-allowed border-white/10 bg-white/[0.02] opacity-50"
+                      : "border-white/10 bg-white/[0.02] hover:bg-white/5"
                   }`}
                 >
 
@@ -646,19 +654,21 @@ function DestinationModal({
                   <p className="mt-2 text-xs text-zinc-500">
                     {platform === "youtube"
                       ? "YouTube Integration"
-                      : "Facebook Integration"}
+                      : platform === "facebook"
+                        ? "Facebook Integration"
+                        : "TikTok publishing integration"}
                   </p>
 
                   <span
                     className={`mt-3 inline-block rounded-full px-2 py-1 text-[10px] ${
                       isAutomaticAvailable
                         ? "bg-emerald-500/10 text-emerald-400"
-                        : "bg-white/5 text-zinc-500"
+                        : "bg-amber-500/10 text-amber-300"
                     }`}
                   >
                     {isAutomaticAvailable
                       ? "Available"
-                      : "Coming Soon"}
+                      : "Not integrated"}
                   </span>
 
                 </button>

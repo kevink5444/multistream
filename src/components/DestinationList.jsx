@@ -1,3 +1,5 @@
+
+import { useLanguage } from "../contexts/LanguageContext";
 import { useEffect, useState } from "react";
 
 import {
@@ -26,6 +28,9 @@ import {
 
 import { api } from "../services/api";
 
+
+
+const translateText = (value, language) => language === "id" ? ({"Success": "Berhasil", "Warning": "Peringatan", "Warnings": "Peringatan", "Error": "Kesalahan", "Errors": "Kesalahan", "Info": "Informasi", "All": "Semua", "Stable": "Stabil", "Live": "Live", "Edit": "Ubah", "Remove": "Hapus", "Cancel": "Batal", "Saving...": "Menyimpan...", "Save Changes": "Simpan Perubahan", "Add Destination": "Tambah Tujuan Streaming", "Edit Destination": "Ubah Tujuan Streaming", "Update your destination configuration": "Perbarui konfigurasi tujuan streaming Anda", "Add a new streaming destination": "Tambahkan tujuan streaming baru", "Destination name is required.": "Nama tujuan streaming wajib diisi.", "Server URL is required.": "URL server wajib diisi.", "Stream Key is required.": "Stream Key wajib diisi.", "Hide Stream Key": "Sembunyikan Stream Key", "Show Stream Key": "Tampilkan Stream Key", "Stream Key is hidden. Leave this field empty to keep the current key.": "Stream Key disembunyikan. Kosongkan kolom ini untuk mempertahankan key saat ini.", "Stream Key will be stored securely in your backend configuration.": "Stream Key akan disimpan dengan aman dalam konfigurasi backend Anda.", "Destination configuration is saved to the MultiStream backend. Streaming connection status is monitored separately by the streaming engine.": "Konfigurasi tujuan streaming disimpan di backend MultiStream. Status koneksi streaming dipantau secara terpisah oleh mesin streaming.", "Invalid destination data received from server.": "Data tujuan streaming yang diterima dari server tidak valid.", "Failed to load destinations.": "Gagal memuat tujuan streaming.", "Failed to delete destination.": "Gagal menghapus tujuan streaming.", "Are you sure you want to remove": "Apakah Anda yakin ingin menghapus", "Streaming Destinations": "Tujuan Streaming", "Manage all your streaming platforms from one place": "Kelola semua platform streaming Anda dari satu tempat", "Refresh": "Muat Ulang", "Ready": "Siap", "Disabled": "Nonaktif", "Needs Configuration": "Perlu Konfigurasi", "Total": "Total", "Loading destinations...": "Memuat tujuan streaming...", "No destinations available": "Belum ada tujuan streaming", "Add your first streaming destination to get started.": "Tambahkan tujuan streaming pertama Anda untuk memulai.", "Destination configuration is managed by the MultiStream backend.": "Konfigurasi tujuan streaming dikelola oleh backend MultiStream.", "More options for": "Opsi lainnya untuk", "Delete": "Hapus", "Server URL": "URL Server", "Stream Key": "Stream Key", "Not configured": "Belum dikonfigurasi", "CPU Usage": "Penggunaan CPU", "Upload Bandwidth": "Bandwidth Unggah", "Stream Bitrate": "Bitrate Streaming", "Performance Overview": "Ringkasan Performa", "Real-time streaming metrics": "Metrik streaming real-time", "Live simulation": "Simulasi live", "Updated every 2 seconds": "Diperbarui setiap 2 detik", "Show less activity": "Tampilkan lebih sedikit aktivitas", "View all activity": "Lihat semua aktivitas", "No activities found": "Tidak ada aktivitas", "There are no activities in this category.": "Tidak ada aktivitas dalam kategori ini.", "Activity Log": "Log Aktivitas", "Recent system activities": "Aktivitas sistem terbaru", "Reset activity filter": "Atur ulang filter aktivitas", "Getting Started": "Memulai", "Sources": "Sumber", "Destinations": "Tujuan Streaming", "Live Sessions": "Sesi Live", "Analytics": "Analitik", "Settings": "Pengaturan", "Getting Started with MultiStream": "Memulai dengan MultiStream", "Learn the basics of MultiStream and how to prepare your first streaming session.": "Pelajari dasar-dasar MultiStream dan cara menyiapkan sesi streaming pertama Anda.", "Open the Dashboard to monitor your application status.": "Buka Dashboard untuk memantau status aplikasi.", "Add your video and audio sources through the Sources menu.": "Tambahkan sumber video dan audio melalui menu Sources.", "Configure your streaming platforms through Destinations.": "Atur platform streaming melalui Destinations.", "Create a Live Session and select the sources and destinations you want to use.": "Buat sesi Live dan pilih sumber serta tujuan streaming yang ingin digunakan.", "Start your streaming session when everything is ready.": "Mulai sesi streaming setelah semuanya siap.", "How to Add a Stream Source": "Cara Menambahkan Sumber Streaming", "Learn how to add cameras, screen captures, video files, and audio sources.": "Pelajari cara menambahkan kamera, tangkapan layar, file video, dan sumber audio.", "Open the Sources menu from the sidebar.": "Buka menu Sources dari sidebar.", "Click Add Source.": "Klik Add Source.", "Choose the source type you want to add.": "Pilih jenis sumber yang ingin ditambahkan.", "Enter a source name.": "Masukkan nama sumber.", "Configure the source settings.": "Atur konfigurasi sumber.", "Save your source configuration.": "Simpan konfigurasi sumber Anda.", "Configure Streaming Destinations": "Mengatur Tujuan Streaming", "Connect your streaming platforms and configure destination settings.": "Hubungkan platform streaming dan atur konfigurasi tujuan streaming.", "Open the Destinations page.": "Buka halaman Destinations.", "Click Add Destination.": "Klik Add Destination.", "Choose your preferred streaming platform.": "Pilih platform streaming yang diinginkan.", "Enter the RTMP server URL.": "Masukkan URL server RTMP.", "Enter your stream key.": "Masukkan Stream Key Anda.", "Save your destination configuration.": "Simpan konfigurasi tujuan streaming.", "Test the connection before starting your stream.": "Uji koneksi sebelum memulai streaming.", "Create and Start a Live Session": "Membuat dan Memulai Sesi Live", "Learn how to combine multiple sources and destinations into one session.": "Pelajari cara menggabungkan beberapa sumber dan tujuan streaming dalam satu sesi.", "Open Live Sessions.": "Buka Live Sessions.", "Click Create Session.": "Klik Create Session.", "Enter a session name.": "Masukkan nama sesi.", "Select your streaming sources.": "Pilih sumber streaming Anda.", "Select one or more destinations.": "Pilih satu atau beberapa tujuan streaming.", "Review your configuration.": "Periksa kembali konfigurasi Anda.", "Create the session.": "Buat sesi.", "Click Start Streaming.": "Klik Start Streaming.", "Understanding Streaming Analytics": "Memahami Analitik Streaming", "Understand bitrate, FPS, CPU usage, and memory utilization.": "Pahami bitrate, FPS, penggunaan CPU, dan penggunaan memori.", "CPU Usage measures processor utilization.": "CPU Usage mengukur tingkat penggunaan prosesor.", "Memory Usage shows system memory consumption.": "Memory Usage menunjukkan penggunaan memori sistem.", "Bitrate measures the amount of video data transmitted per second.": "Bitrate mengukur jumlah data video yang dikirim setiap detik.", "FPS indicates how many video frames are transmitted per second.": "FPS menunjukkan jumlah frame video yang dikirim setiap detik.", "Monitor these values to identify streaming performance problems.": "Pantau nilai-nilai ini untuk mengidentifikasi masalah performa streaming.", "Configure Video and Audio Settings": "Mengatur Pengaturan Video dan Audio", "Adjust resolution, frame rate, encoder, bitrate, and audio settings.": "Sesuaikan resolusi, frame rate, encoder, bitrate, dan pengaturan audio.", "Open Settings.": "Buka Settings.", "Choose the Video tab to configure resolution and FPS.": "Pilih tab Video untuk mengatur resolusi dan FPS.", "Select the video encoder and encoding preset.": "Pilih encoder video dan preset encoding.", "Adjust the bitrate and keyframe interval.": "Sesuaikan bitrate dan interval keyframe.", "Open the Audio tab to configure audio bitrate and sample rate.": "Buka tab Audio untuk mengatur bitrate audio dan sample rate.", "Open Performance to configure optimization options.": "Buka Performance untuk mengatur opsi optimasi.", "Click Save Changes.": "Klik Save Changes.", "What is MultiStream?": "Apa itu MultiStream?", "MultiStream is an application concept designed to manage streaming sources, destinations, sessions, and performance monitoring from a centralized interface.": "MultiStream adalah aplikasi yang dirancang untuk mengelola sumber streaming, tujuan streaming, sesi, dan pemantauan performa melalui satu antarmuka terpusat.", "Can I stream to multiple platforms simultaneously?": "Apakah saya bisa melakukan streaming ke beberapa platform sekaligus?", "The application interface is designed to support multiple destinations in one streaming session. Actual simultaneous streaming functionality will be implemented during backend development.": "Antarmuka aplikasi dirancang untuk mendukung beberapa tujuan dalam satu sesi streaming. Fungsionalitas streaming simultan akan diterapkan pada tahap pengembangan backend.", "Why is my destination connection failing?": "Mengapa koneksi tujuan streaming saya gagal?", "Check your RTMP server URL, stream key, internet connection, and destination configuration. Make sure the streaming platform is ready to receive your broadcast.": "Periksa URL server RTMP, Stream Key, koneksi internet, dan konfigurasi tujuan streaming. Pastikan platform streaming siap menerima siaran Anda.", "What bitrate should I use?": "Berapa bitrate yang sebaiknya saya gunakan?", "The recommended bitrate depends on your output resolution, frame rate, platform requirements, and available upload bandwidth. Avoid using a bitrate that exceeds your stable upload capacity.": "Bitrate yang disarankan bergantung pada resolusi output, frame rate, persyaratan platform, dan bandwidth unggah yang tersedia. Hindari bitrate yang melebihi kapasitas unggah stabil Anda.", "Why is my CPU usage high?": "Mengapa penggunaan CPU saya tinggi?", "High CPU usage may be caused by encoding settings, multiple active streams, high resolution, high frame rate, or other running applications.": "Penggunaan CPU yang tinggi dapat disebabkan oleh pengaturan encoding, beberapa streaming aktif, resolusi tinggi, frame rate tinggi, atau aplikasi lain yang sedang berjalan.", "What is the difference between FPS and bitrate?": "Apa perbedaan FPS dan bitrate?", "FPS measures the number of frames transmitted per second. Bitrate measures the amount of data transmitted per second. Both affect stream quality and bandwidth requirements.": "FPS mengukur jumlah frame yang dikirim setiap detik. Bitrate mengukur jumlah data yang dikirim setiap detik. Keduanya memengaruhi kualitas streaming dan kebutuhan bandwidth.", "Are the current streaming features fully functional?": "Apakah seluruh fitur streaming saat ini sudah berfungsi sepenuhnya?", "The current project is still in frontend development. Some dashboard metrics, stream controls, and configuration features use simulated data and will be connected to the actual streaming backend later.": "Proyek saat ini masih dalam tahap pengembangan frontend. Beberapa metrik dashboard, kontrol streaming, dan fitur konfigurasi masih menggunakan data simulasi dan akan dihubungkan ke backend streaming sebenarnya pada tahap berikutnya.", "Search Results": "Hasil Pencarian", "Documentation": "Dokumentasi", "Browse our guides and tutorials": "Jelajahi panduan dan tutorial kami", "No articles found": "Artikel tidak ditemukan", "Try searching with different keywords.": "Coba gunakan kata kunci lain.", "Frequently Asked Questions": "Pertanyaan yang Sering Diajukan", "Answers to common questions.": "Jawaban untuk pertanyaan umum.", "Troubleshooting": "Pemecahan Masalah", "Check whether your source is enabled.": "Periksa apakah sumber Anda sudah diaktifkan.", "Verify your RTMP server URL and stream key.": "Pastikan URL server RTMP dan Stream Key sudah benar.", "Check your upload bandwidth.": "Periksa bandwidth unggah Anda.", "Reduce bitrate if your connection is unstable.": "Kurangi bitrate jika koneksi Anda tidak stabil.", "Monitor CPU and memory usage.": "Pantau penggunaan CPU dan memori.", "Need More Help?": "Butuh Bantuan Lebih Lanjut?", "More support options will be available in future releases.": "Pilihan dukungan lainnya akan tersedia pada rilis mendatang.", "MultiStream Documentation": "Dokumentasi MultiStream", "Close": "Tutup", "Connecting Facebook": "Menghubungkan Facebook", "Facebook Connected Successfully": "Facebook Berhasil Terhubung", "Authentication completed successfully.": "Autentikasi berhasil diselesaikan.", "This tab will close automatically.": "Tab ini akan tertutup secara otomatis.", "Connection Failed": "Koneksi Gagal", "Return to MultiStream": "Kembali ke MultiStream", "Connecting to Facebook": "Menghubungkan ke Facebook", "MultiStream is preparing your Facebook authentication.": "MultiStream sedang menyiapkan autentikasi Facebook.", "Redirecting to Facebook...": "Mengalihkan ke Facebook...", "MultiStream OAuth Authentication": "Autentikasi OAuth MultiStream", "Connecting YouTube": "Menghubungkan YouTube", "YouTube Connected Successfully": "YouTube Berhasil Terhubung", "Connecting to YouTube": "Menghubungkan ke YouTube", "MultiStream is preparing your YouTube authentication.": "MultiStream sedang menyiapkan autentikasi YouTube.", "Redirecting to Google...": "Mengalihkan ke Google...", "Creating YouTube Live": "Membuat YouTube Live", "Please wait while your Live Control Room is being prepared.": "Harap tunggu sementara Live Control Room Anda sedang disiapkan.", "Verifying Facebook connection...": "Memverifikasi koneksi Facebook...", "Facebook connection failed or was cancelled. Please try again.": "Koneksi Facebook gagal atau dibatalkan. Silakan coba kembali.", "Facebook account successfully connected to MultiStream.": "Akun Facebook berhasil terhubung dengan MultiStream.", "Facebook connection was not completed. Please try again.": "Koneksi Facebook belum berhasil. Silakan coba kembali.", "An error occurred while verifying the Facebook connection.": "Terjadi kesalahan saat memverifikasi koneksi Facebook.", "Verifying YouTube connection...": "Memverifikasi koneksi YouTube...", "YouTube account successfully connected to MultiStream.": "Akun YouTube berhasil terhubung dengan MultiStream.", "YouTube connection was not completed. Please try again.": "Koneksi YouTube belum berhasil. Silakan coba kembali.", "An error occurred while verifying the YouTube connection.": "Terjadi kesalahan saat memverifikasi koneksi YouTube.", "Bandwidth": "Bandwidth", "Experiencing streaming problems? Check your sources, destination configuration, network connection, and streaming settings before starting a session.": "Mengalami masalah streaming? Periksa sumber, konfigurasi tujuan streaming, koneksi jaringan, dan pengaturan streaming sebelum memulai sesi.", "Configured": "Dikonfigurasi", "Connecting": "Menghubungkan", "Connected": "Terhubung", "Failed": "Gagal", "Just now": "Baru saja", "2 minutes ago": "2 menit yang lalu", "3 minutes ago": "3 menit yang lalu", "5 minutes ago": "5 menit yang lalu", "8 minutes ago": "8 menit yang lalu", "Failed to save destination.": "Gagal menyimpan tujuan streaming."}[value] || value) : value;
 /* =========================================================
    PLATFORM CONFIGURATION
    ========================================================= */
@@ -195,6 +200,7 @@ function getDestinationDisplayStatus(destination) {
    ========================================================= */
 
 function DestinationStatusBadge({ destination }) {
+  const { language } = useLanguage();
   const statusConfig =
     getDestinationDisplayStatus(destination);
 
@@ -206,7 +212,7 @@ function DestinationStatusBadge({ destination }) {
     >
       <StatusIcon size={13} />
 
-      {statusConfig.label}
+      {translateText(statusConfig.label, language)}
     </span>
   );
 }
@@ -221,6 +227,7 @@ function DestinationModal({
   onSave,
   loading,
 }) {
+  const { language } = useLanguage();
   const isEditing = Boolean(destination);
 
   const [name, setName] = useState(
@@ -248,17 +255,17 @@ function DestinationModal({
     setError("");
 
     if (!name.trim()) {
-      setError("Destination name is required.");
+      setError(translateText("Destination name is required.", language));
       return;
     }
 
     if (!streamUrl.trim()) {
-      setError("Server URL is required.");
+      setError(translateText("Server URL is required.", language));
       return;
     }
 
     if (!isEditing && !streamKey.trim()) {
-      setError("Stream Key is required.");
+      setError(translateText("Stream Key is required.", language));
       return;
     }
 
@@ -287,7 +294,7 @@ function DestinationModal({
     try {
       await onSave(payload);
     } catch (err) {
-      setError(err.message || "Failed to save destination.");
+      setError(err.message || translateText("Failed to save destination.", language));
     }
   };
 
@@ -301,14 +308,14 @@ function DestinationModal({
           <div>
             <h2 className="text-base font-semibold text-white">
               {isEditing
-                ? "Edit Destination"
-                : "Add Destination"}
+                ? translateText("Edit Destination", language)
+                : translateText("Add Destination", language)}
             </h2>
 
             <p className="mt-1 text-xs text-slate-500">
               {isEditing
-                ? "Update your destination configuration"
-                : "Add a new streaming destination"}
+                ? translateText("Update your destination configuration", language)
+                : translateText("Add a new streaming destination", language)}
             </p>
           </div>
 
@@ -341,7 +348,7 @@ function DestinationModal({
               onChange={(event) =>
                 setName(event.target.value)
               }
-              placeholder="My YouTube Channel"
+              placeholder={language === "id" ? "Channel YouTube Saya" : "My YouTube Channel"}
               disabled={loading}
               className="w-full rounded-lg border border-white/10 bg-[#1c1c27] px-3 py-2.5 text-sm text-white outline-none placeholder:text-slate-600 focus:border-violet-500/50"
             />
@@ -371,7 +378,7 @@ function DestinationModal({
           {/* Server URL */}
           <div>
             <label className="mb-2 block text-xs font-medium text-slate-400">
-              Server URL
+              {translateText("Server URL", language)}
             </label>
 
             <input
@@ -389,7 +396,7 @@ function DestinationModal({
           {/* Stream Key */}
           <div>
             <label className="mb-2 block text-xs font-medium text-slate-400">
-              Stream Key
+              {translateText("Stream Key", language)}
             </label>
 
             <div className="relative">
@@ -401,8 +408,8 @@ function DestinationModal({
                 }
                 placeholder={
                   isEditing
-                    ? "Leave blank to keep existing Stream Key"
-                    : "Enter Stream Key"
+                    ? (language === "id" ? "Kosongkan untuk mempertahankan Stream Key saat ini" : "Leave blank to keep existing Stream Key")
+                    : (language === "id" ? "Masukkan Stream Key" : "Enter Stream Key")
                 }
                 disabled={loading}
                 className="w-full rounded-lg border border-white/10 bg-[#1c1c27] px-3 py-2.5 pr-12 text-sm text-white outline-none placeholder:text-slate-600 focus:border-violet-500/50"
@@ -416,8 +423,8 @@ function DestinationModal({
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 transition hover:text-white"
                 title={
                   showStreamKey
-                    ? "Hide Stream Key"
-                    : "Show Stream Key"
+                    ? (language === "id" ? "Sembunyikan Stream Key" : "Hide Stream Key")
+                    : (language === "id" ? "Tampilkan Stream Key" : "Show Stream Key")
                 }
               >
                 <ExternalLink size={15} />
@@ -426,8 +433,8 @@ function DestinationModal({
 
             <p className="mt-1 text-[10px] text-slate-500">
               {isEditing
-                ? "Stream Key is hidden. Leave this field empty to keep the current key."
-                : "Stream Key will be stored securely in your backend configuration."}
+                ? translateText("Stream Key is hidden. Leave this field empty to keep the current key.", language)
+                : translateText("Stream Key will be stored securely in your backend configuration.", language)}
             </p>
           </div>
 
@@ -457,7 +464,7 @@ function DestinationModal({
               disabled={loading}
               className="flex-1 rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/[0.07]"
             >
-              Cancel
+              {translateText("Cancel", language)}
             </button>
 
             <button
@@ -479,8 +486,8 @@ function DestinationModal({
                   <Save size={14} />
 
                   {isEditing
-                    ? "Save Changes"
-                    : "Add Destination"}
+                    ? translateText("Save Changes", language)
+                    : translateText("Add Destination", language)}
                 </>
               )}
             </button>
@@ -502,6 +509,7 @@ function DestinationCard({
   onEdit,
   onDelete,
 }) {
+  const { language } = useLanguage();
   const config = getPlatformConfig(
     destination.platform
   );
@@ -537,7 +545,7 @@ function DestinationCard({
             </h3>
 
             <p className="mt-1 text-xs text-slate-500">
-              {config.label}
+              {translateText(config.label, language)}
             </p>
           </div>
 
@@ -569,7 +577,7 @@ function DestinationCard({
                 className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/5 hover:text-white"
               >
                 <Settings2 size={14} />
-                Edit
+                {translateText("Edit", language)}
               </button>
 
               <button
@@ -581,7 +589,7 @@ function DestinationCard({
                 className="flex w-full items-center gap-2 border-t border-white/5 px-3 py-2.5 text-left text-xs text-red-400 transition hover:bg-red-500/5"
               >
                 <Trash2 size={14} />
-                Remove
+                {translateText("Remove", language)}
               </button>
 
             </div>
@@ -613,24 +621,24 @@ function DestinationCard({
         {/* Server URL */}
         <div>
           <p className="text-[10px] uppercase tracking-wider text-slate-500">
-            Server URL
+            {translateText("Server URL", language)}
           </p>
 
           <p className="mt-1 break-all rounded-lg border border-white/5 bg-black/20 px-3 py-2 text-xs text-slate-300">
-            {destination.streamUrl || "Not configured"}
+            {destination.streamUrl || translateText("Not configured", language)}
           </p>
         </div>
 
         {/* Stream Key */}
         <div>
           <p className="text-[10px] uppercase tracking-wider text-slate-500">
-            Stream Key
+            {translateText("Stream Key", language)}
           </p>
 
           <p className="mt-1 rounded-lg border border-white/5 bg-black/20 px-3 py-2 text-xs text-slate-300">
             {destination.streamKey
               ? "••••••••••••••••"
-              : "Not configured"}
+              : translateText("Not configured", language)}
           </p>
         </div>
 
@@ -645,7 +653,7 @@ function DestinationCard({
           className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/5 bg-white/[0.03] px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/[0.07] hover:text-white"
         >
           <Pencil size={14} />
-          Edit Destination
+          {translateText("Edit Destination", language)}
         </button>
 
         <button
@@ -668,6 +676,7 @@ function DestinationCard({
    ========================================================= */
 
 function DestinationList() {
+  const { language } = useLanguage();
   const [destinations, setDestinations] = useState([]);
 
   const [loading, setLoading] = useState(true);
@@ -707,7 +716,7 @@ function DestinationList() {
       );
 
       setError(
-        err.message || "Failed to load destinations."
+        err.message || translateText("Failed to load destinations.", language)
       );
     } finally {
       setLoading(false);
@@ -798,7 +807,7 @@ function DestinationList() {
 
   const handleDelete = async (destination) => {
     const confirmed = window.confirm(
-      `Are you sure you want to remove "${destination.name}"?`
+      `${translateText("Are you sure you want to remove", language)} "${destination.name}"?`
     );
 
     if (!confirmed) {
@@ -818,7 +827,7 @@ function DestinationList() {
       );
 
       setError(
-        err.message || "Failed to delete destination."
+        err.message || translateText("Failed to delete destination.", language)
       );
     }
   };
@@ -839,7 +848,7 @@ function DestinationList() {
             <div className="flex items-center gap-2">
 
               <h2 className="text-base font-semibold text-white">
-                Streaming Destinations
+                {translateText("Streaming Destinations", language)}
               </h2>
 
               <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs text-slate-400">
@@ -849,7 +858,7 @@ function DestinationList() {
             </div>
 
             <p className="mt-1 text-xs text-slate-500">
-              Manage all your streaming platforms from one place
+              {translateText("Manage all your streaming platforms from one place", language)}
             </p>
 
           </div>
@@ -868,7 +877,7 @@ function DestinationList() {
                 className={loading ? "animate-spin" : ""}
               />
 
-              Refresh
+              {translateText("Refresh", language)}
             </button>
 
             <button
@@ -878,7 +887,7 @@ function DestinationList() {
             >
               <Plus size={15} />
 
-              Add Destination
+              {translateText("Add Destination", language)}
             </button>
 
           </div>
@@ -898,7 +907,7 @@ function DestinationList() {
               />
 
               <span className="text-xs text-slate-500">
-                Ready
+                {translateText("Ready", language)}
               </span>
             </div>
 
@@ -918,7 +927,7 @@ function DestinationList() {
               />
 
               <span className="text-xs text-slate-500">
-                Disabled
+                {translateText("Disabled", language)}
               </span>
             </div>
 
@@ -938,7 +947,7 @@ function DestinationList() {
               />
 
               <span className="text-xs text-slate-500">
-                Needs Configuration
+                {translateText("Needs Configuration", language)}
               </span>
             </div>
 
@@ -958,7 +967,7 @@ function DestinationList() {
               />
 
               <span className="text-xs text-slate-500">
-                Total
+                {translateText("Total", language)}
               </span>
             </div>
 
@@ -995,7 +1004,7 @@ function DestinationList() {
             />
 
             <p className="text-sm text-slate-400">
-              Loading destinations...
+              {translateText("Loading destinations...", language)}
             </p>
           </div>
         )}
@@ -1026,11 +1035,11 @@ function DestinationList() {
             />
 
             <h3 className="mt-3 text-sm font-medium text-white">
-              No destinations available
+              {translateText("No destinations available", language)}
             </h3>
 
             <p className="mt-1 text-xs text-slate-500">
-              Add your first streaming destination to get started.
+              {translateText("Add your first streaming destination to get started.", language)}
             </p>
 
             <button
@@ -1040,7 +1049,7 @@ function DestinationList() {
             >
               <Plus size={14} />
 
-              Add Destination
+              {translateText("Add Destination", language)}
             </button>
 
           </div>
@@ -1055,7 +1064,7 @@ function DestinationList() {
           />
 
           <p className="text-xs text-slate-500">
-            Destination configuration is managed by the MultiStream backend.
+            {translateText("Destination configuration is managed by the MultiStream backend.", language)}
           </p>
 
         </div>

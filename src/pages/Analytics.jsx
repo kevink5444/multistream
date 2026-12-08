@@ -14,6 +14,12 @@ import {
 
 import { api } from "../services/api";
 
+import { useLanguage } from "../contexts/LanguageContext";
+
+const tx = (language, english, indonesian) =>
+  language === "id" ? indonesian : english;
+
+
 // ======================================================
 // HELPERS
 // ======================================================
@@ -46,11 +52,11 @@ function getUptime(connectedAt, now) {
   return Math.max(0, Math.floor((now - startTime) / 1000));
 }
 
-function getStatusConfig(status) {
+function getStatusConfig(status, language) {
   switch (status?.toLowerCase()) {
     case "connected":
       return {
-        label: "Connected",
+        label: tx(language, "Connected", "Terhubung"),
         color: "text-emerald-400",
         bg: "bg-emerald-500/10",
         dot: "bg-emerald-400",
@@ -58,7 +64,7 @@ function getStatusConfig(status) {
 
     case "connecting":
       return {
-        label: "Connecting",
+        label: tx(language, "Connecting", "Menghubungkan"),
         color: "text-yellow-400",
         bg: "bg-yellow-500/10",
         dot: "bg-yellow-400",
@@ -66,7 +72,7 @@ function getStatusConfig(status) {
 
     case "reconnecting":
       return {
-        label: "Reconnecting",
+        label: tx(language, "Reconnecting", "Menghubungkan ulang"),
         color: "text-orange-400",
         bg: "bg-orange-500/10",
         dot: "bg-orange-400",
@@ -74,7 +80,7 @@ function getStatusConfig(status) {
 
     case "failed":
       return {
-        label: "Failed",
+        label: tx(language, "Failed", "Gagal"),
         color: "text-red-400",
         bg: "bg-red-500/10",
         dot: "bg-red-400",
@@ -82,7 +88,7 @@ function getStatusConfig(status) {
 
     case "stopping":
       return {
-        label: "Stopping",
+        label: tx(language, "Stopping", "Menghentikan"),
         color: "text-orange-400",
         bg: "bg-orange-500/10",
         dot: "bg-orange-400",
@@ -90,7 +96,7 @@ function getStatusConfig(status) {
 
     case "stopped":
       return {
-        label: "Stopped",
+        label: tx(language, "Stopped", "Berhenti"),
         color: "text-zinc-400",
         bg: "bg-zinc-500/10",
         dot: "bg-zinc-500",
@@ -98,7 +104,7 @@ function getStatusConfig(status) {
 
     default:
       return {
-        label: status || "Unknown",
+        label: status || tx(language, "Unknown", "Tidak diketahui"),
         color: "text-zinc-400",
         bg: "bg-zinc-500/10",
         dot: "bg-zinc-500",
@@ -118,6 +124,7 @@ function OverviewItem({
   value,
   valueColor = "text-white",
 }) {
+  const { language } = useLanguage();
   return (
     <div className="flex items-center justify-between gap-4 rounded-xl border border-white/5 bg-black/20 p-4">
       <div className="flex min-w-0 items-center gap-3">
@@ -148,7 +155,8 @@ function OverviewItem({
 // ======================================================
 
 function DestinationStatus({ forwarder, now }) {
-  const statusConfig = getStatusConfig(forwarder.status);
+  const { language } = useLanguage();
+  const statusConfig = getStatusConfig(forwarder.status, language);
 
   const uptime = getUptime(forwarder.connectedAt, now);
 
@@ -215,6 +223,7 @@ function StreamOverview({
   activeCount,
   now,
 }) {
+  const { language } = useLanguage();
   const connectedForwarders = forwarders.filter(
     (item) => item.status === "connected"
   );
@@ -281,12 +290,12 @@ if (activeCount === 0) {
       {/* Header */}
       <div className="mb-5 flex items-center justify-between gap-3">
         <h3 className="font-semibold text-white">
-          Stream Overview
+          {tx(language, "Stream Overview", "Ringkasan Streaming")}
         </h3>
 
         <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs text-emerald-400">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          Live Data
+          {tx(language, "Live Data", "Data Langsung")}
         </span>
       </div>
 
@@ -322,7 +331,7 @@ if (activeCount === 0) {
       <div className="mt-6">
         <div className="mb-3 flex items-center justify-between">
           <h4 className="text-sm font-semibold text-white">
-            Destination Status
+            {tx(language, "Destination Status", "Status Tujuan")}
           </h4>
 
           <span className="text-xs text-zinc-500">
@@ -335,11 +344,11 @@ if (activeCount === 0) {
             <Circle className="mx-auto mb-2 h-5 w-5 text-zinc-600" />
 
             <p className="text-sm text-zinc-400">
-              No forwarder data available
+              {tx(language, "No forwarder data available", "Data forwarder belum tersedia")}
             </p>
 
             <p className="mt-1 text-xs text-zinc-600">
-              Start a streaming session to see its status here.
+              {tx(language, "Start a streaming session to see its status here.", "Mulai sesi streaming untuk melihat statusnya di sini.")}
             </p>
           </div>
         ) : (
@@ -367,6 +376,7 @@ if (activeCount === 0) {
 // ======================================================
 
 export default function Analytics() {
+  const { language } = useLanguage();
   const [forwarders, setForwarders] = useState([]);
   const [activeCount, setActiveCount] = useState(0);
 
@@ -457,7 +467,7 @@ export default function Analytics() {
           </h1>
 
           <p className="mt-1 text-sm text-zinc-500">
-            Monitor your active streaming connections.
+            {tx(language, "Monitor your active streaming connections.", "Pantau koneksi streaming yang sedang aktif.")}
           </p>
         </div>
 
@@ -484,7 +494,7 @@ export default function Analytics() {
 
           <div>
             <p className="text-sm font-medium text-red-400">
-              Analytics API Error
+              {tx(language, "Analytics API Error", "Kesalahan API Analytics")}
             </p>
 
             <p className="mt-1 text-xs text-zinc-400">
@@ -501,7 +511,7 @@ export default function Analytics() {
             <Loader2 className="mx-auto mb-3 h-6 w-6 animate-spin text-violet-400" />
 
             <p className="text-sm text-zinc-400">
-              Loading streaming data...
+              {tx(language, "Loading streaming data...", "Memuat data streaming...")}
             </p>
           </div>
         </div>
@@ -525,20 +535,20 @@ export default function Analytics() {
 
           <div>
             <p className="text-sm font-medium text-white">
-              Forwarder Monitoring
+              {tx(language, "Forwarder Monitoring", "Pemantauan Forwarder")}
             </p>
 
             <p className="mt-1 text-xs text-zinc-500">
-              Data is retrieved from the MultiStream backend.
-              Refreshes every 5 seconds.
+              {tx(language, "Data is retrieved from the MultiStream backend.", "Data diambil dari backend MultiStream.")}
+              {tx(language, "Refreshes every 5 seconds.", "Diperbarui setiap 5 detik.")}
             </p>
           </div>
         </div>
 
         <span className="text-xs text-zinc-500">
           {lastUpdated
-            ? `Last update: ${lastUpdated.toLocaleTimeString()}`
-            : "Waiting for data"}
+            ? `${tx(language, "Last update", "Pembaruan terakhir")}: ${lastUpdated.toLocaleTimeString()}`
+            : tx(language, "Waiting for data", "Menunggu data")}
         </span>
       </div>
     </div>

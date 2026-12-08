@@ -862,5 +862,17 @@
     "streamKey": "kz3c-rgsm-74jv-yzc4-e44h",
     "streamUrl": "rtmp://a.rtmp.youtube.com/live2",
     "createdAt": "2026-12-07T15:32:15.125Z"
+  },
+  {
+    "id": 85,
+    "userId": "admin_1795333246880",
+    "name": "test1",
+    "platform": "instagram",
+    "connectionMethod": "manual",
+    "status": "connected",
+    "streamKey": "1940246287358271?s_bl=1&s_fbp=cgk2-2&s_ow=10&s_prp=sin6-3&s_sw=0&s_tids=1&s_vt=ig&a=Ab51LylMdzZ9NTSXn-nM3k-A",
+    "streamUrl": "rtmps://edgetee-upload-sin6-3.xx.fbcdn.net:443/rtmp",
+    "createdAt": "2026-12-08T04:22:53.039Z",
+    "updatedAt": "2026-12-08T05:40:05.091Z"
   }
 ]

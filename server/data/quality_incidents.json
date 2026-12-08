@@ -1,5 +1,567 @@
 [
   {
+    "id": "1796708420457-12",
+    "streamId": "1796648727099_destination_85",
+    "destinationId": 85,
+    "platform": "instagram",
+    "destinationName": "test[STREAM_KEY_REDACTED]",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 7.08,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:40:20.457Z"
+  },
+  {
+    "id": "1796708418714-11",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 13.03,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:40:18.714Z"
+  },
+  {
+    "id": "1796708418699-10",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 13.56,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:40:18.699Z"
+  },
+  {
+    "id": "1796708418668-9",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 14.11,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:40:18.668Z"
+  },
+  {
+    "id": "1796708418661-8",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 15.11,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:40:18.661Z"
+  },
+  {
+    "id": "1796708418658-7",
+    "streamId": "1796648727099_destination_84",
+    "destinationId": 84,
+    "platform": "youtube",
+    "destinationName": "tesw12",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 15.97,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:40:18.658Z"
+  },
+  {
+    "id": "1796708418653-6",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 14.96,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:40:18.652Z"
+  },
+  {
+    "id": "1796707092779-5",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 19.91,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:18:12.779Z"
+  },
+  {
+    "id": "1796707082525-4",
+    "streamId": "1796648727099_destination_84",
+    "destinationId": 84,
+    "platform": "youtube",
+    "destinationName": "tesw12",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 15.5,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:18:02.525Z"
+  },
+  {
+    "id": "1796707082510-3",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 16,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:18:02.510Z"
+  },
+  {
+    "id": "1796707082494-2",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 16.17,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:18:02.494Z"
+  },
+  {
+    "id": "1796707082479-1",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 16.17,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:18:02.479Z"
+  },
+  {
+    "id": "1796707041178-2",
+    "streamId": "1796648727099_destination_84",
+    "destinationId": 84,
+    "platform": "youtube",
+    "destinationName": "tesw12",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 19.98,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:17:21.178Z"
+  },
+  {
+    "id": "1796707038046-1",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 19.94,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T05:17:18.046Z"
+  },
+  {
+    "id": "1796704601595-4",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 19.98,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T04:36:41.595Z"
+  },
+  {
+    "id": "1796704598996-3",
+    "streamId": "1796648727099_destination_84",
+    "destinationId": 84,
+    "platform": "youtube",
+    "destinationName": "tesw12",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 19.97,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T04:36:38.996Z"
+  },
+  {
+    "id": "1796704583553-2",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 19.98,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T04:36:23.552Z"
+  },
+  {
+    "id": "1796704568556-1",
+    "streamId": "1796648727099_destination_81",
+    "destinationId": 81,
+    "platform": "youtube",
+    "destinationName": "test2",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 19.99,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T04:36:08.556Z"
+  },
+  {
+    "id": "1796703831800-9",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "degraded",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-08T04:23:51.800Z"
+  },
+  {
+    "id": "1796703831260-8",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "recovery",
+    "fromStatus": "degraded",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-08T04:23:51.260Z"
+  },
+  {
+    "id": "1796703830218-7",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "recovery",
+    "fromStatus": "degraded",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-08T04:23:50.218Z"
+  },
+  {
+    "id": "1796703830187-6",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "recovery",
+    "fromStatus": "degraded",
+    "toStatus": "healthy",
+    "severity": "healthy",
+    "message": "Kualitas output kembali normal",
+    "issues": [],
+    "occurredAt": "2026-12-08T04:23:50.187Z"
+  },
+  {
+    "id": "1796703786898-5",
+    "streamId": "1796648727099_destination_67",
+    "destinationId": 67,
+    "platform": "youtube",
+    "destinationName": "test123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 19.95,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T04:23:06.898Z"
+  },
+  {
+    "id": "1796703785336-4",
+    "streamId": "1796648727099_destination_83",
+    "destinationId": 83,
+    "platform": "youtube",
+    "destinationName": "tese123",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 19.94,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T04:23:05.336Z"
+  },
+  {
+    "id": "1796703784191-3",
+    "streamId": "1796648727099_destination_85",
+    "destinationId": 85,
+    "platform": "instagram",
+    "destinationName": "test[STREAM_KEY_REDACTED]",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 1.03,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T04:23:04.191Z"
+  },
+  {
+    "id": "1796703783833-2",
+    "streamId": "1796648727099_destination_82",
+    "destinationId": 82,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 19.86,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T04:23:03.833Z"
+  },
+  {
+    "id": "1796703782270-1",
+    "streamId": "1796648727099_destination_80",
+    "destinationId": 80,
+    "platform": "youtube",
+    "destinationName": "test1",
+    "type": "alert",
+    "fromStatus": "healthy",
+    "toStatus": "degraded",
+    "severity": "degraded",
+    "message": "Rata-rata output FPS di bawah 20 FPS",
+    "issues": [
+      {
+        "code": "low_fps",
+        "severity": "warning",
+        "message": "Rata-rata output FPS di bawah 20 FPS",
+        "value": 18.94,
+        "threshold": 20
+      }
+    ],
+    "occurredAt": "2026-12-08T04:23:02.270Z"
+  },
+  {
     "id": "1796656436110-70",
     "streamId": "1796648727099_destination_82",
     "destinationId": 82,

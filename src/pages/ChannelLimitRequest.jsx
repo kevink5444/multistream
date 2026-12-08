@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLanguage } from "../contexts/LanguageContext";
 import { api } from "../services/api";
 import {
   Layers3,
@@ -14,6 +15,11 @@ import {
   RefreshCw,
   AlertCircle,
 } from "lucide-react";
+// =====================================
+// TRANSLATION HELPER
+// =====================================
+const tx = (language, en, id) => language === "id" ? id : en;
+
 // =====================================
 // ADMIN WHATSAPP CONFIGURATION
 // =====================================
@@ -56,6 +62,7 @@ function normalizeRequest(request) {
 // =====================================
 
 function ChannelLimitRequest() {
+  const { language } = useLanguage();
   // =====================================
   // STATE
   // =====================================
@@ -345,7 +352,7 @@ const handleSubmit = async (event) => {
     switch (status) {
       case "approved":
         return {
-          label: "Approved",
+          label: tx(language, "Approved", "Disetujui"),
           icon: CheckCircle2,
           className:
             "border-emerald-500/20 bg-emerald-500/10 text-emerald-400",
@@ -353,7 +360,7 @@ const handleSubmit = async (event) => {
 
       case "rejected":
         return {
-          label: "Rejected",
+          label: tx(language, "Rejected", "Ditolak"),
           icon: XCircle,
           className:
             "border-red-500/20 bg-red-500/10 text-red-400",
@@ -361,7 +368,7 @@ const handleSubmit = async (event) => {
 
       default:
         return {
-          label: "Pending Review",
+          label: tx(language, "Pending Review", "Menunggu Tinjauan"),
           icon: Clock3,
           className:
             "border-amber-500/20 bg-amber-500/10 text-amber-400",
@@ -376,7 +383,7 @@ const handleSubmit = async (event) => {
   const formatDate = (date) => {
     if (!date) return "-";
 
-    return new Date(date).toLocaleString("id-ID", {
+    return new Date(date).toLocaleString(language === "id" ? "id-ID" : "en-US", {
       day: "2-digit",
       month: "long",
       year: "numeric",
@@ -401,7 +408,7 @@ const handleSubmit = async (event) => {
           <Layers3 className="h-5 w-5 text-violet-400" />
 
           <h2 className="text-xl font-semibold text-white">
-            Channel Limit Request
+            {tx(language, "Channel Limit Request", "Permintaan Batas Channel")}
           </h2>
         </div>
 
@@ -420,7 +427,7 @@ const handleSubmit = async (event) => {
           <RefreshCw className="h-5 w-5 animate-spin text-violet-400" />
 
           <p className="text-sm text-gray-400">
-            Loading channel limit information...
+            {tx(language, "Loading channel limit information...", "Memuat informasi batas channel...")}
           </p>
         </div>
       )}
@@ -435,7 +442,7 @@ const handleSubmit = async (event) => {
 
           <div className="flex-1">
             <p className="text-sm font-medium text-red-400">
-              Something went wrong
+              {tx(language, "Something went wrong", "Terjadi kesalahan")}
             </p>
 
             <p className="mt-1 text-sm text-gray-400">
@@ -449,7 +456,7 @@ const handleSubmit = async (event) => {
             className="flex items-center gap-2 rounded-lg border border-white/[0.08] px-3 py-2 text-xs text-gray-300 transition hover:bg-white/[0.05]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
-            Retry
+            {tx(language, "Retry", "Coba Lagi")}
           </button>
         </div>
       )}
@@ -465,7 +472,7 @@ const handleSubmit = async (event) => {
         <div className="rounded-2xl border border-white/[0.06] bg-[#11141B] p-5">
           <div className="flex items-center justify-between">
             <p className="text-sm text-gray-400">
-              Current Channel Limit
+              {tx(language, "Current Channel Limit", "Batas Channel Saat Ini")}
             </p>
 
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/10">
@@ -484,7 +491,7 @@ const handleSubmit = async (event) => {
           </div>
 
           <p className="mt-2 text-xs text-gray-500">
-            Maximum simultaneous destinations
+            {tx(language, "Maximum simultaneous destinations", "Jumlah maksimum tujuan streaming secara bersamaan")}
           </p>
         </div>
 
@@ -493,7 +500,7 @@ const handleSubmit = async (event) => {
         <div className="rounded-2xl border border-white/[0.06] bg-[#11141B] p-5">
           <div className="flex items-center justify-between">
             <p className="text-sm text-gray-400">
-              Channels in Use
+              {tx(language, "Channels in Use", "Channel yang Digunakan")}
             </p>
 
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10">
@@ -536,7 +543,7 @@ const handleSubmit = async (event) => {
           </p>
 
           <div className="mt-3 flex items-center justify-between text-xs">
-            <span className="text-gray-500">Remaining Channels</span>
+            <span className="text-gray-500">{tx(language, "Remaining Channels", "Sisa Channel")}</span>
             <span className={`font-medium ${
               channelLimitUsage?.unlimited
                 ? "text-emerald-400"
@@ -552,7 +559,7 @@ const handleSubmit = async (event) => {
 
           {channelLimitUsage?.unlimited && (
             <p className="mt-2 text-xs text-emerald-400">
-              Unlimited channel capacity
+              {tx(language, "Unlimited channel capacity", "Kapasitas channel tidak terbatas")}
             </p>
           )}
         </div>
@@ -562,7 +569,7 @@ const handleSubmit = async (event) => {
         <div className="rounded-2xl border border-white/[0.06] bg-[#11141B] p-5 sm:col-span-2 xl:col-span-1">
           <div className="flex items-center justify-between">
             <p className="text-sm text-gray-400">
-              Request Status
+              {tx(language, "Request Status", "Status Pengajuan")}
             </p>
 
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10">
@@ -584,7 +591,7 @@ const handleSubmit = async (event) => {
             {hasPendingRequest
               ? "Your request is awaiting administrator review."
               : latestRequest
-              ? `Your latest request was ${latestRequest.status}.`
+              ? tx(language, `Your latest request was ${latestRequest.status}.`, `Pengajuan terakhir Anda berstatus ${latestRequest.status === "approved" ? "disetujui" : latestRequest.status === "rejected" ? "ditolak" : "menunggu"}.`)
               : "You currently have no active request."}
           </p>
         </div>
@@ -601,12 +608,12 @@ const handleSubmit = async (event) => {
             <ShieldCheck className="h-5 w-5 text-violet-400" />
 
             <h3 className="font-semibold text-white">
-              Additional Channel Access
+              {tx(language, "Additional Channel Access", "Akses Channel Tambahan")}
             </h3>
           </div>
 
           <span className="text-xs text-gray-500">
-            Your approved channel grants
+            {tx(language, "Your approved channel grants", "Hak akses channel yang telah disetujui")}
           </span>
         </div>
 
@@ -616,11 +623,11 @@ const handleSubmit = async (event) => {
             <Clock3 className="mx-auto h-7 w-7 text-gray-500" />
 
             <p className="mt-3 text-sm font-medium text-gray-300">
-              No Active Additional Channels
+              {tx(language, "No Active Additional Channels", "Tidak Ada Channel Tambahan Aktif")}
             </p>
 
             <p className="mt-1 text-xs text-gray-500">
-              Approved additional channel access will appear here.
+              {tx(language, "Approved additional channel access will appear here.", "Akses channel tambahan yang disetujui akan ditampilkan di sini.")}
             </p>
           </div>
         ) : (
@@ -653,20 +660,20 @@ const handleSubmit = async (event) => {
                 remainingDays <= 7;
 
               const durationLabels = {
-                "7_days": "7 Days",
-                "30_days": "30 Days",
-                "90_days": "90 Days",
-                "180_days": "180 Days",
-                "365_days": "365 Days",
+                "7_days": tx(language, "7 Days", "7 Hari"),
+                "30_days": tx(language, "30 Days", "30 Hari"),
+                "90_days": tx(language, "90 Days", "90 Hari"),
+                "180_days": tx(language, "180 Days", "180 Hari"),
+                "365_days": tx(language, "365 Days", "365 Hari"),
                 custom: `${grant.durationDays || "Custom"} Days`,
-                unlimited: "Unlimited Duration",
+                unlimited: tx(language, "Unlimited Duration", "Durasi Tidak Terbatas"),
               };
 
               const durationLabel =
                 durationLabels[grant.duration] ||
                 (grant.durationDays
                   ? `${grant.durationDays} Days`
-                  : "Not specified");
+                  : tx(language, "Not specified", "Tidak ditentukan"));
 
               return (
                 <div
@@ -694,7 +701,7 @@ const handleSubmit = async (event) => {
                         : "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
                     }`}>
                       <CheckCircle2 className="h-3.5 w-3.5" />
-                      Active
+                      {tx(language, "Active", "Aktif")}
                     </span>
                   </div>
 
@@ -704,7 +711,7 @@ const handleSubmit = async (event) => {
 
                     <div>
                       <p className="text-xs text-gray-500">
-                        Approved Date
+                        {tx(language, "Approved Date", "Tanggal Persetujuan")}
                       </p>
 
                       <p className="mt-1 text-sm text-gray-300">
@@ -714,7 +721,7 @@ const handleSubmit = async (event) => {
 
                     <div>
                       <p className="text-xs text-gray-500">
-                        Grant Duration
+                        {tx(language, "Grant Duration", "Durasi Hak Akses")}
                       </p>
 
                       <p className="mt-1 text-sm text-gray-300">
@@ -724,12 +731,12 @@ const handleSubmit = async (event) => {
 
                     <div>
                       <p className="text-xs text-gray-500">
-                        Expiration Date
+                        {tx(language, "Expiration Date", "Tanggal Kedaluwarsa")}
                       </p>
 
                       <p className="mt-1 text-sm text-gray-300">
                         {isUnlimited
-                          ? "No expiration"
+                          ? tx(language, "No expiration", "Tidak ada masa kedaluwarsa")
                           : formatDate(grant.expiresAt)}
                       </p>
                     </div>
@@ -761,12 +768,12 @@ const handleSubmit = async (event) => {
                           : "text-gray-300"
                       }`}>
                         {isUnlimited
-                          ? "No expiration date"
+                          ? tx(language, "No expiration date", "Tidak ada tanggal kedaluwarsa")
                           : remainingDays === 0
-                          ? "Expiration is being processed"
+                          ? tx(language, "Expiration is being processed", "Masa berlaku sedang diproses")
                           : remainingDays === 1
-                          ? "Expires in 1 day"
-                          : `${remainingDays} days remaining`}
+                          ? tx(language, "Expires in 1 day", "Berakhir dalam 1 hari")
+                          : tx(language, `${remainingDays} days remaining`, `${remainingDays} hari tersisa`)}
                       </p>
                     </div>
 
@@ -800,7 +807,7 @@ const handleSubmit = async (event) => {
 
         <div>
           <h3 className="text-sm font-medium text-blue-300">
-            How channel limit requests work
+            {tx(language, "How channel limit requests work", "Cara Kerja Pengajuan Batas Channel")}
           </h3>
 
           <p className="mt-1 text-sm leading-6 text-gray-400">
@@ -828,12 +835,12 @@ const handleSubmit = async (event) => {
               <Sparkles className="h-5 w-5 text-violet-400" />
 
               <h3 className="font-semibold text-white">
-                Request Additional Channels
+                {tx(language, "Request Additional Channels", "Ajukan Penambahan Channel")}
               </h3>
             </div>
 
             <p className="mt-1 text-sm text-gray-500">
-              Fill in the details below to submit your request.
+              {tx(language, "Fill in the details below to submit your request.", "Lengkapi informasi berikut untuk mengirim pengajuan.")}
             </p>
           </div>
 
@@ -846,12 +853,12 @@ const handleSubmit = async (event) => {
 
             <div>
               <label className="mb-2 block text-sm font-medium text-gray-300">
-                Current Channel Limit
+                {tx(language, "Current Channel Limit", "Batas Channel Saat Ini")}
               </label>
 
               <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#0B0D12] px-4 py-3">
                 <span className="text-sm text-gray-400">
-                  Current account limit
+                  {tx(language, "Current account limit", "Batas channel akun saat ini")}
                 </span>
 
                 <span className="font-semibold text-white">
@@ -867,7 +874,7 @@ const handleSubmit = async (event) => {
                 htmlFor="requestedLimit"
                 className="mb-2 block text-sm font-medium text-gray-300"
               >
-                Requested Channel Limit
+                {tx(language, "Requested Channel Limit", "Jumlah Channel yang Diminta")}
               </label>
 
               <input
@@ -907,7 +914,7 @@ const handleSubmit = async (event) => {
                 htmlFor="requestReason"
                 className="mb-2 block text-sm font-medium text-gray-300"
               >
-                Reason for Request
+                {tx(language, "Reason for Request", "Alasan Pengajuan")}
               </label>
 
               <textarea
@@ -949,7 +956,7 @@ const handleSubmit = async (event) => {
 
                 <div>
                   <p className="text-sm font-medium text-emerald-400">
-                    Request submitted successfully
+                    {tx(language, "Request submitted successfully", "Pengajuan berhasil dikirim")}
                   </p>
 
                   <p className="mt-1 text-xs text-gray-400">
@@ -969,7 +976,7 @@ const handleSubmit = async (event) => {
                       "
                     >
                       <Send className="h-4 w-4" />
-                      Send to WhatsApp Admin
+                      {tx(language, "Send to WhatsApp Admin", "Kirim ke WhatsApp Admin")}
                     </a>
                   )}
                 </div>
@@ -984,7 +991,7 @@ const handleSubmit = async (event) => {
 
                 <div>
                   <p className="text-sm font-medium text-red-400">
-                    Request failed
+                    {tx(language, "Request failed", "Pengajuan gagal")}
                   </p>
 
                   <p className="mt-1 text-xs text-gray-400">
@@ -1002,7 +1009,7 @@ const handleSubmit = async (event) => {
 
                 <div>
                   <p className="text-sm font-medium text-amber-400">
-                    Request under review
+                    {tx(language, "Request under review", "Pengajuan sedang ditinjau")}
                   </p>
 
                   <p className="mt-1 text-xs leading-5 text-gray-400">
@@ -1040,7 +1047,7 @@ const handleSubmit = async (event) => {
               {isSubmitting ? (
                 <>
                   <RefreshCw className="h-4 w-4 animate-spin" />
-                  Submitting Request...
+                  {tx(language, "Submitting Request...", "Mengirim Pengajuan...")}
                 </>
               ) : (
                 <>
@@ -1065,7 +1072,7 @@ const handleSubmit = async (event) => {
               <ShieldCheck className="h-5 w-5 text-emerald-400" />
 
               <h3 className="font-semibold text-white">
-                Request Guidelines
+                {tx(language, "Request Guidelines", "Panduan Pengajuan")}
               </h3>
             </div>
 
@@ -1078,7 +1085,7 @@ const handleSubmit = async (event) => {
 
                 <div>
                   <p className="text-sm font-medium text-gray-300">
-                    Specify your needs
+                    {tx(language, "Specify your needs", "Tentukan kebutuhan Anda")}
                   </p>
 
                   <p className="mt-1 text-xs leading-5 text-gray-500">
@@ -1095,7 +1102,7 @@ const handleSubmit = async (event) => {
 
                 <div>
                   <p className="text-sm font-medium text-gray-300">
-                    Provide a clear reason
+                    {tx(language, "Provide a clear reason", "Berikan alasan yang jelas")}
                   </p>
 
                   <p className="mt-1 text-xs leading-5 text-gray-500">
@@ -1112,7 +1119,7 @@ const handleSubmit = async (event) => {
 
                 <div>
                   <p className="text-sm font-medium text-gray-300">
-                    Wait for approval
+                    {tx(language, "Wait for approval", "Tunggu Persetujuan")}
                   </p>
 
                   <p className="mt-1 text-xs leading-5 text-gray-500">
@@ -1129,7 +1136,7 @@ const handleSubmit = async (event) => {
 
           <div className="rounded-2xl border border-white/[0.06] bg-[#11141B] p-5">
             <h3 className="font-semibold text-white">
-              Approval Process
+              {tx(language, "Approval Process", "Proses Persetujuan")}
             </h3>
 
             <div className="mt-4 space-y-3">
@@ -1141,11 +1148,11 @@ const handleSubmit = async (event) => {
 
                 <div>
                   <p className="text-sm text-gray-300">
-                    Request Submitted
+                    {tx(language, "Request Submitted", "Pengajuan Dikirim")}
                   </p>
 
                   <p className="text-xs text-gray-500">
-                    Your request is received
+                    {tx(language, "Your request is received", "Pengajuan Anda telah diterima")}
                   </p>
                 </div>
               </div>
@@ -1159,11 +1166,11 @@ const handleSubmit = async (event) => {
 
                 <div>
                   <p className="text-sm text-gray-300">
-                    Administrator Review
+                    {tx(language, "Administrator Review", "Peninjauan Administrator")}
                   </p>
 
                   <p className="text-xs text-gray-500">
-                    Pending approval
+                    {tx(language, "Pending approval", "Menunggu persetujuan")}
                   </p>
                 </div>
               </div>
@@ -1177,11 +1184,11 @@ const handleSubmit = async (event) => {
 
                 <div>
                   <p className="text-sm text-gray-300">
-                    Limit Updated
+                    {tx(language, "Limit Updated", "Batas Diperbarui")}
                   </p>
 
                   <p className="text-xs text-gray-500">
-                    Only after approval
+                    {tx(language, "Only after approval", "Setelah disetujui")}
                   </p>
                 </div>
               </div>
@@ -1203,7 +1210,7 @@ const handleSubmit = async (event) => {
             <History className="h-5 w-5 text-gray-400" />
 
             <h3 className="font-semibold text-white">
-              Request History
+              {tx(language, "Request History", "Riwayat Pengajuan")}
             </h3>
           </div>
 
@@ -1228,7 +1235,7 @@ const handleSubmit = async (event) => {
             <RefreshCw className="mx-auto h-6 w-6 animate-spin text-violet-400" />
 
             <p className="mt-3 text-sm text-gray-500">
-              Loading request history...
+              {tx(language, "Loading request history...", "Memuat riwayat pengajuan...")}
             </p>
           </div>
         ) : requests.length === 0 ? (
@@ -1238,7 +1245,7 @@ const handleSubmit = async (event) => {
             </div>
 
             <h4 className="mt-4 text-sm font-medium text-gray-300">
-              No request history
+              {tx(language, "No request history", "Belum Ada Riwayat Pengajuan")}
             </h4>
 
             <p className="mt-1 text-sm text-gray-500">
@@ -1291,7 +1298,7 @@ const handleSubmit = async (event) => {
                       {request.adminNote && (
                         <div className="mt-3 rounded-lg border border-white/[0.06] bg-[#0B0D12] p-3">
                           <p className="text-xs font-medium text-gray-300">
-                            Administrator Note
+                            {tx(language, "Administrator Note", "Catatan Administrator")}
                           </p>
 
                           <p className="mt-1 text-sm text-gray-400">

@@ -1,27 +1,28 @@
 import { useState } from "react";
 import { register } from "../services/authService";
+import { useLanguage } from "../contexts/LanguageContext";
 import multistreamLogo from "../assets/multistreams-logo.webp";
 
 export default function Register({
   onRegisterSuccess,
   onNavigateLogin,
 }) {
+  const { language } = useLanguage();
+  const isIndonesian = language === "id";
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] =
-    useState("");
-
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-
     setError("");
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match.");
+      setError(isIndonesian ? "Kata sandi tidak cocok." : "Passwords do not match.");
       return;
     }
 
@@ -34,7 +35,6 @@ export default function Register({
         password,
         confirmPassword,
       });
-
       onRegisterSuccess(result.data.user);
     } catch (error) {
       setError(error.message);
@@ -53,44 +53,33 @@ export default function Register({
             className="mb-5 h-auto w-full max-w-[210px] object-contain"
           />
           <p className="text-sm text-gray-400">
-            Create your account
+            {isIndonesian ? "Buat akun Anda" : "Create your account"}
           </p>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-5"
-        >
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label className="mb-2 block text-sm text-gray-300">
-              Full Name
+              {isIndonesian ? "Nama Lengkap" : "Full Name"}
             </label>
-
             <input
               type="text"
               value={name}
-              onChange={(event) =>
-                setName(event.target.value)
-              }
+              onChange={(event) => setName(event.target.value)}
               required
               minLength={2}
               autoComplete="name"
-              placeholder="Your name"
+              placeholder={isIndonesian ? "Nama Anda" : "Your name"}
               className="w-full rounded-lg border border-white/10 bg-[#09090f] px-4 py-3 text-white outline-none focus:border-indigo-500"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm text-gray-300">
-              Email
-            </label>
-
+            <label className="mb-2 block text-sm text-gray-300">Email</label>
             <input
               type="email"
               value={email}
-              onChange={(event) =>
-                setEmail(event.target.value)
-              }
+              onChange={(event) => setEmail(event.target.value)}
               required
               autoComplete="email"
               placeholder="you@example.com"
@@ -100,44 +89,40 @@ export default function Register({
 
           <div>
             <label className="mb-2 block text-sm text-gray-300">
-              Password
+              {isIndonesian ? "Kata Sandi" : "Password"}
             </label>
-
             <input
               type="password"
               value={password}
-              onChange={(event) =>
-                setPassword(event.target.value)
-              }
+              onChange={(event) => setPassword(event.target.value)}
               required
               minLength={8}
               autoComplete="new-password"
-              placeholder="Minimum 8 characters"
+              placeholder={isIndonesian ? "Minimal 8 karakter" : "Minimum 8 characters"}
               className="w-full rounded-lg border border-white/10 bg-[#09090f] px-4 py-3 text-white outline-none focus:border-indigo-500"
             />
           </div>
 
           <div>
             <label className="mb-2 block text-sm text-gray-300">
-              Confirm Password
+              {isIndonesian ? "Konfirmasi Kata Sandi" : "Confirm Password"}
             </label>
-
             <input
               type="password"
               value={confirmPassword}
-              onChange={(event) =>
-                setConfirmPassword(event.target.value)
-              }
+              onChange={(event) => setConfirmPassword(event.target.value)}
               required
               minLength={8}
               autoComplete="new-password"
-              placeholder="Confirm your password"
+              placeholder={isIndonesian ? "Konfirmasi kata sandi" : "Confirm your password"}
               className="w-full rounded-lg border border-white/10 bg-[#09090f] px-4 py-3 text-white outline-none focus:border-indigo-500"
             />
           </div>
 
           <div className="rounded-lg border border-indigo-500/20 bg-indigo-500/10 p-3 text-sm text-indigo-300">
-            New accounts are limited to 2 channels.
+            {isIndonesian
+              ? "Akun baru dibatasi maksimal 2 channel."
+              : "New accounts are limited to 2 channels."}
           </div>
 
           {error && (
@@ -152,20 +137,19 @@ export default function Register({
             className="w-full rounded-lg bg-indigo-600 py-3 font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading
-              ? "Creating account..."
-              : "Create Account"}
+              ? (isIndonesian ? "Membuat akun..." : "Creating account...")
+              : (isIndonesian ? "Buat Akun" : "Create Account")}
           </button>
         </form>
 
         <div className="mt-6 text-center text-sm text-gray-400">
-          Already have an account?
-
+          {isIndonesian ? "Sudah memiliki akun?" : "Already have an account?"}
           <button
             type="button"
             onClick={onNavigateLogin}
             className="ml-2 text-indigo-400 hover:text-indigo-300"
           >
-            Sign In
+            {isIndonesian ? "Masuk" : "Sign In"}
           </button>
         </div>
       </div>

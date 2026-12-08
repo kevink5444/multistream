@@ -19,6 +19,7 @@ import {
 
 import { api } from "../services/api";
 
+import { useLanguage } from "../contexts/LanguageContext";
 /* =========================================================
    LOG TYPE CONFIGURATION
    ========================================================= */
@@ -256,6 +257,9 @@ function LogStatCard({
    ========================================================= */
 
 export default function ActivityLogs() {
+  const { language } = useLanguage();
+  const tr = (value) => language === "id" ? ({'Stream Sources': 'Sumber Streaming', 'Manage video and audio inputs for your streaming setup.': 'Kelola input video dan audio untuk pengaturan streaming Anda.', 'Checking Limit...': 'Memeriksa Batas...', 'Channel Limit Reached': 'Batas Kanal Tercapai', 'Add Source': 'Tambah Sumber', 'Source Management': 'Pengelolaan Sumber', 'Configure camera, video, audio, and RTMP inputs.': 'Atur input kamera, video, audio, dan RTMP.', 'Browser Input Manager': 'Pengelola Input Browser', 'Channel Capacity': 'Kapasitas Kanal', 'Monitor your available source capacity.': 'Pantau kapasitas sumber yang tersedia.', 'Loading limit...': 'Memuat batas...', 'Limit information unavailable': 'Informasi batas tidak tersedia', 'Unlimited Capacity': 'Kapasitas Tanpa Batas', 'Capacity Reached': 'Kapasitas Tercapai', 'Capacity Available': 'Kapasitas Tersedia', 'Retry': 'Coba Lagi', 'Base Limit': 'Batas Dasar', 'Default account capacity': 'Kapasitas akun bawaan', 'Additional Channels': 'Kanal Tambahan', 'Active channel grants': 'Penambahan kanal aktif', 'Effective Limit': 'Batas Efektif', 'Total available capacity': 'Total kapasitas tersedia', 'Sources Used': 'Sumber Digunakan', 'Loading sources...': 'Memuat sumber...', 'Activity Logs': 'Log Aktivitas', 'Monitor application activities, events, and errors.': 'Pantau aktivitas aplikasi, kejadian, dan kesalahan.', 'Refresh': 'Muat Ulang', 'Export': 'Ekspor', 'Clearing...': 'Menghapus...', 'Clear Logs': 'Hapus Log', 'Search activity logs...': 'Cari log aktivitas...', 'All Categories': 'Semua Kategori', 'No activity logs found': 'Tidak ada log aktivitas', 'No logs available': 'Belum ada log', 'Settings': 'Pengaturan', 'Streaming': 'Streaming', 'Source': 'Sumber', 'Destination': 'Tujuan Streaming', 'System': 'Sistem', 'Success': 'Berhasil', 'Warning': 'Peringatan', 'Error': 'Kesalahan', 'Info': 'Informasi', 'All': 'Semua', 'Loading activity logs...': 'Memuat log aktivitas...', 'Help Center': 'Pusat Bantuan', 'Learn how to use MultiStream and troubleshoot common problems.': 'Pelajari cara menggunakan MultiStream dan mengatasi masalah umum.', 'How can we help you?': 'Apa yang dapat kami bantu?', 'Search guides, tutorials, and frequently asked questions.': 'Cari panduan, tutorial, dan pertanyaan yang sering diajukan.', 'Search for help...': 'Cari bantuan...', 'Quick Help': 'Bantuan Cepat', 'Getting Started': 'Memulai', 'Sources': 'Sumber', 'Destinations': 'Tujuan Streaming', 'Live Sessions': 'Sesi Live', 'Search Results': 'Hasil Pencarian', 'Documentation': 'Dokumentasi', 'Browse our guides and tutorials': 'Jelajahi panduan dan tutorial kami', 'No articles found': 'Artikel tidak ditemukan', 'Try searching with different keywords.': 'Coba gunakan kata kunci lain.', 'Frequently Asked Questions': 'Pertanyaan yang Sering Diajukan', 'Answers to common questions.': 'Jawaban untuk pertanyaan umum.', 'Troubleshooting': 'Pemecahan Masalah', 'Need More Help?': 'Butuh Bantuan Lebih Lanjut?', 'More support options will be available in future releases.': 'Pilihan dukungan lainnya akan tersedia pada rilis mendatang.', 'MultiStream Documentation': 'Dokumentasi MultiStream', 'Close': 'Tutup', 'General': 'Umum', 'Video': 'Video', 'Audio': 'Audio', 'Performance': 'Performa', 'Save Changes': 'Simpan Perubahan', 'Saving...': 'Menyimpan...', 'Saved successfully': 'Berhasil disimpan', 'Loading settings...': 'Memuat pengaturan...', 'Reset to Default': 'Kembalikan ke Bawaan', 'Application Settings': 'Pengaturan Aplikasi', 'Video Settings': 'Pengaturan Video', 'Audio Settings': 'Pengaturan Audio', 'Performance Settings': 'Pengaturan Performa', 'Resolution': 'Resolusi', 'Frame Rate': 'Frame Rate', 'Video Encoder': 'Encoder Video', 'Bitrate': 'Bitrate', 'Keyframe Interval': 'Interval Keyframe', 'Preset': 'Preset', 'Audio Encoder': 'Encoder Audio', 'Audio Bitrate': 'Bitrate Audio', 'Sample Rate': 'Sample Rate', 'Channels': 'Kanal', 'Enable Notifications': 'Aktifkan Notifikasi', 'Theme': 'Tema', 'Startup': 'Saat Startup', 'Minimize to Tray': 'Minimalkan ke Tray'}[value] || value) : value;
+
 
   /* =======================================================
      STATE
@@ -560,7 +564,7 @@ export default function ActivityLogs() {
           >
             <Trash2 className="h-4 w-4" />
 
-            {clearing ? "Clearing..." : "Clear Logs"}
+            {clearing ? tr('Clearing...') : tr('Clear Logs')}
           </button>
 
         </div>
@@ -659,7 +663,7 @@ export default function ActivityLogs() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search activity logs..."
+              placeholder={tr('Search activity logs...')}
               className="w-full rounded-xl border border-white/10 bg-black/20 py-3 pl-10 pr-4 text-sm text-white outline-none transition focus:border-indigo-500/50"
             />
 
@@ -718,12 +722,12 @@ export default function ActivityLogs() {
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="w-full rounded-xl border border-white/10 bg-[#1a1a22] px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-500/50 sm:w-auto"
             >
-              <option value="all">All Categories</option>
-              <option value="Streaming">Streaming</option>
-              <option value="Source">Source</option>
-              <option value="Destination">Destination</option>
-              <option value="System">System</option>
-              <option value="Settings">Settings</option>
+              <option value="all">{tr('All Categories')}</option>
+              <option value="Streaming">{tr('Streaming')}</option>
+              <option value="Source">{tr('Source')}</option>
+              <option value="Destination">{tr('Destination')}</option>
+              <option value="System">{tr('System')}</option>
+              <option value="Settings">{tr('Settings')}</option>
             </select>
 
           </div>

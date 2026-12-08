@@ -15,12 +15,16 @@ import {
 } from "lucide-react";
 
 import { api } from "../services/api";
+import { useLanguage } from "../contexts/LanguageContext";
 
 // =====================================
 // PROFILE PAGE
 // =====================================
 
 function Profile({ user, onProfileUpdated }) {
+  const { language } = useLanguage();
+  const tx = (english, indonesian) =>
+    language === "id" ? indonesian : english;
   // =====================================
   // USER INFORMATION
   // =====================================
@@ -80,7 +84,7 @@ function Profile({ user, onProfileUpdated }) {
 
   const roleLabel =
     userRole.toLowerCase() === "admin"
-      ? "Administrator"
+      ? tx("Administrator", "Administrator")
       : userRole;
 
   // =====================================
@@ -117,20 +121,20 @@ function Profile({ user, onProfileUpdated }) {
     // VALIDATION
 
     if (!trimmedName) {
-      setErrorMessage("Name cannot be empty.");
+      setErrorMessage(tx("Name cannot be empty.", "Nama tidak boleh kosong."));
       return;
     }
 
     if (trimmedName.length < 2) {
       setErrorMessage(
-        "Name must contain at least 2 characters."
+        tx("Name must contain at least 2 characters.", "Nama harus terdiri dari minimal 2 karakter.")
       );
       return;
     }
 
     if (trimmedName.length > 50) {
       setErrorMessage(
-        "Name cannot exceed 50 characters."
+        tx("Name cannot exceed 50 characters.", "Nama tidak boleh lebih dari 50 karakter.")
       );
       return;
     }
@@ -160,7 +164,7 @@ function Profile({ user, onProfileUpdated }) {
 
       if (!response?.success || !response?.data?.user) {
         throw new Error(
-          response?.message || "Failed to update profile."
+          response?.message || tx("Failed to update profile.", "Gagal memperbarui profil.")
         );
       }
 
@@ -190,7 +194,7 @@ function Profile({ user, onProfileUpdated }) {
       console.error("Update Profile Error:", error);
 
       setErrorMessage(
-        error.message || "Failed to update profile."
+        error.message || tx("Failed to update profile.", "Gagal memperbarui profil.")
       );
     } finally {
       setIsSaving(false);
@@ -211,28 +215,28 @@ const handleChangePassword = async () => {
     !confirmPassword
   ) {
     setPasswordError(
-      "Please complete all password fields."
+      tx("Please complete all password fields.", "Harap lengkapi semua kolom kata sandi.")
     );
     return;
   }
 
   if (newPassword.length < 8) {
     setPasswordError(
-      "New password must contain at least 8 characters."
+      tx("New password must contain at least 8 characters.", "Kata sandi baru harus terdiri dari minimal 8 karakter.")
     );
     return;
   }
 
   if (newPassword !== confirmPassword) {
     setPasswordError(
-      "New password and confirmation do not match."
+      tx("New password and confirmation do not match.", "Kata sandi baru dan konfirmasi tidak cocok.")
     );
     return;
   }
 
   if (currentPassword === newPassword) {
     setPasswordError(
-      "New password must be different from the current password."
+      tx("New password must be different from the current password.", "Kata sandi baru harus berbeda dari kata sandi saat ini.")
     );
     return;
   }
@@ -253,7 +257,7 @@ const handleChangePassword = async () => {
     ) {
       throw new Error(
         response?.message ||
-        "Failed to update password."
+        tx("Failed to update password.", "Gagal memperbarui kata sandi.")
       );
     }
 
@@ -277,7 +281,7 @@ const handleChangePassword = async () => {
 
     setPasswordError(
       error.message ||
-      "Failed to update password."
+      tx("Failed to update password.", "Gagal memperbarui kata sandi.")
     );
   } finally {
     setIsSavingPassword(false);
@@ -290,17 +294,17 @@ const handleChangePassword = async () => {
 
   const accountInformation = [
     {
-      label: "Full Name",
+      label: tx("Full Name", "Nama Lengkap"),
       value: profileName,
       icon: User,
     },
     {
-      label: "Email Address",
+      label: tx("Email Address", "Alamat Email"),
       value: userEmail,
       icon: Mail,
     },
     {
-      label: "Account Role",
+      label: tx("Account Role", "Peran Akun"),
       value: roleLabel,
       icon: Shield,
     },
@@ -354,7 +358,7 @@ const handleChangePassword = async () => {
 
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
                 <CircleCheck className="h-3.5 w-3.5" />
-                Active Account
+                {tx("Active Account", "Akun Aktif")}
               </span>
 
             </div>
@@ -368,7 +372,7 @@ const handleChangePassword = async () => {
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-gray-300 transition hover:border-violet-500/30 hover:bg-violet-500/[0.08] hover:text-white"
             >
               <Pencil className="h-4 w-4" />
-              Edit Profile
+              {tx("Edit Profile", "Edit Profil")}
             </button>
           )}
 
@@ -410,11 +414,11 @@ const handleChangePassword = async () => {
 
               <div>
                 <h3 className="text-base font-semibold text-white">
-                  Edit Profile
+                  {tx("Edit Profile", "Edit Profil")}
                 </h3>
 
                 <p className="mt-1 text-sm text-gray-500">
-                  Update your personal account information.
+                  {tx("Update your personal account information.", "Perbarui informasi akun pribadi Anda.")}
                 </p>
               </div>
 
@@ -433,7 +437,7 @@ const handleChangePassword = async () => {
                 htmlFor="profile-name"
                 className="mb-2 block text-sm font-medium text-gray-300"
               >
-                Full Name
+                {tx("Full Name", "Nama Lengkap")}
               </label>
 
               <div className="relative">
@@ -451,7 +455,7 @@ const handleChangePassword = async () => {
                   }}
                   disabled={isSaving}
                   maxLength={50}
-                  placeholder="Enter your full name"
+                  placeholder={tx("Enter your full name", "Masukkan nama lengkap Anda")}
                   className={`h-11 w-full rounded-xl border bg-white/[0.02] pl-10 pr-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:bg-white/[0.04] disabled:cursor-not-allowed disabled:opacity-60 ${
                     errorMessage
                       ? "border-red-500/40 focus:border-red-500/60"
@@ -464,7 +468,7 @@ const handleChangePassword = async () => {
               <div className="mt-2 flex items-center justify-between">
 
                 <p className="text-xs text-gray-500">
-                  Your name will be displayed across MultiStream.
+                  {tx("Your name will be displayed across MultiStream.", "Nama Anda akan ditampilkan di seluruh MultiStream.")}
                 </p>
 
                 <p className="text-xs text-gray-600">
@@ -488,7 +492,7 @@ const handleChangePassword = async () => {
             <div>
 
               <label className="mb-2 block text-sm font-medium text-gray-300">
-                Email Address
+                {tx("Email Address", "Alamat Email")}
               </label>
 
               <div className="relative">
@@ -505,7 +509,7 @@ const handleChangePassword = async () => {
               </div>
 
               <p className="mt-2 text-xs text-gray-600">
-                Email address cannot be changed here.
+                {tx("Email address cannot be changed here.", "Alamat email tidak dapat diubah di sini.")}
               </p>
 
             </div>
@@ -522,7 +526,7 @@ const handleChangePassword = async () => {
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.08] px-4 py-2.5 text-sm font-medium text-gray-400 transition hover:bg-white/[0.04] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <X className="h-4 w-4" />
-                Cancel
+                {tx("Cancel", "Batal")}
               </button>
 
               {/* SAVE */}
@@ -535,12 +539,12 @@ const handleChangePassword = async () => {
                 {isSaving ? (
                   <>
                     <LoaderCircle className="h-4 w-4 animate-spin" />
-                    Saving...
+                    {tx("Saving...", "Menyimpan...")}
                   </>
                 ) : (
                   <>
                     <Save className="h-4 w-4" />
-                    Save Changes
+                    {tx("Save Changes", "Simpan Perubahan")}
                   </>
                 )}
               </button>
@@ -562,11 +566,11 @@ const handleChangePassword = async () => {
         <div className="border-b border-white/[0.06] p-5 sm:p-6">
 
           <h3 className="text-base font-semibold text-white">
-            Account Information
+            {tx("Account Information", "Informasi Akun")}
           </h3>
 
           <p className="mt-1 text-sm text-gray-500">
-            Your personal account information.
+            {tx("Your personal account information.", "Informasi akun pribadi Anda.")}
           </p>
 
         </div>
@@ -630,11 +634,11 @@ const handleChangePassword = async () => {
           <div className="min-w-0 flex-1">
 
             <h3 className="text-sm font-semibold text-white">
-              Account Status
+              {tx("Account Status", "Status Akun")}
             </h3>
 
             <p className="mt-1 text-sm leading-relaxed text-gray-500">
-              Your account is active and currently signed in to MultiStream.
+              {tx("Your account is active and currently signed in to MultiStream.", "Akun Anda aktif dan saat ini masuk ke MultiStream.")}
             </p>
 
           </div>
@@ -655,11 +659,11 @@ const handleChangePassword = async () => {
 
     <div>
       <h3 className="text-base font-semibold text-white">
-        Change Password
+        {tx("Change Password", "Ubah Kata Sandi")}
       </h3>
 
       <p className="mt-1 text-sm text-gray-500">
-        Update your account password securely.
+        {tx("Update your account password securely.", "Perbarui kata sandi akun Anda dengan aman.")}
       </p>
     </div>
   </div>
@@ -668,7 +672,7 @@ const handleChangePassword = async () => {
 
     <div>
       <label className="mb-2 block text-sm text-gray-300">
-        Current Password
+        {tx("Current Password", "Kata Sandi Saat Ini")}
       </label>
 
       <input
@@ -678,13 +682,13 @@ const handleChangePassword = async () => {
         onChange={(e) => setCurrentPassword(e.target.value)}
         disabled={isSavingPassword}
         className="h-11 w-full rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 text-sm text-white outline-none focus:border-violet-500/40"
-        placeholder="Enter current password"
+        placeholder={tx("Enter current password", "Masukkan kata sandi saat ini")}
       />
     </div>
 
     <div>
       <label className="mb-2 block text-sm text-gray-300">
-        New Password
+        {tx("New Password", "Kata Sandi Baru")}
       </label>
 
       <input
@@ -694,13 +698,13 @@ const handleChangePassword = async () => {
         onChange={(e) => setNewPassword(e.target.value)}
         disabled={isSavingPassword}
         className="h-11 w-full rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 text-sm text-white outline-none focus:border-violet-500/40"
-        placeholder="Enter new password"
+        placeholder={tx("Enter new password", "Masukkan kata sandi baru")}
       />
     </div>
 
     <div>
       <label className="mb-2 block text-sm text-gray-300">
-        Confirm New Password
+        {tx("Confirm New Password", "Konfirmasi Kata Sandi Baru")}
       </label>
 
       <input
@@ -710,7 +714,7 @@ const handleChangePassword = async () => {
         onChange={(e) => setConfirmPassword(e.target.value)}
         disabled={isSavingPassword}
         className="h-11 w-full rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 text-sm text-white outline-none focus:border-violet-500/40"
-        placeholder="Confirm new password"
+        placeholder={tx("Confirm new password", "Konfirmasi kata sandi baru")}
       />
     </div>
 
@@ -737,12 +741,12 @@ const handleChangePassword = async () => {
         {isSavingPassword ? (
           <>
             <LoaderCircle className="h-4 w-4 animate-spin" />
-            Updating...
+            {tx("Updating...", "Memperbarui...")}
           </>
         ) : (
           <>
             <LockKeyhole className="h-4 w-4" />
-            Update Password
+            {tx("Update Password", "Perbarui Kata Sandi")}
           </>
         )}
       </button>
@@ -771,12 +775,12 @@ const handleChangePassword = async () => {
           <div className="min-w-0 flex-1">
 
             <h3 className="text-sm font-semibold text-white">
-              Account Security
+              {tx("Account Security", "Keamanan Akun")}
             </h3>
 
             <p className="mt-1 text-sm leading-relaxed text-gray-500">
-              Your account is protected by MultiStream authentication.
-              Password management is handled separately from your profile.
+              {tx("Your account is protected by MultiStream authentication.", "Akun Anda dilindungi oleh sistem autentikasi MultiStream.")}
+              {tx("Password management is handled separately from your profile.", "Pengelolaan kata sandi dilakukan secara terpisah dari profil Anda.")}
             </p>
 
           </div>

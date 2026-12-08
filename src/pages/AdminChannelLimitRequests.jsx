@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useLanguage } from "../contexts/LanguageContext";
 import { api } from "../services/api";
 import {
   AlertCircle,
@@ -12,6 +13,9 @@ import {
   X,
   XCircle,
 } from "lucide-react";
+
+const tx = (language, english, indonesian) =>
+  language === "id" ? indonesian : english;
 
 /* =========================================================
    DURATION OPTIONS
@@ -45,14 +49,14 @@ function unwrapRequestList(response) {
    FORMAT DATE
    ========================================================= */
 
-function formatDate(value) {
+function formatDate(value, language = "en") {
   if (!value) return "—";
 
   const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) return "—";
 
-  return date.toLocaleString("id-ID", {
+  return date.toLocaleString(language === "id" ? "id-ID" : "en-US", {
     day: "2-digit",
     month: "long",
     year: "numeric",
@@ -65,31 +69,31 @@ function formatDate(value) {
    STATUS BADGE
    ========================================================= */
 
-function StatusBadge({ status }) {
+function StatusBadge({ status, language }) {
   const config = {
     pending: {
-      label: "Pending",
+      label: tx(language, "Pending", "Menunggu"),
       icon: Clock3,
       classes:
         "border-amber-500/20 bg-amber-500/10 text-amber-400",
     },
 
     approved: {
-      label: "Approved",
+      label: tx(language, tx(language, "Approved", "Disetujui"), "Disetujui"),
       icon: CheckCircle2,
       classes:
         "border-emerald-500/20 bg-emerald-500/10 text-emerald-400",
     },
 
     rejected: {
-      label: "Rejected",
+      label: tx(language, tx(language, "Rejected", "Ditolak"), "Ditolak"),
       icon: XCircle,
       classes:
         "border-red-500/20 bg-red-500/10 text-red-400",
     },
 
     cancelled: {
-      label: "Cancelled",
+      label: tx(language, "Cancelled", "Dibatalkan"),
       icon: X,
       classes:
         "border-gray-500/20 bg-gray-500/10 text-gray-400",
@@ -117,6 +121,7 @@ function StatusBadge({ status }) {
    ========================================================= */
 
 export default function AdminChannelLimitRequests() {
+  const { language } = useLanguage();
   /* =======================================================
      STATE
      ======================================================= */
@@ -171,7 +176,7 @@ export default function AdminChannelLimitRequests() {
           userName:
             item.userName ||
             item.name ||
-            "Unknown User",
+            tx(language, "Unknown User", "Pengguna Tidak Dikenal"),
 
           userEmail:
             item.userEmail ||
@@ -196,7 +201,7 @@ export default function AdminChannelLimitRequests() {
 
           reason:
             item.reason ||
-            "No reason provided.",
+            tx(language, "No reason provided.", "Tidak ada alasan yang diberikan."),
         }))
         .sort(
           (a, b) =>
@@ -213,12 +218,12 @@ export default function AdminChannelLimitRequests() {
 
       setLoadError(
         error.message ||
-        "Failed to load channel limit requests."
+        tx(language, "Failed to load channel limit requests.", "Gagal memuat permintaan batas channel.")
       );
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [language]);
 
   /* =======================================================
      INITIAL LOAD
@@ -311,7 +316,7 @@ export default function AdminChannelLimitRequests() {
       )
     ) {
       setActionError(
-        "Custom duration must be a whole number of at least 1 day."
+        tx(language, "Custom duration must be a whole number of at least 1 day.", "Durasi khusus harus berupa bilangan bulat minimal 1 hari.")
       );
 
       return;
@@ -336,7 +341,7 @@ export default function AdminChannelLimitRequests() {
       setApprovalRequest(null);
 
       setSuccessMessage(
-        `Request from ${approvalRequest.userName} approved successfully.`
+        tx(language, `Request from ${approvalRequest.userName} approved successfully.`, `Permintaan dari ${approvalRequest.userName} berhasil disetujui.`)
       );
 
       await loadRequests();
@@ -348,7 +353,7 @@ export default function AdminChannelLimitRequests() {
 
       setActionError(
         error.message ||
-        "Failed to approve this request."
+        tx(language, "Failed to approve this request.", "Gagal menyetujui permintaan ini.")
       );
     } finally {
       setProcessingId("");
@@ -376,7 +381,7 @@ export default function AdminChannelLimitRequests() {
 
     if (adminNote.trim().length > 1000) {
       setActionError(
-        "Admin note cannot exceed 1000 characters."
+        tx(language, "Admin note cannot exceed 1000 characters.", "Catatan admin tidak boleh lebih dari 1000 karakter.")
       );
 
       return;
@@ -396,7 +401,7 @@ export default function AdminChannelLimitRequests() {
       setAdminNote("");
 
       setSuccessMessage(
-        `Request from ${rejectionRequest.userName} rejected.`
+        tx(language, `Request from ${rejectionRequest.userName} rejected.`, `Permintaan dari ${rejectionRequest.userName} ditolak.`)
       );
 
       await loadRequests();
@@ -408,7 +413,7 @@ export default function AdminChannelLimitRequests() {
 
       setActionError(
         error.message ||
-        "Failed to reject this request."
+        tx(language, "Failed to reject this request.", "Gagal menolak permintaan ini.")
       );
     } finally {
       setProcessingId("");
@@ -477,7 +482,7 @@ export default function AdminChannelLimitRequests() {
             onClick={loadRequests}
             className="font-medium underline"
           >
-            Retry
+            {tx(language, "Retry", "Coba Lagi")}
           </button>
         </div>
       )}
@@ -515,22 +520,22 @@ export default function AdminChannelLimitRequests() {
 
         {[
           {
-            label: "Total Requests",
+            label: tx(language, "Total Requests", "Total Permintaan"),
             value: counts.all,
             color: "text-white",
           },
           {
-            label: "Pending Review",
+            label: tx(language, "Pending Review", "Menunggu Tinjauan"),
             value: counts.pending,
             color: "text-amber-400",
           },
           {
-            label: "Approved",
+            label: tx(language, tx(language, "Approved", "Disetujui"), "Disetujui"),
             value: counts.approved,
             color: "text-emerald-400",
           },
           {
-            label: "Rejected",
+            label: tx(language, tx(language, "Rejected", "Ditolak"), "Ditolak"),
             value: counts.rejected,
             color: "text-red-400",
           },
@@ -567,7 +572,7 @@ export default function AdminChannelLimitRequests() {
             onChange={(event) =>
               setSearchTerm(event.target.value)
             }
-            placeholder="Search by user, email, reason, or request ID..."
+            placeholder={tx(language, "Search by user, email, reason, or request ID...", "Cari berdasarkan pengguna, email, alasan, atau ID permintaan...")}
             className="w-full rounded-lg border border-white/[0.08] bg-[#0B0D12] py-2.5 pl-9 pr-3 text-sm text-white outline-none focus:border-violet-500/50"
           />
         </div>
@@ -582,11 +587,11 @@ export default function AdminChannelLimitRequests() {
             }
             className="w-full rounded-lg border border-white/[0.08] bg-[#0B0D12] px-3 py-2.5 text-sm text-white outline-none focus:border-violet-500/50"
           >
-            <option value="all">All statuses</option>
-            <option value="pending">Pending</option>
-            <option value="approved">Approved</option>
-            <option value="rejected">Rejected</option>
-            <option value="cancelled">Cancelled</option>
+            <option value="all">{tx(language, "All statuses", "Semua Status")}</option>
+            <option value="pending">{tx(language, "Pending", "Menunggu")}</option>
+            <option value="approved">{tx(language, "Approved", "Disetujui")}</option>
+            <option value="rejected">{tx(language, "Rejected", "Ditolak")}</option>
+            <option value="cancelled">{tx(language, "Cancelled", "Dibatalkan")}</option>
           </select>
         </div>
       </div>
@@ -601,12 +606,11 @@ export default function AdminChannelLimitRequests() {
 
           <div>
             <h3 className="font-semibold text-white">
-              Submitted Requests
+              {tx(language, "Submitted Requests", "Permintaan Masuk")}
             </h3>
 
             <p className="mt-1 text-xs text-gray-500">
-              Showing {filteredRequests.length} of{" "}
-              {requests.length} requests
+              {tx(language, "Showing", "Menampilkan")} {filteredRequests.length} {tx(language, "of", "dari")} {requests.length} {tx(language, "requests", "permintaan")}
             </p>
           </div>
         </div>
@@ -617,7 +621,7 @@ export default function AdminChannelLimitRequests() {
             <RefreshCw className="mx-auto h-6 w-6 animate-spin text-violet-400" />
 
             <p className="mt-3 text-sm text-gray-500">
-              Loading requests...
+              {tx(language, "Loading requests...", "Memuat permintaan...")}
             </p>
           </div>
         ) : filteredRequests.length === 0 ? (
@@ -626,11 +630,11 @@ export default function AdminChannelLimitRequests() {
             <ShieldCheck className="mx-auto h-8 w-8 text-gray-600" />
 
             <p className="mt-3 text-sm font-medium text-gray-300">
-              No channel limit requests found
+              {tx(language, "No channel limit requests found", "Tidak ada permintaan batas channel")}
             </p>
 
             <p className="mt-1 text-xs text-gray-500">
-              Requests submitted by users will appear here.
+              {tx(language, "Requests submitted by users will appear here.", "Permintaan yang diajukan pengguna akan muncul di sini.")}
             </p>
           </div>
         ) : (
@@ -658,9 +662,7 @@ export default function AdminChannelLimitRequests() {
                           {request.userName}
                         </h4>
 
-                        <StatusBadge
-                          status={request.status}
-                        />
+                        <StatusBadge status={request.status} language={language} />
                       </div>
 
                       <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
@@ -672,8 +674,8 @@ export default function AdminChannelLimitRequests() {
                         </span>
 
                         <span>
-                          Submitted:{" "}
-                          {formatDate(request.createdAt)}
+                          {tx(language, "Diajukan:", "Diajukan:")}{" "}
+                          {formatDate(request.createdAt, language)}
                         </span>
                       </div>
                     </div>
@@ -706,7 +708,7 @@ export default function AdminChannelLimitRequests() {
                           request.currentLimit,
                           0
                         )}{" "}
-                        additional channels
+                        {tx(language, "additional channels", "channel tambahan")}
                       </p>
                     </div>
                   </div>
@@ -744,19 +746,20 @@ export default function AdminChannelLimitRequests() {
                   {request.status === "approved" && (
                     <div className="text-xs text-gray-500">
 
-                      Grant:{" "}
+                      {tx(language, "Grant:", "Pemberian:")}{" "}
                       {request.grantDuration || "—"}
 
                       {request.grantDurationDays
-                        ? ` (${request.grantDurationDays} days)`
+                        ? ` (${request.grantDurationDays} ${tx(language, "days", "hari")})`
                         : ""}
 
                       {request.grantExpiresAt
-                        ? ` · Expires: ${formatDate(
-                            request.grantExpiresAt
+                        ? ` · ${tx(language, "Expires:", "Kedaluwarsa:")} ${formatDate(
+                            request.grantExpiresAt,
+                            language
                           )}`
                         : request.grantDuration === "unlimited"
-                        ? " · No expiration"
+                        ? tx(language, " · No expiration", " · Tidak kedaluwarsa")
                         : ""}
                     </div>
                   )}
@@ -825,7 +828,7 @@ export default function AdminChannelLimitRequests() {
                 </h3>
 
                 <p className="mt-1 text-sm text-gray-400">
-                  Approve request from{" "}
+                  {tx(language, "Approve request from", "Setujui permintaan dari")}{" "}
                   {approvalRequest.userName}.
                 </p>
               </div>
@@ -835,7 +838,7 @@ export default function AdminChannelLimitRequests() {
                 onClick={() => setApprovalRequest(null)}
                 disabled={Boolean(processingId)}
                 className="rounded-lg p-1.5 text-gray-400 hover:bg-white/5 hover:text-white"
-                aria-label="Close"
+                aria-label={tx(language, "Close", "Tutup")}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -843,7 +846,7 @@ export default function AdminChannelLimitRequests() {
 
             <div className="mt-4 rounded-lg bg-[#0B0D12] p-3 text-sm text-gray-300">
 
-              Channel limit:{" "}
+              {tx(language, "Channel limit:", "Batas channel:")}{" "}
 
               <strong className="text-white">
                 {approvalRequest.currentLimit}
@@ -880,7 +883,7 @@ export default function AdminChannelLimitRequests() {
                       key={option.value}
                       value={option.value}
                     >
-                      {option.label}
+                      {tx(language, option.label, option.value === "7_days" ? "7 Hari" : option.value === "30_days" ? "30 Hari" : option.value === "90_days" ? "90 Hari" : option.value === "180_days" ? "180 Hari" : option.value === "365_days" ? "365 Hari" : option.value === "custom" ? "Durasi Khusus" : "Tanpa Batas")}
                     </option>
                   ))}
                 </select>
@@ -943,8 +946,8 @@ export default function AdminChannelLimitRequests() {
                   )}
 
                   {processingId
-                    ? "Approving..."
-                    : "Confirm Approval"}
+                    ? tx(language, "Approving...", "Menyetujui...")
+                    : tx(language, "Confirm Approval", "Konfirmasi Persetujuan")}
                 </button>
               </div>
             </form>
@@ -977,7 +980,7 @@ export default function AdminChannelLimitRequests() {
                 </h3>
 
                 <p className="mt-1 text-sm text-gray-400">
-                  Reject request from{" "}
+                  {tx(language, "Reject request from", "Tolak permintaan dari")}{" "}
                   {rejectionRequest.userName}.
                 </p>
               </div>
@@ -987,7 +990,7 @@ export default function AdminChannelLimitRequests() {
                 onClick={() => setRejectionRequest(null)}
                 disabled={Boolean(processingId)}
                 className="rounded-lg p-1.5 text-gray-400 hover:bg-white/5 hover:text-white"
-                aria-label="Close"
+                aria-label={tx(language, "Close", "Tutup")}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1007,7 +1010,7 @@ export default function AdminChannelLimitRequests() {
                 >
                   Note for user{" "}
                   <span className="font-normal text-gray-500">
-                    (optional)
+                    ({tx(language, "optional", "opsional")})
                   </span>
                 </label>
 
@@ -1019,7 +1022,7 @@ export default function AdminChannelLimitRequests() {
                   onChange={(event) =>
                     setAdminNote(event.target.value)
                   }
-                  placeholder="Explain why this request is being rejected..."
+                  placeholder={tx(language, "Explain why this request is being rejected...", "Jelaskan alasan permintaan ini ditolak...")}
                   className="w-full resize-y rounded-lg border border-white/[0.08] bg-[#0B0D12] px-3 py-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-violet-500/50"
                 />
 
@@ -1059,8 +1062,8 @@ export default function AdminChannelLimitRequests() {
                   )}
 
                   {processingId
-                    ? "Rejecting..."
-                    : "Confirm Rejection"}
+                    ? tx(language, "Rejecting...", "Menolak...")
+                    : tx(language, "Confirm Rejection", "Konfirmasi Penolakan")}
                 </button>
               </div>
             </form>

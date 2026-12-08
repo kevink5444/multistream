@@ -247,12 +247,18 @@ const createDestination = (data, user) => {
     );
   }
 
+  if (cleanPlatform === "tiktok" && cleanConnectionMethod === "automatic") {
+    throw new Error(
+      "TikTok automatic publishing is not integrated. Use manual RTMP with the Server URL and Stream Key issued by TikTok LIVE."
+    );
+  }
+
   if (
-    ["instagram", "tiktok"].includes(cleanPlatform) &&
+    cleanPlatform === "instagram" &&
     cleanConnectionMethod !== "manual"
   ) {
     throw new Error(
-      `${cleanPlatform} destinations must use manual RTMP connection.`
+      "Instagram destinations must use manual RTMP connection."
     );
   }
 
@@ -489,14 +495,23 @@ const updateDestination = (id, data, user) => {
     existingDestination.connectionMethod ??
     "manual";
 
+  const normalizedFinalPlatform = normalizePlatform(finalPlatform);
+
   if (
-    ["instagram", "tiktok"].includes(
-      normalizePlatform(finalPlatform)
-    ) &&
+    normalizedFinalPlatform === "tiktok" &&
+    finalConnectionMethod === "automatic"
+  ) {
+    throw new Error(
+      "TikTok automatic publishing is not integrated. Use manual RTMP with the Server URL and Stream Key issued by TikTok LIVE."
+    );
+  }
+
+  if (
+    normalizedFinalPlatform === "instagram" &&
     finalConnectionMethod !== "manual"
   ) {
     throw new Error(
-      `${normalizePlatform(finalPlatform)} destinations must use manual RTMP connection.`
+      "Instagram destinations must use manual RTMP connection."
     );
   }
 

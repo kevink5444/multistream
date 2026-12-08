@@ -1,5 +1,233 @@
 [
   {
+    "id": 1796714972591,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T07:08:44.076Z",
+      "currentStartedAt": "2026-12-08T07:29:32.298Z"
+    },
+    "timestamp": "2026-12-08T07:29:32.542Z",
+    "createdAt": "2026-12-08T07:29:32.542Z"
+  },
+  {
+    "id": 1796713725256,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T07:08:34.262Z",
+      "currentStartedAt": "2026-12-08T07:08:44.076Z"
+    },
+    "timestamp": "2026-12-08T07:08:44.318Z",
+    "createdAt": "2026-12-08T07:08:44.318Z"
+  },
+  {
+    "id": 1796713714965,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T07:08:25.675Z",
+      "currentStartedAt": "2026-12-08T07:08:34.262Z"
+    },
+    "timestamp": "2026-12-08T07:08:34.501Z",
+    "createdAt": "2026-12-08T07:08:34.501Z"
+  },
+  {
+    "id": 1796713706631,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T05:17:58.485Z",
+      "currentStartedAt": "2026-12-08T07:08:25.675Z"
+    },
+    "timestamp": "2026-12-08T07:08:25.922Z",
+    "createdAt": "2026-12-08T07:08:25.922Z"
+  },
+  {
+    "id": 1796708406104,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test1 (instagram) was successfully updated.",
+    "destination": "test1",
+    "metadata": {
+      "destinationId": 85,
+      "platform": "instagram",
+      "status": "connected"
+    },
+    "timestamp": "2026-12-08T05:40:05.105Z",
+    "createdAt": "2026-12-08T05:40:05.105Z"
+  },
+  {
+    "id": 1796708032795,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test1 (instagram) was successfully updated.",
+    "destination": "test1",
+    "metadata": {
+      "destinationId": 85,
+      "platform": "instagram",
+      "status": "connected"
+    },
+    "timestamp": "2026-12-08T05:33:52.654Z",
+    "createdAt": "2026-12-08T05:33:52.654Z"
+  },
+  {
+    "id": 1796707084892,
+    "userId": "admin_1795333246880",
+    "type": "success",
+    "category": "system",
+    "title": "Backend connection restored",
+    "description": "Frontend successfully reconnected to MultiStream backend.",
+    "destination": "System",
+    "metadata": {
+      "timestamp": "2026-12-08T05:18:04.829Z"
+    },
+    "timestamp": "2026-12-08T05:18:04.859Z",
+    "createdAt": "2026-12-08T05:18:04.859Z"
+  },
+  {
+    "id": 1796707079293,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T05:14:43.884Z",
+      "currentStartedAt": "2026-12-08T05:17:58.485Z"
+    },
+    "timestamp": "2026-12-08T05:17:58.729Z",
+    "createdAt": "2026-12-08T05:17:58.729Z"
+  },
+  {
+    "id": 1796707021735,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test1 (instagram) was successfully updated.",
+    "destination": "test1",
+    "metadata": {
+      "destinationId": 85,
+      "platform": "instagram",
+      "status": "connected"
+    },
+    "timestamp": "2026-12-08T05:17:00.991Z",
+    "createdAt": "2026-12-08T05:17:00.991Z"
+  },
+  {
+    "id": 1796706884394,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T05:13:39.522Z",
+      "currentStartedAt": "2026-12-08T05:14:43.884Z"
+    },
+    "timestamp": "2026-12-08T05:14:44.161Z",
+    "createdAt": "2026-12-08T05:14:44.161Z"
+  },
+  {
+    "id": 1796706819930,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T04:34:30.142Z",
+      "currentStartedAt": "2026-12-08T05:13:39.522Z"
+    },
+    "timestamp": "2026-12-08T05:13:39.788Z",
+    "createdAt": "2026-12-08T05:13:39.788Z"
+  },
+  {
+    "id": 1796704471337,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T03:22:26.673Z",
+      "currentStartedAt": "2026-12-08T04:34:30.142Z"
+    },
+    "timestamp": "2026-12-08T04:34:30.395Z",
+    "createdAt": "2026-12-08T04:34:30.395Z"
+  },
+  {
+    "id": 1796703773680,
+    "userId": null,
+    "type": "success",
+    "category": "destination",
+    "title": "Destination created",
+    "description": "test1 (instagram) was successfully added.",
+    "destination": "test1",
+    "metadata": {
+      "destinationId": 85,
+      "platform": "instagram",
+      "status": "connected"
+    },
+    "timestamp": "2026-12-08T04:22:53.051Z",
+    "createdAt": "2026-12-08T04:22:53.051Z"
+  },
+  {
+    "id": 1796700147708,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-07T16:01:25.048Z",
+      "currentStartedAt": "2026-12-08T03:22:26.673Z"
+    },
+    "timestamp": "2026-12-08T03:22:27.120Z",
+    "createdAt": "2026-12-08T03:22:27.120Z"
+  },
+  {
+    "id": 1796659285849,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-07T15:58:27.029Z",
+      "currentStartedAt": "2026-12-07T16:01:25.048Z"
+    },
+    "timestamp": "2026-12-07T16:01:25.300Z",
+    "createdAt": "2026-12-07T16:01:25.300Z"
+  },
+  {
     "id": 1796659107537,
     "userId": null,
     "type": "warning",

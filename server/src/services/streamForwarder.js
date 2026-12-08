@@ -683,7 +683,7 @@ function launchForwarder(
     const args = [
         "-hide_banner",
         "-loglevel",
-        "info",
+        "debug",
 
         "-i",
         sourceUrl,
