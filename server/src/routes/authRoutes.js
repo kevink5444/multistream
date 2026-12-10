@@ -131,7 +131,6 @@ router.put(
 
 router.post(
   "/logout",
-  requireAuth,
   authController.logout
 );
 

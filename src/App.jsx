@@ -303,10 +303,9 @@ function AppRoutes() {
   }
 
   function handleLogout() {
+    // Topbar performs a full navigation to the public Welcome page
+    // after the logout request completes. Clear only the in-memory user here.
     setUser(null);
-
-    // Preserve the user's theme preference after logout.
-    navigate("/", { replace: true });
   }
   // =====================================
 // PROFILE UPDATE HANDLER

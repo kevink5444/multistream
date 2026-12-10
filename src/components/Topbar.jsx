@@ -55,15 +55,19 @@ function Topbar({
   // =====================================
 
   const handleLogout = async () => {
+    setProfileOpen(false);
+
     try {
       await logout();
-
-      setProfileOpen(false);
-
-      onLogout();
     } catch (error) {
-      console.error("Logout failed:", error);
-      alert(t("logoutFailed"));
+      console.error("Logout request failed:", error);
+    } finally {
+      // Clear the in-memory authentication state before leaving the app.
+      onLogout?.();
+
+      // Force a fresh application load after the server clears the session
+      // cookie. The unauthenticated root route renders the Welcome page.
+      window.location.replace("/");
     }
   };
 
