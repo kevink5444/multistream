@@ -81,12 +81,12 @@ const sendPasswordResetEmail = async ({
 
       to: email,
 
-      subject: "Reset Your MultiStream Password",
+      subject: "Reset Your MultiStreams Password",
 
       text: `
 Hello ${name || "User"},
 
-We received a request to reset your MultiStream password.
+We received a request to reset your MultiStreams password.
 
 Please use the following link to reset your password:
 
@@ -97,7 +97,7 @@ This link expires in 30 minutes.
 If you did not request a password reset, you can safely ignore this email.
 
 Regards,
-MultiStream Team
+MultiStreams Team
       `,
 
       html: `
@@ -121,7 +121,7 @@ MultiStream Team
               color: #ffffff;
               margin-bottom: 24px;
             ">
-              MultiStream
+              MultiStreams
             </h1>
 
             <h2 style="
@@ -142,7 +142,7 @@ MultiStream Team
               line-height: 1.7;
             ">
               We received a request to reset your
-              MultiStream account password.
+              MultiStreams account password.
             </p>
 
             <div style="
@@ -191,7 +191,7 @@ MultiStream Team
               font-size: 12px;
               text-align: center;
             ">
-              MultiStream Password Security
+              MultiStreams Password Security
             </p>
 
           </div>

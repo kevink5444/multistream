@@ -1,4 +1,5 @@
 import { useState } from "react";
+import PublicPreferences from "../components/PublicPreferences";
 import { login } from "../services/authService";
 import { useLanguage } from "../contexts/LanguageContext";
 import multistreamLogo from "../assets/multistreams-logo.webp";
@@ -32,8 +33,9 @@ export default function Login({
   };
 
   return (
-    <div className="min-h-screen bg-[#09090f] flex items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#11111b] p-8">
+    <div className="public-auth-page min-h-screen flex items-center justify-center p-6">
+      <PublicPreferences/>
+      <div className="public-auth-card w-full max-w-md rounded-2xl border p-8">
         <div className="mb-8 flex flex-col items-center text-center">
           <img
             src={multistreamLogo}

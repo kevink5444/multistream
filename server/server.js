@@ -145,7 +145,7 @@ const startBackend = async () => {
     });
 
     console.log("------------------------------------");
-    console.log("MultiStream Backend Started");
+    console.log("MultiStreams Backend Started");
     console.log(`Public Website: ${PUBLIC_APP_URL}`);
     console.log(`Public API: ${PUBLIC_APP_URL}/api`);
     console.log(`Internal API: ${HOST}:${PORT}`);

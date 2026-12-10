@@ -12,6 +12,9 @@ import {
   X,
   Layers3,
   ClipboardCheck,
+  CreditCard,
+  ReceiptText,
+  WalletCards,
 } from "lucide-react";
 
 import multistreamLogo from "../assets/multistreams-logo.webp";
@@ -28,6 +31,7 @@ const navigationItems = [
       { name: "Dashboard", translationKey: "dashboard", icon: LayoutDashboard, id: "dashboard" },
       { name: "Sources", translationKey: "sources", icon: Video, id: "sources" },
       { name: "Destinations", translationKey: "destinations", icon: Radio, id: "destinations" },
+      { name: "Billing & Subscription", translationKey: "billing", icon: CreditCard, id: "billing", userOnly: true },
     ],
   },
   {
@@ -54,6 +58,8 @@ const navigationItems = [
         icon: ClipboardCheck,
         id: "admin-channel-limit-requests",
       },
+      { name: "Payment Transactions", translationKey: "paymentTransactions", icon: ReceiptText, id: "admin-payments" },
+      { name: "Payment Gateway", translationKey: "paymentGateway", icon: WalletCards, id: "admin-payment-gateway" },
     ],
   },
 ];
@@ -74,9 +80,15 @@ function Sidebar({
   const { t } = useLanguage();
   const isAdmin = user?.role === "admin";
 
-  const visibleNavigationItems = navigationItems.filter((section) => {
+  const visibleNavigationItems = navigationItems.map((section) => ({
+    ...section,
+    items: section.items.filter((item) => {
+      if (item.userOnly && isAdmin) return false;
+      return true;
+    }),
+  })).filter((section) => {
     if (section.adminOnly && !isAdmin) return false;
-    return true;
+    return section.items.length > 0;
   });
 
   const handleNavigation = (pageId) => {

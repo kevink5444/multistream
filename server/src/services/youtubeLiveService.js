@@ -35,7 +35,7 @@ const getAuthenticatedYouTube = (userId) => {
     return google.youtube({ version: "v3", auth: oauthClient });
 };
 
-const createLiveBroadcast = async ({ userId, title = "MultiStream Live", description = "", privacyStatus = "unlisted" } = {}) => {
+const createLiveBroadcast = async ({ userId, title = "MultiStreams Live", description = "", privacyStatus = "unlisted" } = {}) => {
     const youtube = getAuthenticatedYouTube(userId);
     const response = await youtube.liveBroadcasts.insert({
         part: ["snippet", "status", "contentDetails"],
@@ -55,7 +55,7 @@ const createLiveBroadcast = async ({ userId, title = "MultiStream Live", descrip
     return response.data;
 };
 
-const createLiveStream = async ({ userId, title = "MultiStream Encoder", resolution = "1080p", frameRate = "60fps" } = {}) => {
+const createLiveStream = async ({ userId, title = "MultiStreams Encoder", resolution = "1080p", frameRate = "60fps" } = {}) => {
     const youtube = getAuthenticatedYouTube(userId);
     const response = await youtube.liveStreams.insert({
         part: ["snippet", "cdn", "contentDetails", "status"],
@@ -92,7 +92,7 @@ const bindLiveBroadcast = async ({ userId, broadcastId, streamId } = {}) => {
 
 const createYouTubeLiveConfiguration = async ({
     userId,
-    title = "MultiStream Live",
+    title = "MultiStreams Live",
     description = "",
     privacyStatus = "unlisted",
     resolution = "1080p",

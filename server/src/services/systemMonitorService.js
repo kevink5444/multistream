@@ -1,5 +1,5 @@
 /* =========================================================
-   MULTISTREAM SYSTEM MONITOR
+   MULTISTREAMS SYSTEM MONITOR
    ========================================================= */
 
 const fs = require("fs");
@@ -108,7 +108,7 @@ const initializeSystemMonitor = () => {
       category: "system",
       title: "Backend restarted",
       description:
-        "MultiStream backend has restarted.",
+        "MultiStreams backend has restarted.",
       metadata: {
         previousStartedAt: previousStart,
         currentStartedAt: serverStartedAt,
@@ -120,7 +120,7 @@ const initializeSystemMonitor = () => {
       category: "system",
       title: "Backend initialized",
       description:
-        "MultiStream backend server started successfully.",
+        "MultiStreams backend server started successfully.",
       metadata: {
         startedAt: serverStartedAt,
       },
@@ -155,7 +155,7 @@ const initializeSystemMonitor = () => {
         category: "system",
         title: "Server environment changed",
         description:
-          "MultiStream detected a change in the server environment.",
+          "MultiStreams detected a change in the server environment.",
         metadata: {
           changes: changedFields,
         },

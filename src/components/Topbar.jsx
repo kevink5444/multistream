@@ -3,8 +3,9 @@ import { useState, useEffect, useRef } from "react";
 import { logout } from "../services/authService";
 import multistreamLogo from "../assets/multistreams-logo.webp";
 import { api } from "../services/api";
-import { Languages } from "lucide-react";
+import { Languages, Moon, Sun } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
+import { useTheme } from "../contexts/ThemeContext";
 import {
   Bell,
   ChevronDown,
@@ -38,6 +39,7 @@ function Topbar({
   const [systemOnline, setSystemOnline] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
+  const { theme, setTheme } = useTheme();
   const connectionStateRef = useRef(null);
 
   // =====================================
@@ -152,7 +154,7 @@ function Topbar({
               category: "system",
               title: "Backend connection restored",
               description:
-                "Frontend successfully reconnected to MultiStream backend.",
+                "Frontend successfully reconnected to MultiStreams backend.",
               destination: "System",
               metadata: {
                 timestamp: new Date().toISOString(),
@@ -179,7 +181,7 @@ function Topbar({
           connectionStateRef.current = false;
 
           console.warn(
-            "[MultiStream] Backend connection lost"
+            "[MultiStreams] Backend connection lost"
           );
         }
       }
@@ -301,6 +303,16 @@ function Topbar({
                 : t("systemOffline")}
             </span>
           </div>
+          <button
+            type="button"
+            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            className="flex h-9 items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 text-xs text-gray-300 hover:bg-white/[0.06]"
+            aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+            title={theme === "light" ? "Dark mode" : "Light mode"}
+          >
+            {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+            <span className="hidden sm:inline">{theme === "light" ? "Light" : "Dark"}</span>
+          </button>
           <div className="relative flex items-center gap-1 rounded-lg border border-white/[0.08] bg-white/[0.02] px-2 py-1.5">
           <Languages className="h-4 w-4 text-gray-400" />
 

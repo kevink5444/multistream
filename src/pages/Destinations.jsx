@@ -32,6 +32,7 @@ import {
 } from "react-icons/fa";
 
 import { api } from "../services/api";
+import TikTokLiveMonitor from "../components/TikTokLiveMonitor";
 
 /* =====================================================
    PLATFORM CONFIGURATION
@@ -379,18 +380,11 @@ function DestinationModal({
   const handleAutomatic = () => {
     setError("");
 
-    if (platform === "tiktok") {
-      setConnectionMethod("manual");
-      setError(
-        "TikTok automatic publishing is not integrated yet. Switch to Manual and enter the Server URL and Stream Key provided by TikTok LIVE."
-      );
-      return;
-    }
-
     if (platform !== "youtube" && platform !== "facebook") {
       setError(
         "Automatic connection is currently available for YouTube and Facebook only."
       );
+
       return;
     }
 
@@ -617,8 +611,7 @@ function DestinationModal({
             </label>
 
             {(platform === "youtube" ||
-              platform === "facebook" ||
-              platform === "tiktok") ? (
+              platform === "facebook") ? (
 
               <div className="grid grid-cols-2 gap-3">
 
@@ -626,12 +619,12 @@ function DestinationModal({
 
                 <button
                   type="button"
-                  disabled={saving}
+                  disabled={!isAutomaticAvailable || saving}
                   onClick={handleAutomatic}
                   className={`rounded-xl border p-4 text-left transition ${
                     isAutomaticAvailable
                       ? "border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/15"
-                      : "border-white/10 bg-white/[0.02] hover:bg-white/5"
+                      : "cursor-not-allowed border-white/10 bg-white/[0.02] opacity-50"
                   }`}
                 >
 
@@ -654,21 +647,19 @@ function DestinationModal({
                   <p className="mt-2 text-xs text-zinc-500">
                     {platform === "youtube"
                       ? "YouTube Integration"
-                      : platform === "facebook"
-                        ? "Facebook Integration"
-                        : "TikTok publishing integration"}
+                      : "Facebook Integration"}
                   </p>
 
                   <span
                     className={`mt-3 inline-block rounded-full px-2 py-1 text-[10px] ${
                       isAutomaticAvailable
                         ? "bg-emerald-500/10 text-emerald-400"
-                        : "bg-amber-500/10 text-amber-300"
+                        : "bg-white/5 text-zinc-500"
                     }`}
                   >
                     {isAutomaticAvailable
                       ? "Available"
-                      : "Not integrated"}
+                      : "Coming Soon"}
                   </span>
 
                 </button>
@@ -902,7 +893,7 @@ function YouTubeLiveModal({ onClose, onCreate, creating }) {
 
     if (!studioTab) {
       window.alert(
-        "Popup blocked. Please allow popups for MultiStream and try again."
+        "Popup blocked. Please allow popups for MultiStreams and try again."
       );
       return;
     }
@@ -1140,7 +1131,7 @@ function FacebookLiveModal({
 
     if (!producerTab) {
       window.alert(
-        "Popup blocked. Please allow popups for MultiStream and try again."
+        "Popup blocked. Please allow popups for MultiStreams and try again."
       );
       return;
     }
@@ -1624,7 +1615,7 @@ const connectYouTube = () => {
 
   if (!oauthTab) {
     setError(
-      "Browser blocked the OAuth tab. Please allow popups for MultiStream and try again."
+      "Browser blocked the OAuth tab. Please allow popups for MultiStreams and try again."
     );
     return;
   }
@@ -1635,7 +1626,7 @@ const connectYouTube = () => {
 };
 
   const disconnectYouTube = async () => {
-    const confirmed = window.confirm("Disconnect the YouTube account from MultiStream?");
+    const confirmed = window.confirm("Disconnect the YouTube account from MultiStreams?");
     if (!confirmed) return;
 
     try {
@@ -1691,7 +1682,7 @@ const connectYouTube = () => {
 
     if (!oauthTab) {
       setError(
-        "Browser blocked the OAuth tab. Please allow popups for MultiStream and try again."
+        "Browser blocked the OAuth tab. Please allow popups for MultiStreams and try again."
       );
       return;
     }
@@ -1702,7 +1693,7 @@ const connectYouTube = () => {
 
   const disconnectFacebook = async () => {
     const confirmed = window.confirm(
-      "Disconnect the Facebook account from MultiStream?"
+      "Disconnect the Facebook account from MultiStreams?"
     );
     if (!confirmed) return;
 
@@ -2373,6 +2364,13 @@ const connectYouTube = () => {
       </div>
 
       {/* =================================================
+          TIKTOK LIVE MONITOR
+          Displayed below YouTube and Facebook account connections.
+      ================================================= */}
+
+      <TikTokLiveMonitor />
+
+      {/* =================================================
           SUCCESS NOTIFICATION
       ================================================= */}
 
@@ -2707,7 +2705,7 @@ const connectYouTube = () => {
                 </div>
 
                 <p className="mt-2 text-sm text-zinc-500">
-                  Connect your encoder to MultiStream.
+                  Connect your encoder to MultiStreams.
                 </p>
               </div>
 
@@ -2737,7 +2735,7 @@ const connectYouTube = () => {
 
             <div className="mt-6">
               <div className="mb-2 flex items-center justify-between gap-3">
-                <label className="text-sm font-medium text-zinc-300">MultiStream Input Source</label>
+                <label className="text-sm font-medium text-zinc-300">MultiStreams Input Source</label>
                 <button type="button" onClick={fetchRtmpSources} disabled={rtmpSourcesLoading} className="text-xs text-indigo-400 transition hover:text-indigo-300 disabled:opacity-50">
                   {rtmpSourcesLoading ? "Refreshing..." : "Refresh Sources"}
                 </button>
@@ -2889,7 +2887,7 @@ const connectYouTube = () => {
                   </p>
 
                   <p className="mt-1 text-xs leading-5 text-zinc-500">
-                    Select an RTMP source above, then copy the Server URL and its backend-generated Incoming Stream Key into OBS Studio. MultiStream validates this key before forwarding the stream to your configured destinations.
+                    Select an RTMP source above, then copy the Server URL and its backend-generated Incoming Stream Key into OBS Studio. MultiStreams validates this key before forwarding the stream to your configured destinations.
                   </p>
 
                 </div>

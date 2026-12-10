@@ -429,6 +429,116 @@ const createGrant = ({
 };
 
 /* =========================================================
+   PAID SUBSCRIPTION GRANT (DUITKU)
+   One entitlement per user. Successful renewals extend the
+   same grant and each merchant order can only be applied once.
+   ========================================================= */
+
+const applyPaidSubscriptionGrant = ({ userId, paymentId }) => {
+  if (!userId || !paymentId) {
+    throw new Error("User ID and payment ID are required.");
+  }
+
+  const user = authService.findUserById(userId);
+  if (!user) throw new Error("User not found.");
+  if (user.role === "admin") {
+    throw new Error("Administrators do not need paid channel grants.");
+  }
+
+  const grants = readGrants();
+  const paymentReference = String(paymentId);
+  const subscriptionKey = "premium_3_channels";
+  const isPaidGrant = (grant) =>
+    grant.subscriptionKey === subscriptionKey &&
+    ["duitku", "xendit"].includes(grant.billingProvider);
+
+  // Idempotency also recognizes a legacy Xendit payment ID if an
+  // earlier deployment had already created a paid entitlement.
+  const alreadyApplied = grants.find(
+    (grant) =>
+      isPaidGrant(grant) &&
+      Array.isArray(grant.paymentIds) &&
+      grant.paymentIds.includes(paymentReference)
+  );
+  if (alreadyApplied) return alreadyApplied;
+
+  const paidGrantIndex = grants.findIndex(
+    (grant) =>
+      String(grant.userId) === String(userId) &&
+      isPaidGrant(grant) &&
+      grant.status !== "revoked"
+  );
+  const existingPaidGrant = paidGrantIndex >= 0 ? grants[paidGrantIndex] : null;
+  const currentLimit = getEffectiveChannelLimit(userId);
+  const existingPaidChannels = existingPaidGrant && isGrantActive(existingPaidGrant)
+    ? Number(existingPaidGrant.additionalChannels || 0)
+    : 0;
+  if (currentLimit - existingPaidChannels + 3 > 100) {
+    throw new Error("Premium would exceed the maximum channel limit of 100.");
+  }
+
+  const now = new Date();
+  const nowIso = now.toISOString();
+  const existing = existingPaidGrant;
+  const existingExpiry = existing?.expiresAt
+    ? new Date(existing.expiresAt).getTime()
+    : 0;
+  const extensionBase = Number.isFinite(existingExpiry) && existingExpiry > now.getTime()
+    ? existingExpiry
+    : now.getTime();
+  const nextExpiry = new Date(
+    extensionBase + 30 * 24 * 60 * 60 * 1000
+  ).toISOString();
+
+  if (existing) {
+    const updated = {
+      ...existing,
+      additionalChannels: 3,
+      duration: "30_days",
+      durationDays: 30,
+      expiresAt: nextExpiry,
+      status: "active",
+      billingProvider: "duitku",
+      subscriptionKey,
+      paymentIds: [
+        ...(Array.isArray(existing.paymentIds) ? existing.paymentIds : []),
+        paymentReference,
+      ],
+      lastPaymentId: paymentReference,
+      lastPaidAt: nowIso,
+      updatedAt: nowIso,
+    };
+    grants[paidGrantIndex] = updated;
+    saveGrants(grants);
+    return updated;
+  }
+
+  const grant = {
+    id: generateGrantId(),
+    requestId: null,
+    userId: String(userId),
+    additionalChannels: 3,
+    duration: "30_days",
+    durationDays: 30,
+    approvedBy: "duitku",
+    approvedAt: nowIso,
+    expiresAt: nextExpiry,
+    status: "active",
+    billingProvider: "duitku",
+    subscriptionKey,
+    paymentIds: [paymentReference],
+    lastPaymentId: paymentReference,
+    lastPaidAt: nowIso,
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  };
+
+  grants.push(grant);
+  saveGrants(grants);
+  return grant;
+};
+
+/* =========================================================
    UPDATE EXPIRED GRANTS
    ========================================================= */
 
@@ -677,6 +787,7 @@ module.exports = {
   getEffectiveChannelLimit,
   getUserChannelLimitDetails,
   createGrant,
+  applyPaidSubscriptionGrant,
   updateExpiredGrants,
   revokeGrant,
   isGrantActive,

@@ -6,6 +6,12 @@ const facebookOAuthService = require("../services/facebookOAuthService");
 const facebookTokenStorageService = require("../services/facebookTokenStorageService");
 const destinationService = require("../services/destinationService");
 const activityLogService = require("../services/activityLogService");
+const {
+  stopForwardersByDestinationAndWait,
+} = require("../services/streamForwarder");
+const {
+  syncDestinationForActiveSources,
+} = require("../services/rtmpServer");
 
 /* =========================================================
    CREATE FACEBOOK LIVE CONFIGURATION
@@ -14,7 +20,7 @@ const activityLogService = require("../services/activityLogService");
 
 const createLiveConfiguration = async (req, res) => {
   try {
-    const userId = req.session?.user?.id || null;
+    const userId = req.session?.user?.id || req.session?.user?._id || null;
     const {
       title,
       description = "",
@@ -135,15 +141,56 @@ const createLiveConfiguration = async (req, res) => {
       req.session.user
     );
 
-    // Retire previous automatic Facebook Live destinations only after
-    // the new Facebook Live and its destination have been created.
-    // Other platforms, manual Facebook destinations, and other users
-    // are deliberately left untouched.
+    // Capture the previous automatic Facebook destinations before
+    // retiring them. Manual Facebook and all other platforms remain intact.
+    const previousFacebookDestinations =
+      destinationService.getAutomaticFacebookDestinations(
+        userId,
+        destination.id
+      );
+
     const disabledPreviousCount =
       destinationService.disablePreviousFacebookDestinations(
         userId,
         destination.id
       );
+
+    // Stop old FFmpeg processes and wait for their close events before
+    // allowing the replacement Facebook relay to start.
+    const stopResults = await Promise.all(
+      previousFacebookDestinations.map((previousDestination) =>
+        stopForwardersByDestinationAndWait(previousDestination.id)
+      )
+    );
+
+    const failedStops = stopResults.filter((result) => !result.complete);
+
+    if (failedStops.length > 0) {
+      // Do not start a second Facebook relay while an old process may
+      // still be alive. Disable the new destination so it cannot retry.
+      destinationService.updateDestination(
+        destination.id,
+        { status: "disabled" },
+        req.session.user
+      );
+
+      return res.status(503).json({
+        success: false,
+        message:
+          "The new Facebook Live was created, but an older Facebook relay could not be confirmed stopped. The new destination has been disabled to prevent duplicate relays.",
+        data: {
+          destinationId: destination.id,
+          previousFacebookDestinationsDisabled: disabledPreviousCount,
+          stopResults,
+        },
+      });
+    }
+
+    // If OBS is already publishing, immediately attach the new destination
+    // to each active source owned by this user. If no source is live yet,
+    // the RTMP postPublish handler will pick up this destination later.
+    const synchronizedActiveSources =
+      syncDestinationForActiveSources(destination, userId);
 
     try {
       activityLogService.createLog({
@@ -159,6 +206,7 @@ const createLiveConfiguration = async (req, res) => {
           targetName,
           liveVideoId: configuration.liveVideo.id,
           disabledPreviousFacebookDestinations: disabledPreviousCount,
+          synchronizedActiveSources,
         },
       });
     } catch (logError) {
@@ -175,6 +223,7 @@ const createLiveConfiguration = async (req, res) => {
       data: {
         liveVideo: configuration.liveVideo,
         previousFacebookDestinationsDisabled: disabledPreviousCount,
+        synchronizedActiveSources,
         target: {
           type: normalizedTargetType,
           id: resolvedPageId || tokens.facebook_user_id || "me",

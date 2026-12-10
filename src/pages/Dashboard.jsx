@@ -270,53 +270,53 @@ function Dashboard() {
 
   const dashboardStats = [
     {
-      title: t("destinations"),
+      title: "Destinations",
       value: totalDestinations,
-      description: t("totalConfigured"),
-      trend: `${enabledDestinations} ${t("enabled")}`,
+      description: "Total configured destinations",
+      trend: `${enabledDestinations} enabled`,
       trendType: enabledDestinations > 0 ? "positive" : "neutral",
       icon: Radio,
       accent: "violet",
-      footer: t("configuredDestinations"),
+      footer: "Configured destinations",
     },
 
     {
-      title: t("connected"),
+      title: "Connected",
       value: connectedForwarders,
-      description: t("ffmpegActive"),
+      description: "FFmpeg output processing active",
       trend: `${connectionPercentage}% of enabled destinations`,
       trendType: connectedForwarders > 0 ? "positive" : "neutral",
       icon: Radio,
       accent: "emerald",
-      footer: t("forwardingNotVerified"),
+      footer: "Forwarding active; platform Live is not verified",
     },
 
     {
-      title: t("reconnecting"),
+      title: "Reconnecting",
       value: reconnectingForwarders,
-      description: t("awaitingRetry"),
+      description: "Destinations awaiting retry",
       trend:
         reconnectingForwarders > 0
-          ? t("retryScheduled")
-          : t("noReconnecting"),
+          ? "Automatic retry scheduled"
+          : "No reconnecting",
       trendType: reconnectingForwarders > 0 ? "warning" : "neutral",
       icon: Activity,
       accent: "amber",
-      footer: t("automaticReconnection"),
+      footer: "Automatic reconnection",
     },
 
     {
-      title: t("failed"),
+      title: "Failed",
       value: failedForwarders,
-      description: t("failedDescription"),
+      description: "Forwarders that exhausted retries or stopped unexpectedly",
       trend:
         failedForwarders > 0
-          ? t("requiresAttention")
-          : t("noFailed"),
+          ? "Requires attention"
+          : "No failed forwarders",
       trendType: failedForwarders > 0 ? "warning" : "positive",
       icon: Activity,
       accent: "red",
-      footer: t("forwardingStatus"),
+      footer: "Destination forwarding status",
     },
   ];
 
@@ -343,17 +343,17 @@ function Dashboard() {
 
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl font-bold tracking-tight text-white">
-                {t("dashboard")}
+                Dashboard
               </h1>
 
               <span className="rounded-md border border-violet-500/20 bg-violet-500/10 px-2 py-1 text-[10px] font-medium text-violet-400">
-                {t("overviewBadge")}
+                OVERVIEW
               </span>
             </div>
           </div>
 
           <p className="mt-1 text-sm text-gray-500">
-            {t("dashboardDescription")}
+            Monitor your streaming destinations and system status.
           </p>
         </div>
 
@@ -393,11 +393,11 @@ function Dashboard() {
 
           <div>
             <h2 className="text-sm font-semibold text-white">
-              {t("forwarderMonitoring")}
+              Forwarder Monitoring
             </h2>
 
             <p className="mt-1 text-xs text-gray-500">
-              {t("forwarderDescription")}
+              Real-time FFmpeg forwarding process status
             </p>
           </div>
 
@@ -406,18 +406,18 @@ function Dashboard() {
           <div className="flex flex-wrap gap-2">
 
             <span className="rounded-lg bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-400">
-              {connectedForwarders} {t("connected")}
+              {connectedForwarders} Connected
             </span>
 
             {reconnectingForwarders > 0 && (
               <span className="rounded-lg bg-amber-500/10 px-3 py-1.5 text-xs text-amber-400">
-                {reconnectingForwarders} {t("reconnecting")}
+                {reconnectingForwarders} Reconnecting
               </span>
             )}
 
             {failedForwarders > 0 && (
               <span className="rounded-lg bg-red-500/10 px-3 py-1.5 text-xs text-red-400">
-                {failedForwarders} {t("failed")}
+                {failedForwarders} Failed
               </span>
             )}
 
@@ -430,7 +430,7 @@ function Dashboard() {
         {forwarderLoading ? (
 
           <div className="py-8 text-center text-sm text-gray-500">
-            {t("loadingForwarder")}
+            Loading forwarder status...
           </div>
 
         ) : forwarderError ? (
@@ -440,7 +440,7 @@ function Dashboard() {
           <div className="rounded-lg border border-red-500/10 bg-red-500/[0.04] p-4">
 
             <p className="text-sm text-red-400">
-              {t("unableForwarder")}
+              Unable to retrieve forwarder status
             </p>
 
             <p className="mt-1 text-xs text-gray-500">
@@ -458,11 +458,11 @@ function Dashboard() {
             <Activity className="mx-auto mb-3 h-8 w-8 text-gray-600" />
 
             <p className="text-sm text-gray-400">
-              {t("noActiveForwarders")}
+              No active forwarders
             </p>
 
             <p className="mt-1 text-xs text-gray-600">
-              {t("startObs")}
+              Start streaming from OBS to activate destinations.
             </p>
 
           </div>
@@ -479,49 +479,49 @@ function Dashboard() {
 
               const statusConfig = {
                 connected: {
-                  label: t("connectedStatus"),
+                  label: "CONNECTED",
                   color: "text-emerald-400",
                   background: "bg-emerald-500/10",
                   dot: "bg-emerald-400",
                 },
 
                 reconnecting: {
-                  label: t("reconnectingStatus"),
+                  label: "RECONNECTING",
                   color: "text-amber-400",
                   background: "bg-amber-500/10",
                   dot: "bg-amber-400 animate-pulse",
                 },
 
                 connecting: {
-                  label: t("connectingStatus"),
+                  label: "CONNECTING",
                   color: "text-blue-400",
                   background: "bg-blue-500/10",
                   dot: "bg-blue-400 animate-pulse",
                 },
 
                 stopping: {
-                  label: t("stoppingStatus"),
+                  label: "STOPPING",
                   color: "text-gray-400",
                   background: "bg-gray-500/10",
                   dot: "bg-gray-400 animate-pulse",
                 },
 
                 failed: {
-                  label: t("failedStatus"),
+                  label: "FAILED",
                   color: "text-red-400",
                   background: "bg-red-500/10",
                   dot: "bg-red-400",
                 },
 
                 stopped: {
-                  label: t("stoppedStatus"),
+                  label: "STOPPED",
                   color: "text-gray-400",
                   background: "bg-gray-500/10",
                   dot: "bg-gray-500",
                 },
 
                 starting: {
-                  label: t("startingStatus"),
+                  label: "STARTING",
                   color: "text-blue-400",
                   background: "bg-blue-500/10",
                   dot: "bg-blue-400 animate-pulse",
@@ -529,7 +529,7 @@ function Dashboard() {
               };
 
               const config = statusConfig[status] || {
-                label: status?.toUpperCase() || t("unknown"),
+                label: status?.toUpperCase() || "UNKNOWN",
                 color: "text-gray-400",
                 background: "bg-gray-500/10",
                 dot: "bg-gray-500",
@@ -591,7 +591,7 @@ function Dashboard() {
                         </p>
                         {forwarder.nextRetryAt && (
                           <p className="mt-0.5 text-gray-500">
-                            {t("nextAttempt")}{" "}
+                            Next attempt:{" "}
                             {new Date(forwarder.nextRetryAt).toLocaleTimeString()}
                           </p>
                         )}
@@ -623,7 +623,7 @@ function Dashboard() {
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-gray-600">{t("outputBitrate")}</p>
+                      <p className="text-[10px] text-gray-600">Output bitrate</p>
                       <p className="mt-0.5 font-medium text-gray-300">
                         {forwarder.bitrate !== null && forwarder.bitrate !== undefined
                           ? `${formatMetric(forwarder.bitrate)} ${forwarder.bitrateUnit || ""}`.trim()
@@ -631,25 +631,25 @@ function Dashboard() {
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-gray-600">{t("uptime")}</p>
+                      <p className="text-[10px] text-gray-600">Uptime</p>
                       <p className="mt-0.5 font-medium text-gray-300">
                         {status === "connected" ? formatDuration(forwarder.uptimeSeconds) : "—"}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-gray-600">{t("frames")}</p>
+                      <p className="text-[10px] text-gray-600">Frames</p>
                       <p className="mt-0.5 font-medium text-gray-300">
                         {formatMetric(forwarder.frame)}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-gray-600">{t("outputSize")}</p>
+                      <p className="text-[10px] text-gray-600">Output size</p>
                       <p className="mt-0.5 font-medium text-gray-300">
                         {formatBytes(forwarder.totalSizeBytes)}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-gray-600">{t("ffmpegSpeed")}</p>
+                      <p className="text-[10px] text-gray-600">FFmpeg speed</p>
                       <p className="mt-0.5 font-medium text-gray-300">
                         {forwarder.speed || "—"}
                       </p>
@@ -660,7 +660,7 @@ function Dashboard() {
                   {forwarder.quality && forwarder.quality.status !== "unknown" && (
                     <div className="rounded-lg border border-white/[0.05] bg-black/10 px-3 py-2 sm:min-w-[210px]">
                       <div className="mb-1 flex items-center justify-between gap-2">
-                        <p className="text-[10px] uppercase tracking-wide text-gray-500">{t("streamQuality")}</p>
+                        <p className="text-[10px] uppercase tracking-wide text-gray-500">Stream quality</p>
                         <span className={`text-[10px] font-semibold ${
                           forwarder.quality.status === "critical"
                             ? "text-red-400"
@@ -668,7 +668,7 @@ function Dashboard() {
                               ? "text-amber-400"
                               : "text-emerald-400"
                         }`}>
-                          {t(forwarder.quality.status === "critical" ? "critical" : forwarder.quality.status === "degraded" ? "degraded" : "qualityGood")}
+                          {forwarder.quality.status.toUpperCase()}
                         </span>
                       </div>
                       {Array.isArray(forwarder.quality.issues) && forwarder.quality.issues.length > 0 ? (
@@ -683,7 +683,7 @@ function Dashboard() {
                           ))}
                         </ul>
                       ) : (
-                        <p className="text-[10px] text-gray-500">{t("noQualityIssues")}</p>
+                        <p className="text-[10px] text-gray-500">No quality issues detected</p>
                       )}
                     </div>
                   )}
@@ -700,10 +700,10 @@ function Dashboard() {
           <div className="mt-5 border-t border-white/[0.05] pt-4">
             <div className="mb-2 flex items-center justify-between">
               <p className="text-xs font-medium text-gray-400">
-                {t("recentlyStopped")}
+                Recently stopped
               </p>
               <span className="text-[10px] text-gray-600">
-                {t("showingRecords")} {stoppedForwarders.length} {t("records")}
+                Showing up to {stoppedForwarders.length} records
               </span>
             </div>
 
@@ -735,14 +735,14 @@ function Dashboard() {
         <div className="mt-4 flex items-center justify-between border-t border-white/[0.05] pt-3">
 
           <p className="text-[10px] text-gray-500">
-            {t("refreshEvery")}
+            Automatic refresh every 3 seconds
           </p>
 
           <span className="flex items-center gap-1.5 text-[10px] text-emerald-400">
 
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
 
-            {t("processMonitoring")}
+            Process monitoring
 
           </span>
 
@@ -758,23 +758,23 @@ function Dashboard() {
         <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-sm font-semibold text-white">
-              {t("qualityAlerts")}
+              Quality Alerts & Incident History
             </h2>
             <p className="mt-1 text-xs text-gray-500">
-              {t("qualitySubtitle")}
+              Perubahan kualitas output dan pemulihan setiap destination
             </p>
           </div>
           <span className="rounded-lg bg-white/[0.04] px-3 py-1.5 text-xs text-gray-400">
-            {qualityEvents.length} {t("recentEvents")}
+            {qualityEvents.length} recent events
           </span>
         </div>
 
         {qualityEvents.length === 0 ? (
           <div className="rounded-lg border border-white/[0.04] bg-white/[0.02] p-5 text-center">
             <CheckCircle2 className="mx-auto mb-2 h-6 w-6 text-emerald-400" />
-            <p className="text-sm text-gray-300">{t("noIncidents")}</p>
+            <p className="text-sm text-gray-300">No quality incidents recorded</p>
             <p className="mt-1 text-xs text-gray-600">
-              {t("qualityAlertInfo")}
+              Alert akan muncul ketika kualitas destination berubah dari kondisi normal.
             </p>
           </div>
         ) : (
@@ -815,7 +815,7 @@ function Dashboard() {
                               ? "bg-red-500/10 text-red-400"
                               : "bg-amber-500/10 text-amber-400"
                         }`}>
-                          {isRecovery ? t("recovered") : event.toStatus?.toUpperCase() || t("alert")}
+                          {isRecovery ? "RECOVERED" : event.toStatus?.toUpperCase() || "ALERT"}
                         </span>
                       </div>
                       <p className="mt-1 text-xs text-gray-400">{event.message}</p>
@@ -828,7 +828,7 @@ function Dashboard() {
                   <time className="shrink-0 text-[10px] text-gray-500">
                     {event.occurredAt
                       ? new Date(event.occurredAt).toLocaleString()
-                      : t("timeUnavailable")}
+                      : "Time unavailable"}
                   </time>
                 </div>
               );
@@ -837,7 +837,8 @@ function Dashboard() {
         )}
 
         <p className="mt-3 border-t border-white/[0.05] pt-3 text-[10px] text-gray-600">
-          {t("incidentHistoryInfo")}
+          Riwayat insiden tersimpan di backend dan tetap tersedia setelah restart.
+          Stop OBS secara sengaja tidak menghasilkan alert gangguan kualitas.
         </p>
       </div>
 
@@ -880,11 +881,11 @@ function Dashboard() {
           <div>
 
             <p className="text-xs font-medium text-gray-300">
-              {t("streamingArchitecture")}
+              Streaming Architecture
             </p>
 
             <p className="mt-0.5 text-[10px] text-gray-500">
-              {t("singleMulti")}
+              Single input · Multi-output
             </p>
 
           </div>
@@ -904,11 +905,11 @@ function Dashboard() {
           <div>
 
             <p className="text-xs font-medium text-gray-300">
-              {t("networkConnection")}
+              Network Connection
             </p>
 
             <p className="mt-0.5 text-[10px] text-gray-500">
-              {t("connectionMonitored")}
+              Connection status monitored
             </p>
 
           </div>
@@ -944,15 +945,15 @@ function Dashboard() {
           <div>
 
             <p className="text-xs font-medium text-gray-300">
-              {t("systemHealth")}
+              System Health
             </p>
 
             <p className="mt-0.5 text-[10px] text-gray-500">
               {backendStatus === "checking"
-                ? t("checkingBackend")
+                ? "Checking backend connection..."
                 : backendStatus === "online"
-                  ? t("backendConnected")
-                  : t("backendUnavailable")}
+                  ? "Backend connected successfully"
+                  : "Backend connection unavailable"}
             </p>
 
           </div>

@@ -26,7 +26,7 @@ router.get("/info", (req, res) => {
       success: true,
 
       data: {
-        application: "MultiStream",
+        application: "MultiStreams",
 
         backend: "Node.js + Express",
 

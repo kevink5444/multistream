@@ -594,6 +594,41 @@ const disablePreviousDestinations = (
 };
 
 /* =========================================================
+   GET ACTIVE AUTOMATIC FACEBOOK LIVE DESTINATIONS
+   ========================================================= */
+
+const getAutomaticFacebookDestinations = (
+  userId,
+  excludeId = null
+) => {
+  if (!userId) {
+    return [];
+  }
+
+  return readDestinations().filter((destination) => {
+    const isSameOwner =
+      String(destination.userId) === String(userId);
+    const isFacebook =
+      String(destination.platform || "").toLowerCase() === "facebook";
+    const isAutomatic =
+      String(destination.connectionMethod || "").toLowerCase() === "automatic";
+    const isExcluded =
+      excludeId !== null &&
+      String(destination.id) === String(excludeId);
+    const isNotDisabled =
+      String(destination.status || "").toLowerCase() !== "disabled";
+
+    return (
+      isSameOwner &&
+      isFacebook &&
+      isAutomatic &&
+      !isExcluded &&
+      isNotDisabled
+    );
+  });
+};
+
+/* =========================================================
    DISABLE PREVIOUS AUTOMATIC FACEBOOK LIVE DESTINATIONS
    ========================================================= */
 
@@ -616,16 +651,17 @@ const disablePreviousFacebookDestinations = (
     const isAutomatic =
       String(destination.connectionMethod || "").toLowerCase() === "automatic";
     const isExcluded =
-      excludeId !== null && String(destination.id) === String(excludeId);
-    const isConnected =
-      String(destination.status || "").toLowerCase() === "connected";
+      excludeId !== null &&
+      String(destination.id) === String(excludeId);
+    const isNotDisabled =
+      String(destination.status || "").toLowerCase() !== "disabled";
 
     if (
       isSameOwner &&
       isFacebook &&
       isAutomatic &&
       !isExcluded &&
-      isConnected
+      isNotDisabled
     ) {
       updatedCount += 1;
       return {
@@ -745,6 +781,7 @@ module.exports = {
   updateDestination,
   disablePreviousDestinations,
   disablePreviousFacebookDestinations,
+  getAutomaticFacebookDestinations,
   deleteDestination,
   
 };

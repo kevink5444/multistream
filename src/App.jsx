@@ -6,14 +6,17 @@ import {
   Route,
   Routes,
   useLocation,
+  useNavigate,
 } from "react-router-dom";
 import {
   LanguageProvider,
   useLanguage,
 } from "./contexts/LanguageContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
 import DashboardLayout from "./layouts/DashboardLayout";
 import YouTubeOAuthCallback from "./pages/YouTubeOAuthCallback";
 import FacebookOAuthCallback from "./pages/FacebookOAuthCallback";
+import LandingPage from "./pages/LandingPage";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
@@ -55,7 +58,7 @@ function applyTheme(theme) {
 function LoadingPage() {
   const { t } = useLanguage();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#090B10] text-white">
+    <div className="ms-flow-page flex min-h-screen items-center justify-center bg-[#090B10] text-white">
       <div className="text-center">
         <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-violet-500 border-t-transparent" />
 
@@ -74,7 +77,7 @@ function LoadingPage() {
 function YouTubeLiveLoading() {
   const { t } = useLanguage();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#090B10] text-white">
+    <div className="ms-flow-page flex min-h-screen items-center justify-center bg-[#090B10] text-white">
       <div className="text-center">
         <div className="mx-auto mb-5 h-10 w-10 animate-spin rounded-full border-2 border-violet-500 border-t-transparent" />
 
@@ -97,7 +100,7 @@ function YouTubeLiveLoading() {
 function FacebookLiveLoading() {
   const { t } = useLanguage();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#090B10] text-white">
+    <div className="ms-flow-page flex min-h-screen items-center justify-center bg-[#090B10] text-white">
       <div className="text-center">
         <div className="mx-auto mb-5 h-10 w-10 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
 
@@ -126,6 +129,7 @@ function AppRoutes() {
   const [theme, setTheme] = useState(cachedTheme);
 
   const location = useLocation();
+  const navigate = useNavigate();
 
   const queryParams = new URLSearchParams(location.search);
 
@@ -301,8 +305,8 @@ function AppRoutes() {
   function handleLogout() {
     setUser(null);
 
-    // Do not reset the selected theme.
-    // Preserve the user's theme preference.
+    // Preserve the user's theme preference after logout.
+    navigate("/", { replace: true });
   }
   // =====================================
 // PROFILE UPDATE HANDLER
@@ -335,7 +339,7 @@ function handleProfileUpdated(updatedUser) {
     location.pathname.startsWith("/oauth/youtube") ||
     location.pathname.startsWith("/oauth/facebook");
 
-  if (isLoading && !isOAuthPage) {
+  if (isLoading && !isOAuthPage && location.pathname !== "/") {
     return <LoadingPage />;
   }
 
@@ -363,10 +367,7 @@ function handleProfileUpdated(updatedUser) {
               replace
             />
           ) : (
-            <Navigate
-              to="/login"
-              replace
-            />
+            <LandingPage />
           )
         }
       />
@@ -502,11 +503,13 @@ function handleProfileUpdated(updatedUser) {
 
 function App() {
   return (
-    <LanguageProvider>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }
 

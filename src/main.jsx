@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 
 import App from "./App.jsx";
 import "./index.css";
+import "./unified-design-system.css";
 
 // =====================================
 // INITIALIZE THEME BEFORE REACT RENDER

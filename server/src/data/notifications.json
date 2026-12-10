@@ -1,5 +1,501 @@
 [
   {
+    "id": 1796906410158,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStreams backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-10T04:03:06.989Z",
+      "currentStartedAt": "2026-12-10T12:40:08.807Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-10T12:40:09.274Z"
+  },
+  {
+    "id": 1796875387866,
+    "type": "warning",
+    "category": "channel_limit",
+    "title": "Additional Channels Expire in 7 Days",
+    "description": "Your 18 additional channel(s) will expire on December 17, 2026. Please request an extension if you still need additional channels.",
+    "metadata": {
+      "grantId": "grant_b2975abeb0d9c764",
+      "requestId": "clr_1796140009350_tgtswa",
+      "expiresAt": "2026-12-17T03:10:41.746Z",
+      "remainingDays": 7,
+      "reminderDay": 7
+    },
+    "userId": "user_1795709223413",
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-10T04:03:07.253Z"
+  },
+  {
+    "id": 1796875387841,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStreams backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-10T03:09:38.201Z",
+      "currentStartedAt": "2026-12-10T04:03:06.989Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-10T04:03:07.249Z"
+  },
+  {
+    "id": 1796872179277,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStreams backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-09T13:14:21.886Z",
+      "currentStartedAt": "2026-12-10T03:09:38.201Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-10T03:09:38.445Z"
+  },
+  {
+    "id": 1796822062495,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-09T02:38:02.390Z",
+      "currentStartedAt": "2026-12-09T13:14:21.886Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-09T13:14:22.334Z"
+  },
+  {
+    "id": 1796783883260,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:31:23.045Z",
+      "currentStartedAt": "2026-12-09T02:38:02.390Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-09T02:38:02.640Z"
+  },
+  {
+    "id": 1796743884019,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:31:19.117Z",
+      "currentStartedAt": "2026-12-08T15:31:23.045Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T15:31:23.296Z"
+  },
+  {
+    "id": 1796743879949,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:30:34.991Z",
+      "currentStartedAt": "2026-12-08T15:31:19.117Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T15:31:19.371Z"
+  },
+  {
+    "id": 1796743835684,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:30:23.783Z",
+      "currentStartedAt": "2026-12-08T15:30:34.991Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T15:30:35.251Z"
+  },
+  {
+    "id": 1796743824948,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:30:15.940Z",
+      "currentStartedAt": "2026-12-08T15:30:23.783Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T15:30:24.035Z"
+  },
+  {
+    "id": 1796743816586,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:30:03.646Z",
+      "currentStartedAt": "2026-12-08T15:30:15.940Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T15:30:16.206Z"
+  },
+  {
+    "id": 1796743804605,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:29:48.193Z",
+      "currentStartedAt": "2026-12-08T15:30:03.646Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T15:30:03.905Z"
+  },
+  {
+    "id": 1796743789174,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:29:42.252Z",
+      "currentStartedAt": "2026-12-08T15:29:48.193Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T15:29:48.448Z"
+  },
+  {
+    "id": 1796743783221,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:29:26.272Z",
+      "currentStartedAt": "2026-12-08T15:29:42.252Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T15:29:42.519Z"
+  },
+  {
+    "id": 1796743766975,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:29:19.560Z",
+      "currentStartedAt": "2026-12-08T15:29:26.272Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T15:29:26.529Z"
+  },
+  {
+    "id": 1796743760331,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:28:32.739Z",
+      "currentStartedAt": "2026-12-08T15:29:19.560Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T15:29:19.807Z"
+  },
+  {
+    "id": 1796743713473,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T14:46:21.219Z",
+      "currentStartedAt": "2026-12-08T15:28:32.739Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T15:28:32.987Z"
+  },
+  {
+    "id": 1796741181675,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T14:31:36.419Z",
+      "currentStartedAt": "2026-12-08T14:46:21.219Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T14:46:21.475Z"
+  },
+  {
+    "id": 1796740297174,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T14:18:17.560Z",
+      "currentStartedAt": "2026-12-08T14:31:36.419Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T14:31:36.714Z"
+  },
+  {
+    "id": 1796739498335,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T14:05:36.780Z",
+      "currentStartedAt": "2026-12-08T14:18:17.560Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T14:18:17.826Z"
+  },
+  {
+    "id": 1796738737974,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T13:51:38.528Z",
+      "currentStartedAt": "2026-12-08T14:05:36.780Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T14:05:37.061Z"
+  },
+  {
+    "id": 1796737898914,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T13:51:29.374Z",
+      "currentStartedAt": "2026-12-08T13:51:38.528Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T13:51:38.799Z"
+  },
+  {
+    "id": 1796737890556,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T13:51:12.306Z",
+      "currentStartedAt": "2026-12-08T13:51:29.374Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T13:51:29.629Z"
+  },
+  {
+    "id": 1796737872630,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T13:51:01.240Z",
+      "currentStartedAt": "2026-12-08T13:51:12.306Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T13:51:12.557Z"
+  },
+  {
+    "id": 1796737862479,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T13:50:57.003Z",
+      "currentStartedAt": "2026-12-08T13:51:01.240Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T13:51:01.507Z"
+  },
+  {
+    "id": 1796737857832,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T12:57:32.225Z",
+      "currentStartedAt": "2026-12-08T13:50:57.003Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T13:50:57.260Z"
+  },
+  {
+    "id": 1796734653607,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T08:30:21.628Z",
+      "currentStartedAt": "2026-12-08T12:57:32.225Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T12:57:32.717Z"
+  },
+  {
+    "id": 1796718622851,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T08:13:19.594Z",
+      "currentStartedAt": "2026-12-08T08:30:21.628Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T08:30:21.870Z"
+  },
+  {
+    "id": 1796717600411,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T07:29:32.298Z",
+      "currentStartedAt": "2026-12-08T08:13:19.594Z"
+    },
+    "userId": null,
+    "targetRole": null,
+    "read": false,
+    "readBy": [],
+    "dismissedBy": [],
+    "timestamp": "2026-12-08T08:13:20.056Z"
+  },
+  {
     "id": 1796714972772,
     "type": "warning",
     "category": "system",

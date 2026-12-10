@@ -539,7 +539,7 @@ export default function Analytics() {
             </p>
 
             <p className="mt-1 text-xs text-zinc-500">
-              {tx(language, "Data is retrieved from the MultiStream backend.", "Data diambil dari backend MultiStream.")}
+              {tx(language, "Data is retrieved from the MultiStreams backend.", "Data diambil dari backend MultiStreams.")}
               {tx(language, "Refreshes every 5 seconds.", "Diperbarui setiap 5 detik.")}
             </p>
           </div>

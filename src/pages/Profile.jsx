@@ -468,7 +468,7 @@ const handleChangePassword = async () => {
               <div className="mt-2 flex items-center justify-between">
 
                 <p className="text-xs text-gray-500">
-                  {tx("Your name will be displayed across MultiStream.", "Nama Anda akan ditampilkan di seluruh MultiStream.")}
+                  {tx("Your name will be displayed across MultiStreams.", "Nama Anda akan ditampilkan di seluruh MultiStreams.")}
                 </p>
 
                 <p className="text-xs text-gray-600">
@@ -638,7 +638,7 @@ const handleChangePassword = async () => {
             </h3>
 
             <p className="mt-1 text-sm leading-relaxed text-gray-500">
-              {tx("Your account is active and currently signed in to MultiStream.", "Akun Anda aktif dan saat ini masuk ke MultiStream.")}
+              {tx("Your account is active and currently signed in to MultiStreams.", "Akun Anda aktif dan saat ini masuk ke MultiStreams.")}
             </p>
 
           </div>
@@ -779,7 +779,7 @@ const handleChangePassword = async () => {
             </h3>
 
             <p className="mt-1 text-sm leading-relaxed text-gray-500">
-              {tx("Your account is protected by MultiStream authentication.", "Akun Anda dilindungi oleh sistem autentikasi MultiStream.")}
+              {tx("Your account is protected by MultiStreams authentication.", "Akun Anda dilindungi oleh sistem autentikasi MultiStreams.")}
               {tx("Password management is handled separately from your profile.", "Pengelolaan kata sandi dilakukan secara terpisah dari profil Anda.")}
             </p>
 

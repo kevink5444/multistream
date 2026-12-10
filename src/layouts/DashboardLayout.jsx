@@ -17,6 +17,9 @@ import ActivityLogs from "../pages/ActivityLogs";
 import Settings from "../pages/Settings";
 import HelpCenter from "../pages/HelpCenter";
 import ChannelLimitRequest from "../pages/ChannelLimitRequest";
+import Billing from "../pages/Billing";
+import AdminPaymentTransactions from "../pages/AdminPaymentTransactions";
+import AdminPaymentGateway from "../pages/AdminPaymentGateway";
 
 import AdminChannelLimitRequests from "../pages/AdminChannelLimitRequests";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -35,6 +38,9 @@ const pageConfig = {
   help: { titleKey: "helpCenter", descriptionKey: "getHelp" },
   profile: { titleKey: "myProfile", descriptionKey: "manageAccount" },
   "channel-limit-request": { titleKey: "channelLimitRequest", descriptionKey: "requestCapacity" },
+  billing: { titleKey: "billing", descriptionKey: "billing" },
+  "admin-payments": { titleKey: "paymentTransactions", descriptionKey: "paymentTransactions" },
+  "admin-payment-gateway": { titleKey: "paymentGateway", descriptionKey: "paymentGateway" },
   "admin-channel-limit-requests": { titleKey: "channelLimitRequests", descriptionKey: "reviewRequests" },
 };
 
@@ -145,9 +151,21 @@ function DashboardLayout({
       case "channel-limit-request":
         return <ChannelLimitRequest />;
 
+      case "billing":
+        if (user?.role === "admin") return <Navigate to="/dashboard" replace />;
+        return <Billing />;
+
       /* ===================================================
          ADMIN PAGE
       =================================================== */
+
+      case "admin-payments":
+        if (user?.role !== "admin") return <Navigate to="/dashboard" replace />;
+        return <AdminPaymentTransactions />;
+
+      case "admin-payment-gateway":
+        if (user?.role !== "admin") return <Navigate to="/dashboard" replace />;
+        return <AdminPaymentGateway />;
 
       case "admin-channel-limit-requests":
         if (user?.role !== "admin") {
@@ -171,7 +189,7 @@ function DashboardLayout({
   ========================================================= */
 
   return (
-    <div className="min-h-screen bg-[#090B10] text-white">
+    <div data-ms-workspace="true" className="ms-workspace min-h-screen bg-[#090B10] text-white">
       {/* ===================================================
          SIDEBAR
       =================================================== */}

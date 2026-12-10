@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const translations = {
   en: {
@@ -7,7 +7,7 @@ const translations = {
     destinations: "Destinations", monitoring: "Monitoring", analytics: "Analytics",
     activityLogs: "Activity Logs", system: "System", channelLimitRequest: "Channel Limit Request",
     settings: "Settings", helpCenter: "Help Center", administration: "Administration",
-    channelLimitRequests: "Channel Limit Requests", streamOnMultiplePlatforms: "Stream on multiple platforms",
+    channelLimitRequests: "Channel Limit Requests", billing: "Billing & Subscription", paymentTransactions: "Payment Transactions", paymentGateway: "Payment Gateway", streamOnMultiplePlatforms: "Stream on multiple platforms",
     systemStatus: "System Status", allSystemsOperational: "All systems operational",
     collapseSidebar: "Collapse Sidebar", closeSidebar: "Close sidebar",
     searchAnything: "Search anything...", clearSearch: "Clear search",
@@ -20,7 +20,7 @@ const translations = {
     streamSources: "Stream Sources", manageIncomingSources: "Manage your incoming stream sources.",
     managePlatforms: "Manage your streaming platforms.", analyzePerformance: "Analyze your streaming performance.",
     systemLogs: "System Logs", monitorEvents: "Monitor system events and logs.",
-    configureApp: "Configure your MultiStream application.", getHelp: "Get help using MultiStream.",
+    configureApp: "Configure your MultiStreams application.", getHelp: "Get help using MultiStreams.",
     manageAccount: "Manage your account information.", requestCapacity: "Request additional streaming channel capacity.",
     reviewRequests: "Review and manage channel limit requests.",
     totalConfigured: "Total configured destinations", enabled: "enabled", configuredDestinations: "Configured destinations",
@@ -61,7 +61,7 @@ const translations = {
     destinations: "Tujuan Streaming", monitoring: "Pemantauan", analytics: "Analitik",
     activityLogs: "Log Aktivitas", system: "Sistem", channelLimitRequest: "Permintaan Batas Kanal",
     settings: "Pengaturan", helpCenter: "Pusat Bantuan", administration: "Administrasi",
-    channelLimitRequests: "Permintaan Batas Kanal", streamOnMultiplePlatforms: "Streaming ke berbagai platform",
+    channelLimitRequests: "Permintaan Batas Kanal", billing: "Tagihan & Langganan", paymentTransactions: "Transaksi Pembayaran", paymentGateway: "Payment Gateway", streamOnMultiplePlatforms: "Streaming ke berbagai platform",
     systemStatus: "Status Sistem", allSystemsOperational: "Semua sistem beroperasi normal",
     collapseSidebar: "Ciutkan Sidebar", closeSidebar: "Tutup sidebar",
     searchAnything: "Cari apa saja...", clearSearch: "Hapus pencarian",
@@ -74,7 +74,7 @@ const translations = {
     streamSources: "Sumber Streaming", manageIncomingSources: "Kelola sumber streaming yang masuk.",
     managePlatforms: "Kelola platform streaming Anda.", analyzePerformance: "Analisis performa streaming Anda.",
     systemLogs: "Log Sistem", monitorEvents: "Pantau aktivitas dan log sistem.",
-    configureApp: "Atur preferensi aplikasi MultiStream.", getHelp: "Dapatkan bantuan menggunakan MultiStream.",
+    configureApp: "Atur preferensi aplikasi MultiStreams.", getHelp: "Dapatkan bantuan menggunakan MultiStreams.",
     manageAccount: "Kelola informasi akun Anda.", requestCapacity: "Ajukan penambahan kapasitas kanal streaming.",
     reviewRequests: "Tinjau dan kelola permintaan batas kanal.",
     totalConfigured: "Total tujuan streaming yang dikonfigurasi", enabled: "aktif", configuredDestinations: "Tujuan streaming terkonfigurasi",
@@ -121,6 +121,10 @@ export function LanguageProvider({ children }) {
       : null;
     return saved === "id" ? "id" : "en";
   });
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const setLanguage = (nextLanguage) => {
     const normalized = nextLanguage === "id" ? "id" : "en";

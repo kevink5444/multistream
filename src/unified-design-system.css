@@ -1,0 +1,184 @@
+/* MultiStreams unified visual system — shared by public, workspace and admin routes. */
+:root {
+  --ms-brand: #3b8cff;
+  --ms-brand-strong: #2875ec;
+  --ms-accent: #43d5e8;
+  --ms-success: #22c58b;
+  --ms-warning: #f5b84b;
+  --ms-danger: #f16b78;
+  --ms-radius: 16px;
+  --ms-shadow: 0 18px 55px rgba(2, 8, 23, .18);
+  --ms-focus: 0 0 0 3px rgba(59, 140, 255, .22);
+}
+html[data-theme="dark"] {
+  --ms-page: #080e19;
+  --ms-panel: #0e1828;
+  --ms-panel-raised: #132238;
+  --ms-panel-hover: #192b43;
+  --ms-line: rgba(154, 184, 220, .14);
+  --ms-copy: #edf4ff;
+  --ms-muted: #91a2b9;
+  --ms-subtle: #657991;
+}
+html[data-theme="light"] {
+  --ms-page: #f3f6fb;
+  --ms-panel: #ffffff;
+  --ms-panel-raised: #f8faff;
+  --ms-panel-hover: #edf4ff;
+  --ms-line: #dce5f0;
+  --ms-copy: #142238;
+  --ms-muted: #64748b;
+  --ms-subtle: #8493a7;
+}
+
+html, body, #root { min-height: 100%; }
+body { background: var(--ms-page); color: var(--ms-copy); }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button, a { transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; box-shadow: var(--ms-focus); }
+
+/* Auth screens */
+.public-auth-page {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 16% 12%, rgba(59,140,255,.17), transparent 36%), radial-gradient(ellipse at 90% 85%, rgba(67,213,232,.10), transparent 32%), var(--ms-page) !important;
+  color: var(--ms-copy) !important;
+}
+.public-auth-page::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .22; background-image: linear-gradient(var(--ms-line) 1px, transparent 1px), linear-gradient(90deg, var(--ms-line) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(to bottom, #000, transparent 85%); }
+.public-auth-card {
+  position: relative;
+  max-width: 460px !important;
+  border: 1px solid var(--ms-line) !important;
+  border-radius: 22px !important;
+  background: color-mix(in srgb, var(--ms-panel) 94%, transparent) !important;
+  box-shadow: var(--ms-shadow) !important;
+  backdrop-filter: blur(18px);
+}
+.public-auth-card input, .public-auth-card select, .public-auth-card textarea {
+  min-height: 46px;
+  border: 1px solid var(--ms-line) !important;
+  border-radius: 11px !important;
+  background: var(--ms-panel-raised) !important;
+  color: var(--ms-copy) !important;
+}
+.public-auth-card input::placeholder { color: var(--ms-subtle) !important; }
+.public-auth-card label { color: var(--ms-muted) !important; }
+.public-auth-card button[type="submit"] {
+  min-height: 48px;
+  border-radius: 11px !important;
+  background: linear-gradient(105deg, var(--ms-brand), var(--ms-accent)) !important;
+  color: #061426 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 10px 28px rgba(59,140,255,.2);
+}
+.public-auth-card button[type="submit"]:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+/* Workspace shell and navigation */
+.ms-workspace { background: var(--ms-page) !important; color: var(--ms-copy) !important; }
+.ms-workspace main { color: var(--ms-copy); }
+.ms-workspace aside, .ms-workspace header {
+  border-color: var(--ms-line) !important;
+}
+.ms-workspace aside { background: var(--ms-panel) !important; }
+.ms-workspace header { background: color-mix(in srgb, var(--ms-panel) 92%, transparent) !important; backdrop-filter: blur(16px); }
+.ms-workspace main > div { max-width: 1660px; }
+.ms-workspace [class*="rounded-xl"][class*="border"],
+.ms-workspace [class*="rounded-2xl"][class*="border"],
+.ms-workspace [class*="rounded-lg"][class*="border"] {
+  border-color: var(--ms-line) !important;
+}
+.ms-workspace input, .ms-workspace select, .ms-workspace textarea {
+  border-color: var(--ms-line) !important;
+  border-radius: 10px;
+  background-color: var(--ms-panel-raised) !important;
+  color: var(--ms-copy) !important;
+}
+.ms-workspace input::placeholder, .ms-workspace textarea::placeholder { color: var(--ms-subtle) !important; }
+.ms-workspace table { border-collapse: separate; border-spacing: 0; }
+.ms-workspace th { color: var(--ms-muted) !important; font-weight: 700; letter-spacing: .035em; }
+.ms-workspace td { border-color: var(--ms-line) !important; }
+.ms-workspace button:disabled { opacity: .52; cursor: not-allowed; }
+.ms-workspace button[class*="bg-indigo-600"], .ms-workspace button[class*="bg-violet-600"], .ms-workspace button[class*="bg-blue-600"] {
+  box-shadow: 0 7px 20px rgba(59,140,255,.15);
+}
+
+/* Light mode: normalize legacy hard-coded dark Tailwind surfaces throughout every route. */
+html[data-theme="light"] .ms-workspace [class*="bg-[#090B10]"],
+html[data-theme="light"] .ms-workspace [class*="bg-[#090b10]"],
+html[data-theme="light"] .ms-workspace [class*="bg-[#09090f]"],
+html[data-theme="light"] .ms-workspace [class*="bg-gray-950"],
+html[data-theme="light"] .ms-workspace [class*="bg-black"] { background-color: var(--ms-page) !important; }
+html[data-theme="light"] .ms-workspace [class*="bg-[#0B0D12]"],
+html[data-theme="light"] .ms-workspace [class*="bg-[#0b0d12]"],
+html[data-theme="light"] .ms-workspace [class*="bg-[#111118]"],
+html[data-theme="light"] .ms-workspace [class*="bg-[#111827]"],
+html[data-theme="light"] .ms-workspace [class*="bg-gray-900"],
+html[data-theme="light"] .ms-workspace [class*="bg-slate-900"] { background-color: var(--ms-panel) !important; }
+html[data-theme="light"] .ms-workspace [class*="bg-[#16161f]"],
+html[data-theme="light"] .ms-workspace [class*="bg-[#151b2b]"],
+html[data-theme="light"] .ms-workspace [class*="bg-gray-800"],
+html[data-theme="light"] .ms-workspace [class*="bg-slate-800"] { background-color: var(--ms-panel-raised) !important; }
+html[data-theme="light"] .ms-workspace [class*="text-white"],
+html[data-theme="light"] .ms-workspace [class*="text-gray-100"],
+html[data-theme="light"] .ms-workspace [class*="text-gray-200"] { color: var(--ms-copy) !important; }
+html[data-theme="light"] .ms-workspace [class*="text-gray-300"],
+html[data-theme="light"] .ms-workspace [class*="text-gray-400"] { color: var(--ms-muted) !important; }
+html[data-theme="light"] .ms-workspace [class*="text-gray-500"],
+html[data-theme="light"] .ms-workspace [class*="text-gray-600"] { color: var(--ms-subtle) !important; }
+html[data-theme="light"] .ms-workspace [class*="border-white/"],
+html[data-theme="light"] .ms-workspace [class*="border-gray-700"],
+html[data-theme="light"] .ms-workspace [class*="border-gray-800"] { border-color: var(--ms-line) !important; }
+html[data-theme="light"] .ms-workspace [class*="hover:bg-white/"]:hover { background-color: var(--ms-panel-hover) !important; }
+
+/* Public landing page — retain its original composition, align its palette with the shared theme. */
+html[data-theme="light"] .ms-site {
+  --ms-bg: #f4f7fc; --ms-panel: #ffffff; --ms-panel2: #edf3fb;
+  --ms-line: rgba(30, 58, 95, .14); --ms-muted: #61738b; --ms-text: #142238;
+  --ms-blue: #2875ec; --ms-cyan: #087f9c;
+  background: var(--ms-bg) !important; color: var(--ms-text) !important;
+}
+html[data-theme="light"] .ms-site .ms-topline,
+html[data-theme="light"] .ms-site .ms-header { background: rgba(255,255,255,.94) !important; color: #61738b !important; }
+html[data-theme="light"] .ms-site .ms-brand,
+html[data-theme="light"] .ms-site .ms-header nav>a,
+html[data-theme="light"] .ms-site .ms-nav-login { color: #142238 !important; }
+html[data-theme="light"] .ms-site .ms-hero { background: radial-gradient(ellipse at 78% 43%,rgba(37,112,211,.12),transparent 37%),linear-gradient(180deg,#f8fbff 0%,#eef4fb 100%) !important; }
+html[data-theme="light"] .ms-site .ms-hero-description,
+html[data-theme="light"] .ms-site .ms-section-heading p,
+html[data-theme="light"] .ms-site .ms-workflow p,
+html[data-theme="light"] .ms-site .ms-control-copy p,
+html[data-theme="light"] .ms-site .ms-faq p { color: #61738b !important; }
+html[data-theme="light"] .ms-site .ms-button-ghost,
+html[data-theme="light"] .ms-site .ms-button-outline { color: #1c3554 !important; background: #fff !important; border-color: #d7e2ef !important; }
+html[data-theme="light"] .ms-site .ms-preview-window,
+html[data-theme="light"] .ms-site [class*="panel"],
+html[data-theme="light"] .ms-site .ms-feature-card,
+html[data-theme="light"] .ms-site .ms-price-card,
+html[data-theme="light"] .ms-site .ms-faq-item { background-color: #fff !important; color: #142238 !important; border-color: #dce5f0 !important; }
+html[data-theme="light"] .ms-site section { color: #142238; }
+
+/* Responsive refinements */
+@media (max-width: 767px) {
+  .public-auth-page { padding: 18px !important; }
+  .public-auth-card { padding: 24px !important; border-radius: 18px !important; }
+  .ms-workspace main { padding-left: 14px !important; padding-right: 14px !important; }
+  .ms-workspace table { min-width: 640px; }
+}
+
+/* OAuth and asynchronous connection flows */
+.ms-flow-page {
+  background: radial-gradient(ellipse at 50% 8%, rgba(59,140,255,.15), transparent 42%), var(--ms-page) !important;
+  color: var(--ms-copy) !important;
+}
+.ms-flow-page > div[class*="max-w-md"] {
+  border: 1px solid var(--ms-line);
+  border-radius: 20px;
+  background: var(--ms-panel);
+  box-shadow: var(--ms-shadow);
+}
+.ms-flow-page h1, .ms-flow-page h2 { color: var(--ms-copy); }
+.ms-flow-page p { color: var(--ms-muted); }
+html[data-theme="light"] .ms-flow-page [class*="bg-[#11141C]"],
+html[data-theme="light"] .ms-flow-page [class*="bg-white/[0.03]"] { background: #fff !important; }
+html[data-theme="light"] .ms-flow-page [class*="text-white"] { color: var(--ms-copy) !important; }
+html[data-theme="light"] .ms-flow-page [class*="border-white/"] { border-color: var(--ms-line) !important; }

@@ -283,7 +283,7 @@ const handleSubmit = async (event) => {
     // ---------------------------------
 
     const whatsappMessage = [
-      "MULTISTREAM - CHANNEL LIMIT REQUEST",
+      "MULTISTREAMS - CHANNEL LIMIT REQUEST",
       "",
       `Current Limit: ${currentLimit} Channels`,
       `Requested Limit: ${Number(requestedLimit)} Channels`,
@@ -292,7 +292,7 @@ const handleSubmit = async (event) => {
       reason.trim(),
       "",
       "Status: Pending Approval",
-      "Please review this request in the MultiStream Admin Dashboard.",
+      "Please review this request in the MultiStreams Admin Dashboard.",
     ].join("\n");
 
     let whatsappNumber = String(

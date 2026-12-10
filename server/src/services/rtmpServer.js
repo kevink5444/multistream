@@ -1,5 +1,5 @@
 /* =========================================================
-   MULTISTREAM RTMP SERVER
+   MULTISTREAMS RTMP SERVER
    Compatible with Node Media Server 4.4.6
    ========================================================= */
 
@@ -990,7 +990,7 @@ function startRTMPServer() {
     nms.run();
 
     console.log("------------------------------------");
-    console.log("MultiStream RTMP Server Started");
+    console.log("MultiStreams RTMP Server Started");
     console.log(
       `RTMP Ingest: rtmp://${RTMP_PUBLIC_HOST}:${RTMP_PORT}/live`
     );

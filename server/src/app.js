@@ -1,6 +1,6 @@
 
 /* =========================================================
-   MULTISTREAM EXPRESS APPLICATION
+   MULTISTREAMS EXPRESS APPLICATION
    ========================================================= */
 
 const express = require("express");
@@ -24,6 +24,9 @@ const notificationRoutes = require("./routes/notificationRoutes");
 const systemRoutes = require("./routes/systemRoutes");
 const facebookOAuthRoutes = require("./routes/facebookOAuthRoutes");
 const facebookLiveRoutes = require("./routes/facebookLiveRoutes");
+const tiktokLiveMonitorRoutes = require("./routes/tiktokLiveMonitorRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
+const paymentWebhookRoutes = require("./routes/paymentWebhookRoutes");
 
 /* =========================================================
    ENVIRONMENT
@@ -45,13 +48,16 @@ const frontendUrl = (
   "https://multistreams.id"
 ).replace(/\/$/, "");
 
+const duitkuPublicOrigin = (process.env.DUITKU_PUBLIC_URL || "").replace(/\/+$/, "");
+
 const allowedOrigins = [
   frontendUrl,
+  duitkuPublicOrigin,
   "https://multistreams.id",
   "https://www.multistreams.id",
   "http://localhost:5173",
   "http://127.0.0.1:5173",
-];
+].filter(Boolean);
 
 /* =========================================================
    TRUST PROXY
@@ -129,7 +135,7 @@ app.use(
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "MultiStream Backend API is running",
+    message: "MultiStreams Backend API is running",
     version: "1.0.0",
   });
 });
@@ -142,13 +148,26 @@ app.get("/", (req, res) => {
 app.get("/api/status", (req, res) => {
   res.json({
     success: true,
-    application: "MultiStream",
+    application: "MultiStreams",
     status: "online",
     backend: "Node.js + Express",
     startedAt: global.multistreamServerStartedAt,
     timestamp: new Date().toISOString(),
   });
 });
+
+/* =========================================================
+   PAYMENT WEBHOOK ROUTES
+   Public provider callback; signature is verified in controller.
+   ========================================================= */
+
+app.use("/api/webhooks", paymentWebhookRoutes);
+
+/* =========================================================
+   PAYMENT ROUTES
+   ========================================================= */
+
+app.use("/api/payments", paymentRoutes);
 
 /* =========================================================
    AUTH ROUTES
@@ -236,6 +255,12 @@ app.use(
   "/api/facebook/live",
   facebookLiveRoutes
 );
+
+/* =========================================================
+   TIKTOK LIVE MONITOR ROUTES
+   ========================================================= */
+
+app.use("/api/tiktok/monitor", tiktokLiveMonitorRoutes);
 
 /* =========================================================
    EXPORT APPLICATION

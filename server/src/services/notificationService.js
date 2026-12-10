@@ -1,6 +1,6 @@
 
 /* =========================================================
-   MULTISTREAM NOTIFICATION SERVICE
+   MULTISTREAMS NOTIFICATION SERVICE
    ========================================================= */
 
 const fs = require("fs");

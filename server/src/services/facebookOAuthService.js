@@ -173,12 +173,23 @@ const graphRequest = async (
     url.toString(),
     {
       method: options.method || "GET",
-      headers: {
-        "Content-Type":
-          "application/json",
-      },
+      headers: options.body
+        ? {
+            "Content-Type": "application/x-www-form-urlencoded",
+          }
+        : {},
       body: options.body
-        ? JSON.stringify(options.body)
+        ? (() => {
+            const formParams = new URLSearchParams();
+
+            Object.entries(options.body).forEach(([key, value]) => {
+              if (value !== undefined && value !== null) {
+                formParams.set(key, String(value));
+              }
+            });
+
+            return formParams.toString();
+          })()
         : undefined,
     }
   );
@@ -343,7 +354,7 @@ const createLiveVideo = async ({
   targetType = "page",
   pageId = null,
   accessToken,
-  title = "MultiStream Live",
+  title = "MultiStreams Live",
   description = "",
   status = "LIVE_NOW",
 }) => {
@@ -372,7 +383,7 @@ const createLiveVideo = async ({
 
   const body = {
     status: normalizedStatus,
-    title: String(title || "MultiStream Live").trim(),
+    title: String(title || "MultiStreams Live").trim(),
   };
 
   if (typeof description === "string" && description.trim()) {

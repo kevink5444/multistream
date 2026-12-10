@@ -22,7 +22,7 @@ const dataPath = path.join(dataDirectory, "sources.json");
    ========================================================= */
 
 /**
- * Generate unique MultiStream incoming RTMP Stream Key.
+ * Generate unique MultiStreams incoming RTMP Stream Key.
  *
  * Format:
  * ms_live_<random_hex>

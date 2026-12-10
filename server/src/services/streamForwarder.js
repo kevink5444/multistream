@@ -1391,6 +1391,63 @@ function stopForwarder(streamId) {
 }
 
 /* =========================================================
+   STOP FORWARDER AND WAIT FOR PROCESS EXIT
+   ========================================================= */
+
+function stopForwarderAndWait(streamId) {
+    const ffmpeg = activeForwarders.get(streamId);
+
+    if (!ffmpeg) {
+        stopForwarder(streamId);
+        return Promise.resolve(true);
+    }
+
+    return new Promise((resolve) => {
+        let settled = false;
+        let forceTimer = null;
+        let finalTimer = null;
+
+        const finish = () => {
+            if (settled) return;
+            settled = true;
+
+            if (forceTimer) clearTimeout(forceTimer);
+            if (finalTimer) clearTimeout(finalTimer);
+
+            resolve(!activeForwarders.has(streamId));
+        };
+
+        // Register listeners before sending SIGTERM to avoid missing
+        // a fast process-exit event.
+        ffmpeg.once("close", finish);
+        ffmpeg.once("error", finish);
+
+        stopForwarder(streamId);
+
+        forceTimer = setTimeout(() => {
+            if (activeForwarders.get(streamId) === ffmpeg) {
+                try {
+                    ffmpeg.kill("SIGKILL");
+                } catch (error) {
+                    console.error(
+                        `[Forwarder] Force-stop failed (${streamId}): ${
+                            sanitizeLog(
+                                error.message,
+                                getForwarderSecrets(streamId)
+                            )
+                        }`
+                    );
+                }
+            }
+
+            // Do not block a request forever if the child process
+            // fails to emit its close event.
+            finalTimer = setTimeout(finish, 2000);
+        }, STOP_TIMEOUT_MS + 1000);
+    });
+}
+
+/* =========================================================
    STOP FORWARDERS BY SOURCE
 ========================================================= */
 
@@ -1493,6 +1550,60 @@ function stopForwardersByDestination(destinationId) {
 }
 
 /* =========================================================
+   STOP DESTINATION FORWARDERS AND WAIT FOR EXIT
+   ========================================================= */
+
+async function stopForwardersByDestinationAndWait(destinationId) {
+    const suffix = `_destination_${destinationId}`;
+
+    const allForwarderIds = new Set([
+        ...activeForwarders.keys(),
+        ...forwarderConfigs.keys(),
+        ...retryTimers.keys(),
+        ...stopTimers.keys(),
+        ...forwarderStatuses.keys(),
+    ]);
+
+    const forwarderIds = Array.from(allForwarderIds).filter((id) => {
+        if (!id.endsWith(suffix)) return false;
+
+        const status = forwarderStatuses.get(id)?.status;
+
+        return (
+            activeForwarders.has(id) ||
+            forwarderConfigs.has(id) ||
+            retryTimers.has(id) ||
+            stopTimers.has(id) ||
+            [
+                "connecting",
+                "connected",
+                "reconnecting",
+                "stopping",
+                "failed",
+            ].includes(status)
+        );
+    });
+
+    const results = await Promise.all(
+        forwarderIds.map((forwarderId) =>
+            stopForwarderAndWait(forwarderId)
+        )
+    );
+
+    const stoppedCount = results.filter(Boolean).length;
+
+    console.log(
+        `[Forwarder] Confirmed ${stoppedCount}/${forwarderIds.length} forwarder(s) stopped for destination ${destinationId}`
+    );
+
+    return {
+        requested: forwarderIds.length,
+        stopped: stoppedCount,
+        complete: stoppedCount === forwarderIds.length,
+    };
+}
+
+/* =========================================================
    GETTERS
 ========================================================= */
 
@@ -1518,6 +1629,7 @@ module.exports = {
     stopForwarder,
     stopForwardersByStream,
     stopForwardersByDestination,
+    stopForwardersByDestinationAndWait,
     getActiveForwarders,
     getForwarderStatus,
     getForwarderStatuses,

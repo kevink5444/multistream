@@ -1,6 +1,6 @@
 
 /* =========================================================
-   MULTISTREAM API SERVICE
+   MULTISTREAMS API SERVICE
    ========================================================= */
 
 // Development may use the local backend. Production always uses the
@@ -334,6 +334,47 @@ export const api = {
       method: "POST",
       body: JSON.stringify(configuration),
     });
+  },
+
+  /* =========================================================
+     TIKTOK LIVE MONITOR API
+     ========================================================= */
+
+  async getTikTokMonitorStatus() {
+    return apiRequest("/api/tiktok/monitor/status");
+  },
+
+  async connectTikTokMonitor(username) {
+    return apiRequest("/api/tiktok/monitor/connect", {
+      method: "POST",
+      body: JSON.stringify({ username }),
+    });
+  },
+
+  async disconnectTikTokMonitor() {
+    return apiRequest("/api/tiktok/monitor/disconnect", {
+      method: "DELETE",
+    });
+  },
+
+  /* =========================================================
+     DUITKU BILLING & ADMIN PAYMENT API
+     ========================================================= */
+
+  async getMyBilling() {
+    return apiRequest("/api/payments/me");
+  },
+
+  async createPaymentCheckout() {
+    return apiRequest("/api/payments/checkout", { method: "POST", body: JSON.stringify({}) });
+  },
+
+  async getAdminPaymentTransactions() {
+    return apiRequest("/api/payments/admin/transactions");
+  },
+
+  async getAdminPaymentGatewayStatus() {
+    return apiRequest("/api/payments/admin/gateway-status");
   },
 
   /* =========================================================

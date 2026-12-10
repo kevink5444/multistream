@@ -1,5 +1,5 @@
 /* =========================================================
-   MULTISTREAM SYSTEM EVENT SERVICE
+   MULTISTREAMS SYSTEM EVENT SERVICE
    ========================================================= */
 
 const activityLogService = require("./activityLogService");

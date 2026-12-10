@@ -1,5 +1,604 @@
 [
   {
+    "id": 1796906409353,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStreams backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-10T04:03:06.989Z",
+      "currentStartedAt": "2026-12-10T12:40:08.807Z"
+    },
+    "timestamp": "2026-12-10T12:40:09.266Z",
+    "createdAt": "2026-12-10T12:40:09.266Z"
+  },
+  {
+    "id": 1796875387969,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStreams backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-10T03:09:38.201Z",
+      "currentStartedAt": "2026-12-10T04:03:06.989Z"
+    },
+    "timestamp": "2026-12-10T04:03:07.246Z",
+    "createdAt": "2026-12-10T04:03:07.246Z"
+  },
+  {
+    "id": 1796872178859,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStreams backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-09T13:14:21.886Z",
+      "currentStartedAt": "2026-12-10T03:09:38.201Z"
+    },
+    "timestamp": "2026-12-10T03:09:38.443Z",
+    "createdAt": "2026-12-10T03:09:38.443Z"
+  },
+  {
+    "id": 1796822062370,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-09T02:38:02.390Z",
+      "currentStartedAt": "2026-12-09T13:14:21.886Z"
+    },
+    "timestamp": "2026-12-09T13:14:22.326Z",
+    "createdAt": "2026-12-09T13:14:22.326Z"
+  },
+  {
+    "id": 1796783883001,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:31:23.045Z",
+      "currentStartedAt": "2026-12-09T02:38:02.390Z"
+    },
+    "timestamp": "2026-12-09T02:38:02.635Z",
+    "createdAt": "2026-12-09T02:38:02.635Z"
+  },
+  {
+    "id": 1796743883653,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:31:19.117Z",
+      "currentStartedAt": "2026-12-08T15:31:23.045Z"
+    },
+    "timestamp": "2026-12-08T15:31:23.293Z",
+    "createdAt": "2026-12-08T15:31:23.293Z"
+  },
+  {
+    "id": 1796743880179,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:30:34.991Z",
+      "currentStartedAt": "2026-12-08T15:31:19.117Z"
+    },
+    "timestamp": "2026-12-08T15:31:19.368Z",
+    "createdAt": "2026-12-08T15:31:19.368Z"
+  },
+  {
+    "id": 1796743835765,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:30:23.783Z",
+      "currentStartedAt": "2026-12-08T15:30:34.991Z"
+    },
+    "timestamp": "2026-12-08T15:30:35.246Z",
+    "createdAt": "2026-12-08T15:30:35.246Z"
+  },
+  {
+    "id": 1796743824095,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:30:15.940Z",
+      "currentStartedAt": "2026-12-08T15:30:23.783Z"
+    },
+    "timestamp": "2026-12-08T15:30:24.031Z",
+    "createdAt": "2026-12-08T15:30:24.031Z"
+  },
+  {
+    "id": 1796743816607,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:30:03.646Z",
+      "currentStartedAt": "2026-12-08T15:30:15.940Z"
+    },
+    "timestamp": "2026-12-08T15:30:16.202Z",
+    "createdAt": "2026-12-08T15:30:16.202Z"
+  },
+  {
+    "id": 1796743804149,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:29:48.193Z",
+      "currentStartedAt": "2026-12-08T15:30:03.646Z"
+    },
+    "timestamp": "2026-12-08T15:30:03.898Z",
+    "createdAt": "2026-12-08T15:30:03.898Z"
+  },
+  {
+    "id": 1796743788473,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:29:42.252Z",
+      "currentStartedAt": "2026-12-08T15:29:48.193Z"
+    },
+    "timestamp": "2026-12-08T15:29:48.433Z",
+    "createdAt": "2026-12-08T15:29:48.433Z"
+  },
+  {
+    "id": 1796743783224,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:29:26.272Z",
+      "currentStartedAt": "2026-12-08T15:29:42.252Z"
+    },
+    "timestamp": "2026-12-08T15:29:42.517Z",
+    "createdAt": "2026-12-08T15:29:42.517Z"
+  },
+  {
+    "id": 1796743767117,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:29:19.560Z",
+      "currentStartedAt": "2026-12-08T15:29:26.272Z"
+    },
+    "timestamp": "2026-12-08T15:29:26.527Z",
+    "createdAt": "2026-12-08T15:29:26.527Z"
+  },
+  {
+    "id": 1796743760063,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T15:28:32.739Z",
+      "currentStartedAt": "2026-12-08T15:29:19.560Z"
+    },
+    "timestamp": "2026-12-08T15:29:19.804Z",
+    "createdAt": "2026-12-08T15:29:19.804Z"
+  },
+  {
+    "id": 1796743713833,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T14:46:21.219Z",
+      "currentStartedAt": "2026-12-08T15:28:32.739Z"
+    },
+    "timestamp": "2026-12-08T15:28:32.983Z",
+    "createdAt": "2026-12-08T15:28:32.983Z"
+  },
+  {
+    "id": 1796741279421,
+    "userId": null,
+    "type": "info",
+    "category": "destination",
+    "title": "Destination updated",
+    "description": "test2 (facebook) was successfully updated.",
+    "destination": "test2",
+    "metadata": {
+      "destinationId": 87,
+      "platform": "facebook",
+      "status": "disabled"
+    },
+    "timestamp": "2026-12-08T14:47:58.629Z",
+    "createdAt": "2026-12-08T14:47:58.629Z"
+  },
+  {
+    "id": 1796741220785,
+    "userId": null,
+    "type": "success",
+    "category": "destination",
+    "title": "Facebook Live created",
+    "description": "test23 (Nathaniel Kevin) was created automatically via Facebook Graph API.",
+    "destination": "test23",
+    "metadata": {
+      "destinationId": 92,
+      "platform": "facebook",
+      "targetType": "profile",
+      "targetName": "Nathaniel Kevin",
+      "liveVideoId": "2453695768709346",
+      "disabledPreviousFacebookDestinations": 1,
+      "synchronizedActiveSources": 0
+    },
+    "timestamp": "2026-12-08T14:47:00.578Z",
+    "createdAt": "2026-12-08T14:47:00.578Z"
+  },
+  {
+    "id": 1796741181613,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T14:31:36.419Z",
+      "currentStartedAt": "2026-12-08T14:46:21.219Z"
+    },
+    "timestamp": "2026-12-08T14:46:21.470Z",
+    "createdAt": "2026-12-08T14:46:21.470Z"
+  },
+  {
+    "id": 1796740321065,
+    "userId": "admin_1795333246880",
+    "type": "success",
+    "category": "system",
+    "title": "Backend connection restored",
+    "description": "Frontend successfully reconnected to MultiStream backend.",
+    "destination": "System",
+    "metadata": {
+      "timestamp": "2026-12-08T14:32:00.127Z"
+    },
+    "timestamp": "2026-12-08T14:32:00.154Z",
+    "createdAt": "2026-12-08T14:32:00.154Z"
+  },
+  {
+    "id": 1796740296965,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T14:18:17.560Z",
+      "currentStartedAt": "2026-12-08T14:31:36.419Z"
+    },
+    "timestamp": "2026-12-08T14:31:36.700Z",
+    "createdAt": "2026-12-08T14:31:36.700Z"
+  },
+  {
+    "id": 1796739776041,
+    "userId": null,
+    "type": "success",
+    "category": "destination",
+    "title": "Facebook Live created",
+    "description": "tese2 (Nathaniel Kevin) was created automatically via Facebook Graph API.",
+    "destination": "tese2",
+    "metadata": {
+      "destinationId": 91,
+      "platform": "facebook",
+      "targetType": "profile",
+      "targetName": "Nathaniel Kevin",
+      "liveVideoId": "2453670882045168",
+      "disabledPreviousFacebookDestinations": 1,
+      "synchronizedActiveSources": 0
+    },
+    "timestamp": "2026-12-08T14:22:55.552Z",
+    "createdAt": "2026-12-08T14:22:55.552Z"
+  },
+  {
+    "id": 1796739512043,
+    "userId": null,
+    "type": "success",
+    "category": "destination",
+    "title": "Facebook Live created",
+    "description": "test123 (Nathaniel Kevin) was created automatically via Facebook Graph API.",
+    "destination": "test123",
+    "metadata": {
+      "destinationId": 90,
+      "platform": "facebook",
+      "targetType": "profile",
+      "targetName": "Nathaniel Kevin",
+      "liveVideoId": "2453666478712275",
+      "disabledPreviousFacebookDestinations": 1,
+      "synchronizedActiveSources": 0
+    },
+    "timestamp": "2026-12-08T14:18:31.218Z",
+    "createdAt": "2026-12-08T14:18:31.218Z"
+  },
+  {
+    "id": 1796739498753,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T14:05:36.780Z",
+      "currentStartedAt": "2026-12-08T14:18:17.560Z"
+    },
+    "timestamp": "2026-12-08T14:18:17.819Z",
+    "createdAt": "2026-12-08T14:18:17.819Z"
+  },
+  {
+    "id": 1796738737645,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T13:51:38.528Z",
+      "currentStartedAt": "2026-12-08T14:05:36.780Z"
+    },
+    "timestamp": "2026-12-08T14:05:37.056Z",
+    "createdAt": "2026-12-08T14:05:37.056Z"
+  },
+  {
+    "id": 1796738222514,
+    "userId": null,
+    "type": "success",
+    "category": "destination",
+    "title": "Facebook Live created",
+    "description": "test123 (Nathaniel Kevin) was created automatically via Facebook Graph API.",
+    "destination": "test123",
+    "metadata": {
+      "destinationId": 89,
+      "platform": "facebook",
+      "targetType": "profile",
+      "targetName": "Nathaniel Kevin",
+      "liveVideoId": "2453645105381079",
+      "disabledPreviousFacebookDestinations": 1,
+      "synchronizedActiveSources": 0
+    },
+    "timestamp": "2026-12-08T13:57:01.980Z",
+    "createdAt": "2026-12-08T13:57:01.980Z"
+  },
+  {
+    "id": 1796738153382,
+    "userId": null,
+    "type": "success",
+    "category": "destination",
+    "title": "Facebook Live created",
+    "description": "test12 (Nathaniel Kevin) was created automatically via Facebook Graph API.",
+    "destination": "test12",
+    "metadata": {
+      "destinationId": 88,
+      "platform": "facebook",
+      "targetType": "profile",
+      "targetName": "Nathaniel Kevin",
+      "liveVideoId": "2453643782047878",
+      "disabledPreviousFacebookDestinations": 1,
+      "synchronizedActiveSources": 0
+    },
+    "timestamp": "2026-12-08T13:55:53.342Z",
+    "createdAt": "2026-12-08T13:55:53.342Z"
+  },
+  {
+    "id": 1796737920440,
+    "userId": "admin_1795333246880",
+    "type": "success",
+    "category": "system",
+    "title": "Backend connection restored",
+    "description": "Frontend successfully reconnected to MultiStream backend.",
+    "destination": "System",
+    "metadata": {
+      "timestamp": "2026-12-08T13:51:59.880Z"
+    },
+    "timestamp": "2026-12-08T13:51:59.936Z",
+    "createdAt": "2026-12-08T13:51:59.936Z"
+  },
+  {
+    "id": 1796737899711,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T13:51:29.374Z",
+      "currentStartedAt": "2026-12-08T13:51:38.528Z"
+    },
+    "timestamp": "2026-12-08T13:51:38.794Z",
+    "createdAt": "2026-12-08T13:51:38.794Z"
+  },
+  {
+    "id": 1796737890365,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T13:51:12.306Z",
+      "currentStartedAt": "2026-12-08T13:51:29.374Z"
+    },
+    "timestamp": "2026-12-08T13:51:29.624Z",
+    "createdAt": "2026-12-08T13:51:29.624Z"
+  },
+  {
+    "id": 1796737872679,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T13:51:01.240Z",
+      "currentStartedAt": "2026-12-08T13:51:12.306Z"
+    },
+    "timestamp": "2026-12-08T13:51:12.552Z",
+    "createdAt": "2026-12-08T13:51:12.552Z"
+  },
+  {
+    "id": 1796737862474,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T13:50:57.003Z",
+      "currentStartedAt": "2026-12-08T13:51:01.240Z"
+    },
+    "timestamp": "2026-12-08T13:51:01.500Z",
+    "createdAt": "2026-12-08T13:51:01.500Z"
+  },
+  {
+    "id": 1796737857529,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T12:57:32.225Z",
+      "currentStartedAt": "2026-12-08T13:50:57.003Z"
+    },
+    "timestamp": "2026-12-08T13:50:57.257Z",
+    "createdAt": "2026-12-08T13:50:57.257Z"
+  },
+  {
+    "id": 1796736057014,
+    "userId": null,
+    "type": "success",
+    "category": "destination",
+    "title": "Destination created",
+    "description": "test2 (facebook) was successfully added.",
+    "destination": "test2",
+    "metadata": {
+      "destinationId": 87,
+      "platform": "facebook",
+      "status": "connected"
+    },
+    "timestamp": "2026-12-08T13:20:56.323Z",
+    "createdAt": "2026-12-08T13:20:56.323Z"
+  },
+  {
+    "id": 1796736011133,
+    "userId": null,
+    "type": "success",
+    "category": "destination",
+    "title": "Facebook Live created",
+    "description": "test1 (Nathaniel Kevin) was created automatically via Facebook Graph API.",
+    "destination": "test1",
+    "metadata": {
+      "destinationId": 86,
+      "platform": "facebook",
+      "targetType": "profile",
+      "targetName": "Nathaniel Kevin",
+      "liveVideoId": "2453607258718197",
+      "disabledPreviousFacebookDestinations": 0
+    },
+    "timestamp": "2026-12-08T13:20:10.733Z",
+    "createdAt": "2026-12-08T13:20:10.733Z"
+  },
+  {
+    "id": 1796734653394,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T08:30:21.628Z",
+      "currentStartedAt": "2026-12-08T12:57:32.225Z"
+    },
+    "timestamp": "2026-12-08T12:57:32.707Z",
+    "createdAt": "2026-12-08T12:57:32.707Z"
+  },
+  {
+    "id": 1796718622191,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T08:13:19.594Z",
+      "currentStartedAt": "2026-12-08T08:30:21.628Z"
+    },
+    "timestamp": "2026-12-08T08:30:21.866Z",
+    "createdAt": "2026-12-08T08:30:21.866Z"
+  },
+  {
+    "id": 1796717600130,
+    "userId": null,
+    "type": "warning",
+    "category": "system",
+    "title": "Backend restarted",
+    "description": "MultiStream backend has restarted.",
+    "destination": "System",
+    "metadata": {
+      "previousStartedAt": "2026-12-08T07:29:32.298Z",
+      "currentStartedAt": "2026-12-08T08:13:19.594Z"
+    },
+    "timestamp": "2026-12-08T08:13:20.048Z",
+    "createdAt": "2026-12-08T08:13:20.048Z"
+  },
+  {
     "id": 1796714972591,
     "userId": null,
     "type": "warning",
