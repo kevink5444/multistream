@@ -26,7 +26,7 @@ const facebookOAuthRoutes = require("./routes/facebookOAuthRoutes");
 const facebookLiveRoutes = require("./routes/facebookLiveRoutes");
 const tiktokLiveMonitorRoutes = require("./routes/tiktokLiveMonitorRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
-const paymentWebhookRoutes = require("./routes/paymentWebhookRoutes");
+const paymentWebhookRoutes = require("./routes/paymentWebHookRoutes");
 
 /* =========================================================
    ENVIRONMENT
