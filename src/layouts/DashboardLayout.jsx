@@ -40,7 +40,7 @@ const pageConfig = {
   "channel-limit-request": { titleKey: "channelLimitRequest", descriptionKey: "requestCapacity" },
   billing: { titleKey: "billing", descriptionKey: "billing" },
   "admin-payments": { titleKey: "paymentTransactions", descriptionKey: "paymentTransactions" },
-  "admin-payment-gateway": { titleKey: "paymentGateway", descriptionKey: "paymentGateway" },
+  "admin-payment-gateway": { titleKey: "paymentGateway", descriptionKey: "paymentGatewayDescription" },
   "admin-channel-limit-requests": { titleKey: "channelLimitRequests", descriptionKey: "reviewRequests" },
 };
 

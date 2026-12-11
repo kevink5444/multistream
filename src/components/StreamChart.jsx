@@ -71,8 +71,8 @@ function generateNextMetric(previousValue, variation, minimum, maximum) {
   return Math.max(minimum, Math.min(maximum, nextValue));
 }
 
-function formatCurrentTime() {
-  return new Date().toLocaleTimeString("en-US", {
+function formatCurrentTime(language = "en") {
+  return new Date().toLocaleTimeString(language === "id" ? "id-ID" : "en-US", {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
@@ -199,7 +199,7 @@ function StreamChart() {
         );
 
         const nextMetrics = {
-          time: formatCurrentTime(),
+          time: formatCurrentTime(language),
           cpu: Number(nextCpuUsage.toFixed(1)),
           bandwidth: Number(nextBandwidth.toFixed(1)),
           bitrate: Number(nextBitrate.toFixed(1)),

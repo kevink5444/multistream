@@ -5,6 +5,8 @@
 
 const sourceService = require("../services/sourceService");
 
+const SUPPORTED_SOURCE_TYPES = new Set(["camera", "rtmp"]);
+
 /* =========================================================
    GET ALL SOURCES
    GET /api/sources
@@ -108,6 +110,14 @@ const createSource = (req, res) => {
       return res.status(400).json({
         success: false,
         message: "Source type is required",
+      });
+    }
+
+    if (!SUPPORTED_SOURCE_TYPES.has(type.trim().toLowerCase())) {
+      return res.status(400).json({
+        success: false,
+        code: "UNSUPPORTED_SOURCE_TYPE",
+        message: "Unsupported source type. Only Camera and RTMP Input are supported.",
       });
     }
 
@@ -224,6 +234,17 @@ const updateSource = (req, res) => {
     }
 
     if (
+      type !== undefined &&
+      !SUPPORTED_SOURCE_TYPES.has(type.trim().toLowerCase())
+    ) {
+      return res.status(400).json({
+        success: false,
+        code: "UNSUPPORTED_SOURCE_TYPE",
+        message: "Unsupported source type. Only Camera and RTMP Input are supported.",
+      });
+    }
+
+    if (
       settings !== undefined &&
       (
         typeof settings !== "object" ||
@@ -280,6 +301,14 @@ const updateSource = (req, res) => {
       "[Source Controller] Update error:",
       error.message
     );
+
+    if (error.code === "UNSUPPORTED_SOURCE_TYPE") {
+      return res.status(error.statusCode || 409).json({
+        success: false,
+        code: error.code,
+        message: error.message,
+      });
+    }
 
     res.status(500).json({
       success: false,

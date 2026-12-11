@@ -258,7 +258,71 @@ function ToggleSetting({
 
 export default function Settings() {
   const { language } = useLanguage();
-  const tr = (value) => language === "id" ? ({'Stream Sources': 'Sumber Streaming', 'Manage video and audio inputs for your streaming setup.': 'Kelola input video dan audio untuk pengaturan streaming Anda.', 'Checking Limit...': 'Memeriksa Batas...', 'Channel Limit Reached': 'Batas Kanal Tercapai', 'Add Source': 'Tambah Sumber', 'Source Management': 'Pengelolaan Sumber', 'Configure camera, video, audio, and RTMP inputs.': 'Atur input kamera, video, audio, dan RTMP.', 'Browser Input Manager': 'Pengelola Input Browser', 'Channel Capacity': 'Kapasitas Kanal', 'Monitor your available source capacity.': 'Pantau kapasitas sumber yang tersedia.', 'Loading limit...': 'Memuat batas...', 'Limit information unavailable': 'Informasi batas tidak tersedia', 'Unlimited Capacity': 'Kapasitas Tanpa Batas', 'Capacity Reached': 'Kapasitas Tercapai', 'Capacity Available': 'Kapasitas Tersedia', 'Retry': 'Coba Lagi', 'Base Limit': 'Batas Dasar', 'Default account capacity': 'Kapasitas akun bawaan', 'Additional Channels': 'Kanal Tambahan', 'Active channel grants': 'Penambahan kanal aktif', 'Effective Limit': 'Batas Efektif', 'Total available capacity': 'Total kapasitas tersedia', 'Sources Used': 'Sumber Digunakan', 'Loading sources...': 'Memuat sumber...', 'Activity Logs': 'Log Aktivitas', 'Monitor application activities, events, and errors.': 'Pantau aktivitas aplikasi, kejadian, dan kesalahan.', 'Refresh': 'Muat Ulang', 'Export': 'Ekspor', 'Clearing...': 'Menghapus...', 'Clear Logs': 'Hapus Log', 'Search activity logs...': 'Cari log aktivitas...', 'All Categories': 'Semua Kategori', 'No activity logs found': 'Tidak ada log aktivitas', 'No logs available': 'Belum ada log', 'Settings': 'Pengaturan', 'Streaming': 'Streaming', 'Source': 'Sumber', 'Destination': 'Tujuan Streaming', 'System': 'Sistem', 'Success': 'Berhasil', 'Warning': 'Peringatan', 'Error': 'Kesalahan', 'Info': 'Informasi', 'All': 'Semua', 'Loading activity logs...': 'Memuat log aktivitas...', 'Help Center': 'Pusat Bantuan', 'Learn how to use MultiStreams and troubleshoot common problems.': 'Pelajari cara menggunakan MultiStreams dan mengatasi masalah umum.', 'How can we help you?': 'Apa yang dapat kami bantu?', 'Search guides, tutorials, and frequently asked questions.': 'Cari panduan, tutorial, dan pertanyaan yang sering diajukan.', 'Search for help...': 'Cari bantuan...', 'Quick Help': 'Bantuan Cepat', 'Getting Started': 'Memulai', 'Sources': 'Sumber', 'Destinations': 'Tujuan Streaming', 'Live Sessions': 'Sesi Live', 'Search Results': 'Hasil Pencarian', 'Documentation': 'Dokumentasi', 'Browse our guides and tutorials': 'Jelajahi panduan dan tutorial kami', 'No articles found': 'Artikel tidak ditemukan', 'Try searching with different keywords.': 'Coba gunakan kata kunci lain.', 'Frequently Asked Questions': 'Pertanyaan yang Sering Diajukan', 'Answers to common questions.': 'Jawaban untuk pertanyaan umum.', 'Troubleshooting': 'Pemecahan Masalah', 'Need More Help?': 'Butuh Bantuan Lebih Lanjut?', 'More support options will be available in future releases.': 'Pilihan dukungan lainnya akan tersedia pada rilis mendatang.', 'MultiStreams Documentation': 'Dokumentasi MultiStreams', 'Close': 'Tutup', 'General': 'Umum', 'Video': 'Video', 'Audio': 'Audio', 'Performance': 'Performa', 'Save Changes': 'Simpan Perubahan', 'Saving...': 'Menyimpan...', 'Saved successfully': 'Berhasil disimpan', 'Loading settings...': 'Memuat pengaturan...', 'Reset to Default': 'Kembalikan ke Bawaan', 'Application Settings': 'Pengaturan Aplikasi', 'Video Settings': 'Pengaturan Video', 'Audio Settings': 'Pengaturan Audio', 'Performance Settings': 'Pengaturan Performa', 'Resolution': 'Resolusi', 'Frame Rate': 'Frame Rate', 'Video Encoder': 'Encoder Video', 'Bitrate': 'Bitrate', 'Keyframe Interval': 'Interval Keyframe', 'Preset': 'Preset', 'Audio Encoder': 'Encoder Audio', 'Audio Bitrate': 'Bitrate Audio', 'Sample Rate': 'Sample Rate', 'Channels': 'Kanal', 'Enable Notifications': 'Aktifkan Notifikasi', 'Theme': 'Tema', 'Startup': 'Saat Startup', 'Minimize to Tray': 'Minimalkan ke Tray'}[value] || value) : value;
+  const tr = (value) => {
+    if (language !== "id") return value;
+    const translations = {
+      "Settings": "Pengaturan",
+      "Configure application preferences and streaming options.": "Atur preferensi aplikasi dan opsi streaming.",
+      "Reset": "Atur Ulang",
+      "Save Changes": "Simpan Perubahan",
+      "Saving...": "Menyimpan...",
+      "Saved": "Tersimpan",
+      "Settings Error": "Kesalahan Pengaturan",
+      "Success": "Berhasil",
+      "General": "Umum",
+      "Performance": "Performa",
+      "Loading settings from backend...": "Memuat pengaturan dari server...",
+      "Application": "Aplikasi",
+      "Customize general application behavior.": "Sesuaikan perilaku umum aplikasi.",
+      "Application Name": "Nama Aplikasi",
+      "Appearance": "Tampilan",
+      "Dark": "Gelap",
+      "Light": "Terang",
+      "System Default": "Bawaan Sistem",
+      "Startup & Behavior": "Startup & Perilaku",
+      "Configure how MultiStreams behaves.": "Atur cara kerja MultiStreams.",
+      "Launch at Startup": "Jalankan saat Komputer Dinyalakan",
+      "Automatically start MultiStreams when your computer starts.": "Jalankan MultiStreams secara otomatis saat komputer dinyalakan.",
+      "Minimize to Tray": "Minimalkan ke Tray",
+      "Keep the application running in the system tray when minimized.": "Biarkan aplikasi tetap berjalan di area notifikasi saat diminimalkan.",
+      "Notifications": "Notifikasi",
+      "Show notifications when streaming events occur.": "Tampilkan notifikasi saat terjadi aktivitas streaming.",
+      "Performance Optimization": "Optimalisasi Performa",
+      "Adjust performance options for streaming.": "Sesuaikan opsi performa untuk streaming.",
+      "Hardware Acceleration": "Akselerasi Perangkat Keras",
+      "Use supported hardware encoding capabilities.": "Gunakan kemampuan encoding perangkat keras yang didukung.",
+      "Low Latency Mode": "Mode Latensi Rendah",
+      "Prioritize lower streaming latency.": "Prioritaskan latensi streaming yang lebih rendah.",
+      "Automatic Reconnection": "Koneksi Ulang Otomatis",
+      "Automatically reconnect when a destination connection is interrupted.": "Hubungkan kembali secara otomatis ketika koneksi tujuan streaming terputus.",
+      "Reconnection": "Koneksi Ulang",
+      "Configure reconnection behavior.": "Atur perilaku koneksi ulang.",
+      "Maximum Reconnection Attempts": "Maksimum Percobaan Koneksi Ulang",
+      "Maximum number of reconnection attempts.": "Jumlah maksimum percobaan koneksi ulang.",
+      "Backend Storage": "Penyimpanan Backend",
+      "Settings are retrieved from and saved to the MultiStreams backend.": "Pengaturan diambil dari dan disimpan ke backend MultiStreams.",
+      "Changes will remain stored after refreshing the application.": "Perubahan akan tetap tersimpan setelah aplikasi dimuat ulang.",
+      "Reset all settings to their default values?": "Kembalikan semua pengaturan ke nilai bawaan?",
+      "Settings saved successfully.": "Pengaturan berhasil disimpan.",
+      "Settings reset successfully.": "Pengaturan berhasil dikembalikan ke nilai bawaan.",
+      "Failed to load settings from backend.": "Gagal memuat pengaturan dari backend.",
+      "Failed to save settings.": "Gagal menyimpan pengaturan.",
+      "Failed to reset settings.": "Gagal mengembalikan pengaturan.",
+      "Invalid response from MultiStreams backend.": "Respons dari backend MultiStreams tidak valid.",
+      "Settings request failed.": "Permintaan pengaturan gagal.",
+    };
+    return translations[value] || value;
+  };
+  const localizeError = (message) => {
+    if (language !== "id" || typeof message !== "string") return message;
+    const known = {
+      "Network Error": "Terjadi kesalahan jaringan.",
+      "Failed to fetch": "Tidak dapat terhubung ke server.",
+      "Unauthorized": "Sesi Anda telah berakhir. Silakan masuk kembali.",
+      "Forbidden": "Anda tidak memiliki izin untuk melakukan tindakan ini.",
+    };
+    return known[message] || tr(message);
+  };
 
   const [settings, setSettings] = useState(defaultSettings);
 
@@ -332,48 +396,34 @@ export default function Settings() {
       setError("");
       setMessage("");
 
-      const result = await requestSettings(
-        SETTINGS_API_URL,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(settings),
-        }
+      const result = await requestSettings(SETTINGS_API_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(settings),
+      });
+
+      const nextSettings = { ...defaultSettings, ...result.data };
+      setSettings(nextSettings);
+
+      window.dispatchEvent(
+        new CustomEvent("multistream-theme-change", {
+          detail: nextSettings.theme,
+        })
       );
 
-    setSettings({
-  ...defaultSettings,
-  ...result.data,
-});
-
-// Apply theme globally
-window.dispatchEvent(
-  new CustomEvent("multistream-theme-change", {
-    detail: result.data.theme,
-  })
-);
-
-setSaved(true);
-setMessage("Settings saved successfully.");
-
-      setError(
-        err.message ||
-          "Failed to save settings."
-      );
+      setSaved(true);
+      setMessage("Settings saved successfully.");
+    } catch (err) {
+      console.error("Save Settings Error:", err);
+      setError(err.message || "Failed to save settings.");
     } finally {
       setSaving(false);
     }
   };
 
-  /* =======================================================
-     RESET SETTINGS
-     ======================================================= */
-
   const resetSettings = async () => {
     const confirmed = window.confirm(
-      "Reset all settings to their default values?"
+      tr("Reset all settings to their default values?")
     );
 
     if (!confirmed) return;
@@ -384,23 +434,24 @@ setMessage("Settings saved successfully.");
       setError("");
       setMessage("");
 
-      const result = await requestSettings(
-        `${SETTINGS_API_URL}/reset`,
-        {
-          method: "POST",
-        }
+      const result = await requestSettings(`${SETTINGS_API_URL}/reset`, {
+        method: "POST",
+      });
+
+      const nextSettings = { ...defaultSettings, ...result.data };
+      setSettings(nextSettings);
+
+      window.dispatchEvent(
+        new CustomEvent("multistream-theme-change", {
+          detail: nextSettings.theme,
+        })
       );
 
-     window.dispatchEvent(
-  new CustomEvent("multistream-theme-change", {
-    detail: result.data.theme,
-  })
-);
-
-      setError(
-        err.message ||
-          "Failed to reset settings."
-      );
+      setSaved(true);
+      setMessage("Settings reset successfully.");
+    } catch (err) {
+      console.error("Reset Settings Error:", err);
+      setError(err.message || "Failed to reset settings.");
     } finally {
       setSaving(false);
     }
@@ -413,22 +464,12 @@ setMessage("Settings saved successfully.");
   const tabs = [
     {
       id: "general",
-      label: "General",
+      label: tr("General"),
       icon: SettingsIcon,
     },
     {
-      id: "video",
-      label: "Video",
-      icon: Video,
-    },
-    {
-      id: "audio",
-      label: "Audio",
-      icon: AudioLines,
-    },
-    {
       id: "performance",
-      label: "Performance",
+      label: tr("Performance"),
       icon: Gauge,
     },
   ];
@@ -444,7 +485,7 @@ setMessage("Settings saved successfully.");
           <LoaderCircle className="h-5 w-5 animate-spin text-indigo-400" />
 
           <span className="text-sm">
-            Loading settings from backend...
+            {tr("Loading settings from backend...")}
           </span>
         </div>
       </div>
@@ -465,11 +506,11 @@ setMessage("Settings saved successfully.");
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold text-white">
-            Settings
+            {tr("Settings")}
           </h1>
 
           <p className="mt-1 text-sm text-zinc-500">
-            Configure application preferences and streaming options.
+            {tr("Configure application preferences and streaming options.")}
           </p>
         </div>
 
@@ -489,7 +530,7 @@ setMessage("Settings saved successfully.");
               <RotateCcw className="h-4 w-4" />
             )}
 
-            Reset
+            {tr("Reset")}
           </button>
 
           {/* SAVE */}
@@ -509,10 +550,10 @@ setMessage("Settings saved successfully.");
             )}
 
             {saving
-              ? "Saving..."
+              ? tr("Saving...")
               : saved
-              ? "Saved"
-              : "Save Changes"}
+              ? tr("Saved")
+              : tr("Save Changes")}
           </button>
 
         </div>
@@ -528,11 +569,11 @@ setMessage("Settings saved successfully.");
 
           <div>
             <p className="text-sm font-medium text-red-400">
-              Settings Error
+              {tr("Settings Error")}
             </p>
 
             <p className="mt-1 text-sm text-red-300/80">
-              {error}
+              {localizeError(error)}
             </p>
           </div>
         </div>
@@ -544,7 +585,7 @@ setMessage("Settings saved successfully.");
 
           <div>
             <p className="text-sm font-medium text-green-400">
-              Success
+              {tr("Success")}
             </p>
 
             <p className="mt-1 text-sm text-green-300/80">
@@ -590,14 +631,14 @@ setMessage("Settings saved successfully.");
 
           <SettingsCard>
             <SectionHeader
-              title="Application"
-              description="Customize general application behavior."
+              title={tr("Application")}
+              description={tr("Customize general application behavior.")}
             />
 
             <div className="space-y-5">
 
               <InputField
-                label="Application Name"
+                label={tr("Application Name")}
                 value={settings.applicationName}
                 onChange={(e) =>
                   updateSetting(
@@ -608,7 +649,7 @@ setMessage("Settings saved successfully.");
               />
 
               <SelectField
-                label="Appearance"
+                label={tr("Appearance")}
                 value={settings.theme}
                 onChange={(e) =>
                   updateSetting(
@@ -619,15 +660,15 @@ setMessage("Settings saved successfully.");
                 options={[
                   {
                     value: "dark",
-                    label: "Dark",
+                    label: tr("Dark"),
                   },
                   {
                     value: "light",
-                    label: "Light",
+                    label: tr("Light"),
                   },
                   {
                     value: "system",
-                    label: "System Default",
+                    label: tr("System Default"),
                   },
                 ]}
               />
@@ -637,15 +678,15 @@ setMessage("Settings saved successfully.");
 
           <SettingsCard>
             <SectionHeader
-              title="Startup & Behavior"
-              description="Configure how MultiStreams behaves."
+              title={tr("Startup & Behavior")}
+              description={tr("Configure how MultiStreams behaves.")}
             />
 
             <div className="divide-y divide-white/5">
 
               <ToggleSetting
-                label="Launch at Startup"
-                description="Automatically start MultiStreams when your computer starts."
+                label={tr("Launch at Startup")}
+                description={tr("Automatically start MultiStreams when your computer starts.")}
                 checked={settings.startup}
                 onChange={(value) =>
                   updateSetting("startup", value)
@@ -653,8 +694,8 @@ setMessage("Settings saved successfully.");
               />
 
               <ToggleSetting
-                label="Minimize to Tray"
-                description="Keep the application running in the system tray when minimized."
+                label={tr("Minimize to Tray")}
+                description={tr("Keep the application running in the system tray when minimized.")}
                 checked={settings.minimizeToTray}
                 onChange={(value) =>
                   updateSetting(
@@ -665,8 +706,8 @@ setMessage("Settings saved successfully.");
               />
 
               <ToggleSetting
-                label="Notifications"
-                description="Show notifications when streaming events occur."
+                label={tr("Notifications")}
+                description={tr("Show notifications when streaming events occur.")}
                 checked={settings.notifications}
                 onChange={(value) =>
                   updateSetting(
@@ -674,311 +715,6 @@ setMessage("Settings saved successfully.");
                     value
                   )
                 }
-              />
-
-            </div>
-          </SettingsCard>
-
-        </div>
-      )}
-
-      {/* ================================================== */}
-      {/* VIDEO SETTINGS */}
-      {/* ================================================== */}
-
-      {activeTab === "video" && (
-        <div className="space-y-5">
-
-          <SettingsCard>
-            <SectionHeader
-              title="Video Output"
-              description="Configure video resolution and frame rate."
-            />
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-
-              <SelectField
-                label="Resolution"
-                value={settings.resolution}
-                onChange={(e) =>
-                  updateSetting(
-                    "resolution",
-                    e.target.value
-                  )
-                }
-                options={[
-                  {
-                    value: "3840x2160",
-                    label: "3840 × 2160 (4K)",
-                  },
-                  {
-                    value: "2560x1440",
-                    label: "2560 × 1440 (1440p)",
-                  },
-                  {
-                    value: "1920x1080",
-                    label: "1920 × 1080 (1080p)",
-                  },
-                  {
-                    value: "1280x720",
-                    label: "1280 × 720 (720p)",
-                  },
-                  {
-                    value: "854x480",
-                    label: "854 × 480 (480p)",
-                  },
-                ]}
-              />
-
-              <SelectField
-                label="Frame Rate"
-                value={settings.fps}
-                onChange={(e) =>
-                  updateSetting(
-                    "fps",
-                    e.target.value
-                  )
-                }
-                options={[
-                  {
-                    value: "24",
-                    label: "24 FPS",
-                  },
-                  {
-                    value: "30",
-                    label: "30 FPS",
-                  },
-                  {
-                    value: "50",
-                    label: "50 FPS",
-                  },
-                  {
-                    value: "60",
-                    label: "60 FPS",
-                  },
-                ]}
-              />
-
-              <SelectField
-                label="Video Encoder"
-                value={settings.videoEncoder}
-                onChange={(e) =>
-                  updateSetting(
-                    "videoEncoder",
-                    e.target.value
-                  )
-                }
-                options={[
-                  {
-                    value: "H.264",
-                    label: "H.264",
-                  },
-                  {
-                    value: "H.265",
-                    label: "H.265 / HEVC",
-                  },
-                  {
-                    value: "AV1",
-                    label: "AV1",
-                  },
-                ]}
-              />
-
-              <SelectField
-                label="Encoder Preset"
-                value={settings.preset}
-                onChange={(e) =>
-                  updateSetting(
-                    "preset",
-                    e.target.value
-                  )
-                }
-                options={[
-                  {
-                    value: "ultrafast",
-                    label: "Ultrafast",
-                  },
-                  {
-                    value: "fast",
-                    label: "Fast",
-                  },
-                  {
-                    value: "medium",
-                    label: "Medium",
-                  },
-                  {
-                    value: "slow",
-                    label: "Slow",
-                  },
-                ]}
-              />
-
-            </div>
-          </SettingsCard>
-
-          <SettingsCard>
-            <SectionHeader
-              title="Encoding"
-              description="Configure video encoding parameters."
-            />
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-
-              <InputField
-                label="Bitrate (Kbps)"
-                description="Target video bitrate."
-                type="number"
-                min="100"
-                value={settings.bitrate}
-                onChange={(e) =>
-                  updateSetting(
-                    "bitrate",
-                    e.target.value
-                  )
-                }
-              />
-
-              <InputField
-                label="Keyframe Interval"
-                description="Keyframe interval in seconds."
-                type="number"
-                min="1"
-                value={settings.keyframeInterval}
-                onChange={(e) =>
-                  updateSetting(
-                    "keyframeInterval",
-                    e.target.value
-                  )
-                }
-              />
-
-            </div>
-          </SettingsCard>
-
-        </div>
-      )}
-
-      {/* ================================================== */}
-      {/* AUDIO SETTINGS */}
-      {/* ================================================== */}
-
-      {activeTab === "audio" && (
-        <div className="space-y-5">
-
-          <SettingsCard>
-            <SectionHeader
-              title="Audio Output"
-              description="Configure audio encoding and output."
-            />
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-
-              <SelectField
-                label="Audio Encoder"
-                value={settings.audioEncoder}
-                onChange={(e) =>
-                  updateSetting(
-                    "audioEncoder",
-                    e.target.value
-                  )
-                }
-                options={[
-                  {
-                    value: "AAC",
-                    label: "AAC",
-                  },
-                  {
-                    value: "MP3",
-                    label: "MP3",
-                  },
-                  {
-                    value: "Opus",
-                    label: "Opus",
-                  },
-                ]}
-              />
-
-              <SelectField
-                label="Audio Bitrate"
-                value={settings.audioBitrate}
-                onChange={(e) =>
-                  updateSetting(
-                    "audioBitrate",
-                    e.target.value
-                  )
-                }
-                options={[
-                  {
-                    value: "96",
-                    label: "96 Kbps",
-                  },
-                  {
-                    value: "128",
-                    label: "128 Kbps",
-                  },
-                  {
-                    value: "160",
-                    label: "160 Kbps",
-                  },
-                  {
-                    value: "192",
-                    label: "192 Kbps",
-                  },
-                  {
-                    value: "256",
-                    label: "256 Kbps",
-                  },
-                  {
-                    value: "320",
-                    label: "320 Kbps",
-                  },
-                ]}
-              />
-
-              <SelectField
-                label="Sample Rate"
-                value={settings.sampleRate}
-                onChange={(e) =>
-                  updateSetting(
-                    "sampleRate",
-                    e.target.value
-                  )
-                }
-                options={[
-                  {
-                    value: "44100",
-                    label: "44.1 kHz",
-                  },
-                  {
-                    value: "48000",
-                    label: "48 kHz",
-                  },
-                  {
-                    value: "96000",
-                    label: "96 kHz",
-                  },
-                ]}
-              />
-
-              <SelectField
-                label="Audio Channels"
-                value={settings.channels}
-                onChange={(e) =>
-                  updateSetting(
-                    "channels",
-                    e.target.value
-                  )
-                }
-                options={[
-                  {
-                    value: "Mono",
-                    label: "Mono",
-                  },
-                  {
-                    value: "Stereo",
-                    label: "Stereo",
-                  },
-                ]}
               />
 
             </div>
@@ -996,15 +732,15 @@ setMessage("Settings saved successfully.");
 
           <SettingsCard>
             <SectionHeader
-              title="Performance Optimization"
-              description="Adjust performance options for streaming."
+              title={tr("Performance Optimization")}
+              description={tr("Adjust performance options for streaming.")}
             />
 
             <div className="divide-y divide-white/5">
 
               <ToggleSetting
-                label="Hardware Acceleration"
-                description="Use supported hardware encoding capabilities."
+                label={tr("Hardware Acceleration")}
+                description={tr("Use supported hardware encoding capabilities.")}
                 checked={settings.hardwareAcceleration}
                 onChange={(value) =>
                   updateSetting(
@@ -1015,8 +751,8 @@ setMessage("Settings saved successfully.");
               />
 
               <ToggleSetting
-                label="Low Latency Mode"
-                description="Prioritize lower streaming latency."
+                label={tr("Low Latency Mode")}
+                description={tr("Prioritize lower streaming latency.")}
                 checked={settings.lowLatency}
                 onChange={(value) =>
                   updateSetting(
@@ -1027,8 +763,8 @@ setMessage("Settings saved successfully.");
               />
 
               <ToggleSetting
-                label="Automatic Reconnection"
-                description="Automatically reconnect when a destination connection is interrupted."
+                label={tr("Automatic Reconnection")}
+                description={tr("Automatically reconnect when a destination connection is interrupted.")}
                 checked={settings.autoReconnect}
                 onChange={(value) =>
                   updateSetting(
@@ -1043,13 +779,13 @@ setMessage("Settings saved successfully.");
 
           <SettingsCard>
             <SectionHeader
-              title="Reconnection"
-              description="Configure reconnection behavior."
+              title={tr("Reconnection")}
+              description={tr("Configure reconnection behavior.")}
             />
 
             <InputField
-              label="Maximum Reconnection Attempts"
-              description="Maximum number of reconnection attempts."
+              label={tr("Maximum Reconnection Attempts")}
+              description={tr("Maximum number of reconnection attempts.")}
               type="number"
               min="0"
               value={settings.reconnectAttempts}
@@ -1076,12 +812,12 @@ setMessage("Settings saved successfully.");
 
         <div>
           <p className="text-sm font-medium text-white">
-            Backend Storage
+            {tr("Backend Storage")}
           </p>
 
           <p className="mt-1 text-xs leading-relaxed text-zinc-500">
-            Settings are retrieved from and saved to the MultiStreams backend.
-            Changes will remain stored after refreshing the application.
+            {tr("Settings are retrieved from and saved to the MultiStreams backend.")}
+            {tr("Changes will remain stored after refreshing the application.")}
           </p>
         </div>
 

@@ -24,6 +24,17 @@ const tx = (language, english, indonesian) =>
 // HELPERS
 // ======================================================
 
+function localizeAnalyticsError(message, language) {
+  if (language !== "id" || typeof message !== "string") return message;
+  const knownMessages = {
+    "Failed to retrieve forwarder data": "Gagal mengambil data forwarder",
+    "Unable to connect to the backend": "Tidak dapat terhubung ke backend",
+    "Network Error": "Terjadi kesalahan jaringan",
+    "Request failed": "Permintaan gagal",
+  };
+  return knownMessages[message] || message;
+}
+
 function formatDuration(seconds) {
   if (seconds === null || seconds === undefined || !Number.isFinite(seconds)) {
     return "—";
@@ -178,7 +189,7 @@ function DestinationStatus({ forwarder, now }) {
           </p>
 
           <p className="mt-1 text-xs text-zinc-500">
-            {forwarder.platform || "Unknown platform"}
+            {forwarder.platform || tx(language, "Unknown platform", "Platform tidak diketahui")}
           </p>
         </div>
       </div>
@@ -244,25 +255,25 @@ function StreamOverview({
 
   const hasConnections = connectedForwarders.length > 0;
 
-  let networkStatus = "Offline";
-let networkColor = "text-zinc-400";
+  let networkStatus = tx(language, "Offline", "Tidak terhubung");
+  let networkColor = "text-zinc-400";
 
-if (activeCount === 0) {
-  networkStatus = "Offline";
-  networkColor = "text-zinc-400";
-} else if (connectedForwarders.length >= activeCount) {
-  networkStatus = "All Connected";
-  networkColor = "text-emerald-400";
-} else if (connectedForwarders.length > 0) {
-  networkStatus = "Partial Connection";
-  networkColor = "text-yellow-400";
-} else if (connectingForwarders.length > 0) {
-  networkStatus = "Connecting";
-  networkColor = "text-yellow-400";
-} else if (failedForwarders.length > 0) {
-  networkStatus = "Connection Failed";
-  networkColor = "text-red-400";
-}
+  if (activeCount === 0) {
+    networkStatus = tx(language, "Offline", "Tidak terhubung");
+    networkColor = "text-zinc-400";
+  } else if (connectedForwarders.length >= activeCount) {
+    networkStatus = tx(language, "All Connected", "Semua Terhubung");
+    networkColor = "text-emerald-400";
+  } else if (connectedForwarders.length > 0) {
+    networkStatus = tx(language, "Partial Connection", "Terhubung Sebagian");
+    networkColor = "text-yellow-400";
+  } else if (connectingForwarders.length > 0) {
+    networkStatus = tx(language, "Connecting", "Menghubungkan");
+    networkColor = "text-yellow-400";
+  } else if (failedForwarders.length > 0) {
+    networkStatus = tx(language, "Connection Failed", "Koneksi Gagal");
+    networkColor = "text-red-400";
+  }
 
   // Uptime terlama dari forwarder yang sedang connected.
   const connectedTimes = connectedForwarders
@@ -304,24 +315,24 @@ if (activeCount === 0) {
         <OverviewItem
           icon={Radio}
           iconColor="text-red-400"
-          title="Active Forwarders"
-          subtitle="Active FFmpeg processes"
+          title={tx(language, "Active Forwarders", "Forwarder Aktif")}
+          subtitle={tx(language, "Active FFmpeg processes", "Proses FFmpeg aktif")}
           value={activeCount}
         />
 
         <OverviewItem
           icon={Clock}
           iconColor="text-indigo-400"
-          title="Longest Uptime"
-          subtitle="Connected forwarder"
+          title={tx(language, "Longest Uptime", "Durasi Aktif Terlama")}
+          subtitle={tx(language, "Connected forwarder", "Forwarder terhubung")}
           value={formatDuration(longestUptime)}
         />
 
         <OverviewItem
           icon={Signal}
           iconColor="text-emerald-400"
-          title="Network Status"
-          subtitle={`${connectedForwarders.length} of ${forwarders.length} connected`}
+          title={tx(language, "Network Status", "Status Jaringan")}
+          subtitle={`${connectedForwarders.length} ${tx(language, "of", "dari")} ${forwarders.length} ${tx(language, "connected", "terhubung")}`}
           value={networkStatus}
           valueColor={networkColor}
         />
@@ -335,7 +346,7 @@ if (activeCount === 0) {
           </h4>
 
           <span className="text-xs text-zinc-500">
-            {forwarders.length} total
+            {forwarders.length} {tx(language, "total", "total")}
           </span>
         </div>
 
@@ -463,7 +474,7 @@ export default function Analytics() {
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold text-white">
-            Analytics
+            {tx(language, "Analytics", "Analitik")}
           </h1>
 
           <p className="mt-1 text-sm text-zinc-500">
@@ -483,7 +494,9 @@ export default function Analytics() {
             <RefreshCw className="h-3.5 w-3.5" />
           )}
 
-          Refresh
+          {loading
+            ? tx(language, "Refreshing...", "Memuat ulang...")
+            : tx(language, "Refresh", "Muat Ulang")}
         </button>
       </div>
 
@@ -498,7 +511,7 @@ export default function Analytics() {
             </p>
 
             <p className="mt-1 text-xs text-zinc-400">
-              {error}
+              {localizeAnalyticsError(error, language)}
             </p>
           </div>
         </div>
@@ -540,6 +553,7 @@ export default function Analytics() {
 
             <p className="mt-1 text-xs text-zinc-500">
               {tx(language, "Data is retrieved from the MultiStreams backend.", "Data diambil dari backend MultiStreams.")}
+              {" "}
               {tx(language, "Refreshes every 5 seconds.", "Diperbarui setiap 5 detik.")}
             </p>
           </div>

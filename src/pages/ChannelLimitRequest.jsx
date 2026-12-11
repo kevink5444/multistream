@@ -198,7 +198,7 @@ function ChannelLimitRequest() {
 
       setErrorMessage(
         error.message ||
-          "Failed to load channel limit information."
+          tx(language, "Failed to load channel limit information.", "Gagal memuat informasi batas kanal.")
       );
     } finally {
       setIsLoading(false);
@@ -335,7 +335,7 @@ const handleSubmit = async (event) => {
     );
 
     setErrorMessage(
-      error.message || "Failed to submit your request."
+      error.message || tx(language, "Failed to submit your request.", "Gagal mengirim pengajuan.")
     );
 
   } finally {
@@ -408,13 +408,12 @@ const handleSubmit = async (event) => {
           <Layers3 className="h-5 w-5 text-violet-400" />
 
           <h2 className="text-xl font-semibold text-white">
-            {tx(language, "Channel Limit Request", "Permintaan Batas Channel")}
+            {tx(language, "Channel Limit Request", "Permintaan Batas Kanal")}
           </h2>
         </div>
 
         <p className="mt-2 max-w-2xl text-sm text-gray-400">
-          Request additional streaming channels to expand
-          your simultaneous streaming capacity.
+          {tx(language, "Request additional streaming channels to expand your simultaneous streaming capacity.", "Ajukan penambahan kanal streaming untuk meningkatkan kapasitas siaran secara bersamaan.")}
         </p>
       </div>
 
@@ -427,7 +426,7 @@ const handleSubmit = async (event) => {
           <RefreshCw className="h-5 w-5 animate-spin text-violet-400" />
 
           <p className="text-sm text-gray-400">
-            {tx(language, "Loading channel limit information...", "Memuat informasi batas channel...")}
+            {tx(language, "Loading channel limit information...", "Memuat informasi batas kanal...")}
           </p>
         </div>
       )}
@@ -472,7 +471,7 @@ const handleSubmit = async (event) => {
         <div className="rounded-2xl border border-white/[0.06] bg-[#11141B] p-5">
           <div className="flex items-center justify-between">
             <p className="text-sm text-gray-400">
-              {tx(language, "Current Channel Limit", "Batas Channel Saat Ini")}
+              {tx(language, "Current Channel Limit", "Batas Kanal Saat Ini")}
             </p>
 
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/10">
@@ -486,7 +485,7 @@ const handleSubmit = async (event) => {
             </h3>
 
             <span className="mb-1 text-sm text-gray-500">
-              channels
+              {tx(language, "channels", "kanal")}
             </span>
           </div>
 
@@ -500,7 +499,7 @@ const handleSubmit = async (event) => {
         <div className="rounded-2xl border border-white/[0.06] bg-[#11141B] p-5">
           <div className="flex items-center justify-between">
             <p className="text-sm text-gray-400">
-              {tx(language, "Channels in Use", "Channel yang Digunakan")}
+              {tx(language, "Channels in Use", "Kanal yang Digunakan")}
             </p>
 
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10">
@@ -536,14 +535,14 @@ const handleSubmit = async (event) => {
 
           <p className="mt-2 text-xs text-gray-500">
             {channelLimitUsage?.unlimited
-              ? "Unlimited channel capacity is available."
+              ? tx(language, "Unlimited channel capacity is available.", "Kapasitas kanal tidak terbatas tersedia.")
               : usedChannels >= currentLimit
-              ? "All available channels are currently used."
-              : `${currentLimit - usedChannels} channel(s) available.`}
+              ? tx(language, "All available channels are currently used.", "Semua kanal yang tersedia sedang digunakan.")
+              : `${currentLimit - usedChannels} ${tx(language, "channel(s) available.", "kanal tersedia.")}`}
           </p>
 
           <div className="mt-3 flex items-center justify-between text-xs">
-            <span className="text-gray-500">{tx(language, "Remaining Channels", "Sisa Channel")}</span>
+            <span className="text-gray-500">{tx(language, "Remaining Channels", "Sisa Kanal")}</span>
             <span className={`font-medium ${
               channelLimitUsage?.unlimited
                 ? "text-emerald-400"
@@ -552,14 +551,14 @@ const handleSubmit = async (event) => {
                 : "text-emerald-400"
             }`}>
               {channelLimitUsage?.unlimited
-                ? "Unlimited"
+                ? tx(language, "Unlimited", "Tidak Terbatas")
                 : Math.max(currentLimit - usedChannels, 0)}
             </span>
           </div>
 
           {channelLimitUsage?.unlimited && (
             <p className="mt-2 text-xs text-emerald-400">
-              {tx(language, "Unlimited channel capacity", "Kapasitas channel tidak terbatas")}
+              {tx(language, "Unlimited channel capacity", "Kapasitas kanal tidak terbatas")}
             </p>
           )}
         </div>
@@ -580,19 +579,19 @@ const handleSubmit = async (event) => {
           <div className="mt-4">
             <h3 className="text-2xl font-bold capitalize text-white">
               {hasPendingRequest
-                ? "Pending"
+                ? tx(language, "Pending", "Menunggu")
                 : latestRequest
-                ? latestRequest.status
-                : "No Request"}
+                ? getStatus(latestRequest.status).label
+                : tx(language, "No Request", "Belum Ada Pengajuan")}
             </h3>
           </div>
 
           <p className="mt-2 text-xs text-gray-500">
             {hasPendingRequest
-              ? "Your request is awaiting administrator review."
+              ? tx(language, "Your request is awaiting administrator review.", "Pengajuan Anda sedang menunggu peninjauan administrator.")
               : latestRequest
               ? tx(language, `Your latest request was ${latestRequest.status}.`, `Pengajuan terakhir Anda berstatus ${latestRequest.status === "approved" ? "disetujui" : latestRequest.status === "rejected" ? "ditolak" : "menunggu"}.`)
-              : "You currently have no active request."}
+              : tx(language, "You currently have no active request.", "Saat ini Anda tidak memiliki pengajuan aktif.")}
           </p>
         </div>
       </div>
@@ -608,12 +607,12 @@ const handleSubmit = async (event) => {
             <ShieldCheck className="h-5 w-5 text-violet-400" />
 
             <h3 className="font-semibold text-white">
-              {tx(language, "Additional Channel Access", "Akses Channel Tambahan")}
+              {tx(language, "Additional Channel Access", "Akses Kanal Tambahan")}
             </h3>
           </div>
 
           <span className="text-xs text-gray-500">
-            {tx(language, "Your approved channel grants", "Hak akses channel yang telah disetujui")}
+            {tx(language, "Your approved channel grants", "Hak akses kanal yang telah disetujui")}
           </span>
         </div>
 
@@ -623,11 +622,11 @@ const handleSubmit = async (event) => {
             <Clock3 className="mx-auto h-7 w-7 text-gray-500" />
 
             <p className="mt-3 text-sm font-medium text-gray-300">
-              {tx(language, "No Active Additional Channels", "Tidak Ada Channel Tambahan Aktif")}
+              {tx(language, "No Active Additional Channels", "Tidak Ada Kanal Tambahan Aktif")}
             </p>
 
             <p className="mt-1 text-xs text-gray-500">
-              {tx(language, "Approved additional channel access will appear here.", "Akses channel tambahan yang disetujui akan ditampilkan di sini.")}
+              {tx(language, "Approved additional channel access will appear here.", "Akses kanal tambahan yang disetujui akan ditampilkan di sini.")}
             </p>
           </div>
         ) : (
@@ -687,7 +686,7 @@ const handleSubmit = async (event) => {
 
                     <div>
                       <p className="text-sm font-semibold text-white">
-                        +{grant.additionalChannels || 0} Additional Channels
+                        +{grant.additionalChannels || 0} {tx(language, "Additional Channels", "Kanal Tambahan")}
                       </p>
 
                       <p className="mt-1 text-xs text-gray-500">
@@ -779,15 +778,17 @@ const handleSubmit = async (event) => {
 
                     {!isUnlimited && isExpiringSoon && (
                       <p className="mt-2 text-xs leading-5 text-gray-400">
-                        Your additional channel access is approaching
-                        its expiration date. Please submit a new
-                        request if you still need these channels.
+                        {tx(
+                          language,
+                          "Your additional channel access is approaching its expiration date. Please submit a new request if you still need these channels.",
+                          "Akses kanal tambahan Anda akan segera berakhir. Silakan ajukan permohonan baru jika Anda masih membutuhkan kanal tersebut."
+                        )}
                       </p>
                     )}
 
                     {isUnlimited && (
                       <p className="mt-2 text-xs text-gray-500">
-                        This grant does not have an expiration date.
+                        {tx(language, "This grant does not have an expiration date.", "Hak akses ini tidak memiliki tanggal kedaluwarsa.")}
                       </p>
                     )}
                   </div>
@@ -807,15 +808,11 @@ const handleSubmit = async (event) => {
 
         <div>
           <h3 className="text-sm font-medium text-blue-300">
-            {tx(language, "How channel limit requests work", "Cara Kerja Pengajuan Batas Channel")}
+            {tx(language, "How channel limit requests work", "Cara Kerja Pengajuan Batas Kanal")}
           </h3>
 
           <p className="mt-1 text-sm leading-6 text-gray-400">
-            Submit your request with the desired channel limit
-            and explain why you need additional capacity.
-            Your request will be reviewed by the administrator.
-            Your channel limit will remain unchanged until
-            the request is approved.
+            {tx(language, "Submit your request with the desired channel limit and explain why you need additional capacity. Your request will be reviewed by the administrator. Your channel limit will remain unchanged until the request is approved.", "Kirim pengajuan dengan jumlah kanal yang diinginkan dan jelaskan alasan Anda membutuhkan kapasitas tambahan. Pengajuan akan ditinjau oleh administrator. Batas kanal Anda tidak akan berubah sebelum pengajuan disetujui.")}
           </p>
         </div>
       </div>
@@ -835,7 +832,7 @@ const handleSubmit = async (event) => {
               <Sparkles className="h-5 w-5 text-violet-400" />
 
               <h3 className="font-semibold text-white">
-                {tx(language, "Request Additional Channels", "Ajukan Penambahan Channel")}
+                {tx(language, "Request Additional Channels", "Ajukan Penambahan Kanal")}
               </h3>
             </div>
 
@@ -853,16 +850,16 @@ const handleSubmit = async (event) => {
 
             <div>
               <label className="mb-2 block text-sm font-medium text-gray-300">
-                {tx(language, "Current Channel Limit", "Batas Channel Saat Ini")}
+                {tx(language, "Current Channel Limit", "Batas Kanal Saat Ini")}
               </label>
 
               <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#0B0D12] px-4 py-3">
                 <span className="text-sm text-gray-400">
-                  {tx(language, "Current account limit", "Batas channel akun saat ini")}
+                  {tx(language, "Current account limit", "Batas kanal akun saat ini")}
                 </span>
 
                 <span className="font-semibold text-white">
-                  {currentLimit} Channels
+                  {currentLimit} {tx(language, "Channels", "Kanal")}
                 </span>
               </div>
             </div>
@@ -874,7 +871,7 @@ const handleSubmit = async (event) => {
                 htmlFor="requestedLimit"
                 className="mb-2 block text-sm font-medium text-gray-300"
               >
-                {tx(language, "Requested Channel Limit", "Jumlah Channel yang Diminta")}
+                {tx(language, "Requested Channel Limit", "Jumlah Kanal yang Diminta")}
               </label>
 
               <input
@@ -902,8 +899,7 @@ const handleSubmit = async (event) => {
               />
 
               <p className="mt-2 text-xs text-gray-500">
-                Enter the total number of channels you want.
-                Minimum: {currentLimit + 1}.
+                {tx(language, "Enter the total number of channels you want. Minimum:", "Masukkan jumlah total kanal yang Anda inginkan. Minimum:")} {currentLimit + 1}.
               </p>
             </div>
 
@@ -924,7 +920,7 @@ const handleSubmit = async (event) => {
                 onChange={(event) =>
                   setReason(event.target.value)
                 }
-                placeholder="Explain why you need additional streaming channels..."
+                placeholder={tx(language, "Explain why you need additional streaming channels...", "Jelaskan alasan Anda membutuhkan kanal streaming tambahan...")}
                 required
                 disabled={hasPendingRequest || isSubmitting}
                 maxLength={1000}
@@ -1054,8 +1050,8 @@ const handleSubmit = async (event) => {
                   <Send className="h-4 w-4" />
 
                   {hasPendingRequest
-                    ? "Request Pending"
-                    : "Submit Request"}
+                    ? tx(language, "Request Pending", "Pengajuan Menunggu")
+                    : tx(language, "Submit Request", "Kirim Pengajuan")}
                 </>
               )}
             </button>
@@ -1089,8 +1085,7 @@ const handleSubmit = async (event) => {
                   </p>
 
                   <p className="mt-1 text-xs leading-5 text-gray-500">
-                    Request the number of channels
-                    you actually need.
+                    {tx(language, "Request the number of channels you actually need.", "Ajukan jumlah kanal sesuai kebutuhan Anda.")}
                   </p>
                 </div>
               </div>
@@ -1106,8 +1101,7 @@ const handleSubmit = async (event) => {
                   </p>
 
                   <p className="mt-1 text-xs leading-5 text-gray-500">
-                    Explain your streaming use case
-                    and why additional channels are needed.
+                    {tx(language, "Explain your streaming use case and why additional channels are needed.", "Jelaskan kebutuhan streaming Anda dan alasan kanal tambahan diperlukan.")}
                   </p>
                 </div>
               </div>
@@ -1123,8 +1117,7 @@ const handleSubmit = async (event) => {
                   </p>
 
                   <p className="mt-1 text-xs leading-5 text-gray-500">
-                    Your request will be reviewed by
-                    the administrator.
+                    {tx(language, "Your request will be reviewed by the administrator.", "Pengajuan Anda akan ditinjau oleh administrator.")}
                   </p>
                 </div>
               </div>
@@ -1249,8 +1242,7 @@ const handleSubmit = async (event) => {
             </h4>
 
             <p className="mt-1 text-sm text-gray-500">
-              Your submitted channel limit requests
-              will appear here.
+              {tx(language, "Your submitted channel limit requests will appear here.", "Pengajuan penambahan batas kanal yang Anda kirim akan muncul di sini.")}
             </p>
           </div>
         ) : (
@@ -1270,7 +1262,7 @@ const handleSubmit = async (event) => {
                       <div className="flex flex-wrap items-center gap-2">
                         <h4 className="font-medium text-white">
                           {request.currentLimit} →{" "}
-                          {request.requestedLimit} Channels
+                          {request.requestedLimit} {tx(language, "Channels", "Kanal")}
                         </h4>
 
                         <span
@@ -1292,7 +1284,7 @@ const handleSubmit = async (event) => {
                       </p>
 
                       <p className="mt-3 text-xs text-gray-500">
-                        Submitted {formatDate(request.createdAt)}
+                        {tx(language, "Submitted", "Dikirim")} {formatDate(request.createdAt)}
                       </p>
 
                       {request.adminNote && (

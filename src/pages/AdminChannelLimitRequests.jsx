@@ -438,12 +438,12 @@ export default function AdminChannelLimitRequests() {
             <ShieldCheck className="h-5 w-5 text-violet-400" />
 
             <h2 className="text-xl font-semibold text-white">
-              Channel Limit Requests
+              {tx(language, "Channel Limit Requests", "Permintaan Batas Kanal")}
             </h2>
           </div>
 
           <p className="mt-2 text-sm text-gray-400">
-            Review and manage channel limit increase
+            {tx(language, "Review and manage channel limit increase", "Tinjau dan kelola permintaan penambahan batas kanal")}
             requests submitted by users.
           </p>
         </div>
@@ -779,7 +779,7 @@ export default function AdminChannelLimitRequests() {
                       >
                         <XCircle className="h-4 w-4" />
 
-                        Reject Request
+                        {tx(language, "Reject Request", "Tolak Permintaan")}
                       </button>
 
                       <button
@@ -792,7 +792,7 @@ export default function AdminChannelLimitRequests() {
                       >
                         <CheckCircle2 className="h-4 w-4" />
 
-                        Approve Request
+                        {tx(language, "Approve Request", "Setujui Permintaan")}
                       </button>
                     </div>
                   )}
@@ -824,7 +824,7 @@ export default function AdminChannelLimitRequests() {
                   id="approve-title"
                   className="text-lg font-semibold text-white"
                 >
-                  Approve Channel Limit
+                  {tx(language, "Approve Channel Limit", "Setujui Batas Kanal")}
                 </h3>
 
                 <p className="mt-1 text-sm text-gray-400">
@@ -976,7 +976,7 @@ export default function AdminChannelLimitRequests() {
                   id="reject-title"
                   className="text-lg font-semibold text-white"
                 >
-                  Reject Channel Limit Request
+                  {tx(language, "Reject Channel Limit Request", "Tolak Permintaan Batas Kanal")}
                 </h3>
 
                 <p className="mt-1 text-sm text-gray-400">

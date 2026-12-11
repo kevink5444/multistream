@@ -80,7 +80,7 @@ function CategoryIcon({ category }) {
    FORMAT ACTIVITY LOG FROM BACKEND
    ========================================================= */
 
-const formatActivityLog = (log) => {
+const formatActivityLog = (log, language = "en") => {
   const timestamp = log.timestamp
     ? new Date(log.timestamp)
     : new Date();
@@ -118,7 +118,7 @@ const formatActivityLog = (log) => {
     destination: log.destination || "System",
 
     date: isValidDate
-      ? timestamp.toLocaleDateString("en-US", {
+      ? timestamp.toLocaleDateString(language === "id" ? "id-ID" : "en-US", {
           month: "short",
           day: "numeric",
           year: "numeric",
@@ -126,7 +126,7 @@ const formatActivityLog = (log) => {
       : "-",
 
     time: isValidDate
-      ? timestamp.toLocaleTimeString("en-US", {
+      ? timestamp.toLocaleTimeString(language === "id" ? "id-ID" : "en-US", {
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit",
@@ -143,7 +143,7 @@ const formatActivityLog = (log) => {
    LOG ITEM
    ========================================================= */
 
-function LogItem({ log }) {
+function LogItem({ log, tr }) {
   const config =
     logTypeConfig[log.type] ||
     logTypeConfig.info;
@@ -171,20 +171,20 @@ function LogItem({ log }) {
             <div className="flex flex-wrap items-center gap-2">
 
               <h3 className="text-sm font-medium text-white">
-                {log.message}
+                {tr(log.message)}
               </h3>
 
               <span
                 className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${config.bg} ${config.border} ${config.color}`}
               >
-                {config.label}
+                {tr(config.label)}
               </span>
 
             </div>
 
             {/* Description */}
             <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
-              {log.detail}
+              {tr(log.detail)}
             </p>
 
           </div>
@@ -207,7 +207,7 @@ function LogItem({ log }) {
 
           <CategoryIcon category={log.category} />
 
-          <span>{log.category}</span>
+          <span>{tr(log.category)}</span>
 
         </div>
 
@@ -258,7 +258,14 @@ function LogStatCard({
 
 export default function ActivityLogs() {
   const { language } = useLanguage();
-  const tr = (value) => language === "id" ? ({'Stream Sources': 'Sumber Streaming', 'Manage video and audio inputs for your streaming setup.': 'Kelola input video dan audio untuk pengaturan streaming Anda.', 'Checking Limit...': 'Memeriksa Batas...', 'Channel Limit Reached': 'Batas Kanal Tercapai', 'Add Source': 'Tambah Sumber', 'Source Management': 'Pengelolaan Sumber', 'Configure camera, video, audio, and RTMP inputs.': 'Atur input kamera, video, audio, dan RTMP.', 'Browser Input Manager': 'Pengelola Input Browser', 'Channel Capacity': 'Kapasitas Kanal', 'Monitor your available source capacity.': 'Pantau kapasitas sumber yang tersedia.', 'Loading limit...': 'Memuat batas...', 'Limit information unavailable': 'Informasi batas tidak tersedia', 'Unlimited Capacity': 'Kapasitas Tanpa Batas', 'Capacity Reached': 'Kapasitas Tercapai', 'Capacity Available': 'Kapasitas Tersedia', 'Retry': 'Coba Lagi', 'Base Limit': 'Batas Dasar', 'Default account capacity': 'Kapasitas akun bawaan', 'Additional Channels': 'Kanal Tambahan', 'Active channel grants': 'Penambahan kanal aktif', 'Effective Limit': 'Batas Efektif', 'Total available capacity': 'Total kapasitas tersedia', 'Sources Used': 'Sumber Digunakan', 'Loading sources...': 'Memuat sumber...', 'Activity Logs': 'Log Aktivitas', 'Monitor application activities, events, and errors.': 'Pantau aktivitas aplikasi, kejadian, dan kesalahan.', 'Refresh': 'Muat Ulang', 'Export': 'Ekspor', 'Clearing...': 'Menghapus...', 'Clear Logs': 'Hapus Log', 'Search activity logs...': 'Cari log aktivitas...', 'All Categories': 'Semua Kategori', 'No activity logs found': 'Tidak ada log aktivitas', 'No logs available': 'Belum ada log', 'Settings': 'Pengaturan', 'Streaming': 'Streaming', 'Source': 'Sumber', 'Destination': 'Tujuan Streaming', 'System': 'Sistem', 'Success': 'Berhasil', 'Warning': 'Peringatan', 'Error': 'Kesalahan', 'Info': 'Informasi', 'All': 'Semua', 'Loading activity logs...': 'Memuat log aktivitas...', 'Help Center': 'Pusat Bantuan', 'Learn how to use MultiStreams and troubleshoot common problems.': 'Pelajari cara menggunakan MultiStreams dan mengatasi masalah umum.', 'How can we help you?': 'Apa yang dapat kami bantu?', 'Search guides, tutorials, and frequently asked questions.': 'Cari panduan, tutorial, dan pertanyaan yang sering diajukan.', 'Search for help...': 'Cari bantuan...', 'Quick Help': 'Bantuan Cepat', 'Getting Started': 'Memulai', 'Sources': 'Sumber', 'Destinations': 'Tujuan Streaming', 'Live Sessions': 'Sesi Live', 'Search Results': 'Hasil Pencarian', 'Documentation': 'Dokumentasi', 'Browse our guides and tutorials': 'Jelajahi panduan dan tutorial kami', 'No articles found': 'Artikel tidak ditemukan', 'Try searching with different keywords.': 'Coba gunakan kata kunci lain.', 'Frequently Asked Questions': 'Pertanyaan yang Sering Diajukan', 'Answers to common questions.': 'Jawaban untuk pertanyaan umum.', 'Troubleshooting': 'Pemecahan Masalah', 'Need More Help?': 'Butuh Bantuan Lebih Lanjut?', 'More support options will be available in future releases.': 'Pilihan dukungan lainnya akan tersedia pada rilis mendatang.', 'MultiStreams Documentation': 'Dokumentasi MultiStreams', 'Close': 'Tutup', 'General': 'Umum', 'Video': 'Video', 'Audio': 'Audio', 'Performance': 'Performa', 'Save Changes': 'Simpan Perubahan', 'Saving...': 'Menyimpan...', 'Saved successfully': 'Berhasil disimpan', 'Loading settings...': 'Memuat pengaturan...', 'Reset to Default': 'Kembalikan ke Bawaan', 'Application Settings': 'Pengaturan Aplikasi', 'Video Settings': 'Pengaturan Video', 'Audio Settings': 'Pengaturan Audio', 'Performance Settings': 'Pengaturan Performa', 'Resolution': 'Resolusi', 'Frame Rate': 'Frame Rate', 'Video Encoder': 'Encoder Video', 'Bitrate': 'Bitrate', 'Keyframe Interval': 'Interval Keyframe', 'Preset': 'Preset', 'Audio Encoder': 'Encoder Audio', 'Audio Bitrate': 'Bitrate Audio', 'Sample Rate': 'Sample Rate', 'Channels': 'Kanal', 'Enable Notifications': 'Aktifkan Notifikasi', 'Theme': 'Tema', 'Startup': 'Saat Startup', 'Minimize to Tray': 'Minimalkan ke Tray'}[value] || value) : value;
+  const activityLogTranslations = {
+    en: {},
+    id: {"Activity Logs": "Log Aktivitas", "Monitor application activities, events, and errors.": "Pantau aktivitas aplikasi, kejadian, dan kesalahan.", "Refresh": "Muat Ulang", "Refreshing...": "Memuat ulang...", "Export": "Ekspor", "Clearing...": "Menghapus...", "Clear Logs": "Hapus Log", "Activity Logs API Error": "Kesalahan API Log Aktivitas", "Total Events": "Total Kejadian", "Successful Events": "Kejadian Berhasil", "Warnings": "Peringatan", "Errors": "Kesalahan", "Search activity logs...": "Cari log aktivitas...", "Filter by status": "Filter berdasarkan status", "All Events": "Semua Kejadian", "Success": "Berhasil", "Info": "Informasi", "Filter by category": "Filter berdasarkan kategori", "All Categories": "Semua Kategori", "Streaming": "Streaming", "Source": "Sumber", "Destination": "Tujuan Streaming", "System": "Sistem", "Settings": "Pengaturan", "Event History": "Riwayat Kejadian", "Showing": "Menampilkan", "of": "dari", "events": "kejadian", "Reset Filters": "Atur Ulang Filter", "Loading activity logs": "Memuat log aktivitas", "Retrieving events from MultiStreams backend...": "Mengambil kejadian dari backend MultiStreams...", "No activity found": "Tidak ada aktivitas ditemukan", "No activity logs have been recorded yet.": "Belum ada log aktivitas yang tercatat.", "No logs match your current filters.": "Tidak ada log yang sesuai dengan filter saat ini.", "Are you sure you want to clear all activity logs?": "Apakah Anda yakin ingin menghapus semua log aktivitas?", "Failed to retrieve activity logs": "Gagal mengambil log aktivitas", "Unable to load activity logs from server.": "Tidak dapat memuat log aktivitas dari server.", "Failed to clear activity logs": "Gagal menghapus log aktivitas", "Failed to clear activity logs.": "Gagal menghapus log aktivitas.", "There are no logs to export.": "Tidak ada log untuk diekspor.", "Date": "Tanggal", "Time": "Waktu", "Type": "Jenis", "Category": "Kategori", "Message": "Pesan", "Detail": "Detail", "Backend restarted": "Backend dimulai ulang", "MultiStreams backend has restarted.": "Backend MultiStreams telah dimulai ulang.", "Backend started": "Backend dimulai", "MultiStreams backend started successfully.": "Backend MultiStreams berhasil dimulai.", "Stream started successfully": "Streaming berhasil dimulai", "Your live stream is now running with a single encoding process.": "Live streaming Anda sekarang berjalan dengan satu proses encoding.", "YouTube Live connected": "YouTube Live terhubung", "Connection established successfully. Stream data is being transmitted.": "Koneksi berhasil dibuat. Data streaming sedang dikirim.", "Facebook Live connected": "Facebook Live terhubung", "Facebook Live connection pending": "Koneksi Facebook Live tertunda", "Waiting for destination server to establish a connection.": "Menunggu server tujuan membangun koneksi.", "Twitch connected": "Twitch terhubung", "Twitch destination is receiving the encoded stream.": "Tujuan Twitch sedang menerima stream yang telah dienkode.", "CPU Saver mode enabled": "Mode Penghemat CPU diaktifkan", "Encoding configuration optimized for multi-destination streaming.": "Konfigurasi encoding dioptimalkan untuk streaming ke beberapa tujuan.", "Unknown": "Tidak diketahui"},
+  };
+  const tr = (value) => {
+    if (typeof value !== "string" || language !== "id") return value;
+    return activityLogTranslations.id[value] || value;
+  };
 
 
   /* =======================================================
@@ -300,8 +307,8 @@ export default function ActivityLogs() {
         ? response.data
         : [];
 
-      const formattedLogs = backendLogs.map(
-        formatActivityLog
+      const formattedLogs = backendLogs.map((log) =>
+        formatActivityLog(log, language)
       );
 
       setLogs(formattedLogs);
@@ -334,7 +341,7 @@ export default function ActivityLogs() {
     }, 5000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [language]);
 
   /* =======================================================
      STATISTICS
@@ -390,7 +397,7 @@ export default function ActivityLogs() {
   const clearLogs = async () => {
 
     const confirmed = window.confirm(
-      "Are you sure you want to clear all activity logs?"
+      tr("Are you sure you want to clear all activity logs?")
     );
 
     if (!confirmed) return;
@@ -434,18 +441,18 @@ export default function ActivityLogs() {
   const exportLogs = () => {
 
     if (logs.length === 0) {
-      alert("There are no logs to export.");
+      alert(tr("There are no logs to export."));
       return;
     }
 
     const headers = [
-      "Date",
-      "Time",
-      "Type",
-      "Category",
-      "Message",
-      "Detail",
-      "Destination",
+      tr("Date"),
+      tr("Time"),
+      tr("Type"),
+      tr("Category"),
+      tr("Message"),
+      tr("Detail"),
+      tr("Destination"),
     ];
 
     const rows = logs.map((log) => [
@@ -523,11 +530,11 @@ export default function ActivityLogs() {
         <div>
 
           <h1 className="text-2xl font-bold text-white">
-            Activity Logs
+            {tr("Activity Logs")}
           </h1>
 
           <p className="mt-1 text-sm text-zinc-500">
-            Monitor application activities, events, and errors.
+            {tr("Monitor application activities, events, and errors.")}
           </p>
 
         </div>
@@ -542,7 +549,7 @@ export default function ActivityLogs() {
           >
             <Activity className="h-4 w-4" />
 
-            Refresh
+            {loading ? tr("Refreshing...") : tr("Refresh")}
           </button>
 
           {/* Export */}
@@ -553,7 +560,7 @@ export default function ActivityLogs() {
           >
             <Download className="h-4 w-4" />
 
-            Export
+            {tr("Export")}
           </button>
 
           {/* Clear */}
@@ -585,7 +592,7 @@ export default function ActivityLogs() {
             <div>
 
               <p className="text-sm font-medium text-red-400">
-                Activity Logs API Error
+                {tr("Activity Logs API Error")}
               </p>
 
               <p className="mt-1 text-xs text-zinc-500">
@@ -606,7 +613,7 @@ export default function ActivityLogs() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
         <LogStatCard
-          title="Total Events"
+          title={tr("Total Events")}
           value={totalLogs}
           icon={Activity}
           color={{
@@ -616,7 +623,7 @@ export default function ActivityLogs() {
         />
 
         <LogStatCard
-          title="Successful Events"
+          title={tr("Successful Events")}
           value={successCount}
           icon={CheckCircle2}
           color={{
@@ -626,7 +633,7 @@ export default function ActivityLogs() {
         />
 
         <LogStatCard
-          title="Warnings"
+          title={tr("Warnings")}
           value={warningCount}
           icon={AlertTriangle}
           color={{
@@ -636,7 +643,7 @@ export default function ActivityLogs() {
         />
 
         <LogStatCard
-          title="Errors"
+          title={tr("Errors")}
           value={errorCount}
           icon={XCircle}
           color={{
@@ -677,7 +684,7 @@ export default function ActivityLogs() {
               <Filter className="h-4 w-4 text-zinc-500" />
 
               <span className="text-xs text-zinc-500">
-                Filter by status
+                {tr("Filter by status")}
               </span>
 
             </div>
@@ -685,11 +692,11 @@ export default function ActivityLogs() {
             <div className="flex flex-wrap gap-2">
 
               {[
-                { id: "all", label: "All Events" },
-                { id: "success", label: "Success" },
-                { id: "info", label: "Info" },
-                { id: "warning", label: "Warnings" },
-                { id: "error", label: "Errors" },
+                { id: "all", label: tr("All Events") },
+                { id: "success", label: tr("Success") },
+                { id: "info", label: tr("Info") },
+                { id: "warning", label: tr("Warnings") },
+                { id: "error", label: tr("Errors") },
               ].map((filter) => (
 
                 <button
@@ -714,7 +721,7 @@ export default function ActivityLogs() {
           <div>
 
             <p className="mb-2 text-xs text-zinc-500">
-              Filter by category
+              {tr("Filter by category")}
             </p>
 
             <select
@@ -748,11 +755,11 @@ export default function ActivityLogs() {
           <div>
 
             <h2 className="font-semibold text-white">
-              Event History
+              {tr("Event History")}
             </h2>
 
             <p className="mt-1 text-xs text-zinc-500">
-              Showing {filteredLogs.length} of {logs.length} events
+              {tr("Showing")} {filteredLogs.length} {tr("of")} {logs.length} {tr("events")}
             </p>
 
           </div>
@@ -765,7 +772,7 @@ export default function ActivityLogs() {
               onClick={resetFilters}
               className="text-xs text-indigo-400 transition hover:text-indigo-300"
             >
-              Reset Filters
+              {tr("Reset Filters")}
             </button>
 
           )}
@@ -780,11 +787,11 @@ export default function ActivityLogs() {
             <Activity className="mx-auto h-10 w-10 animate-pulse text-indigo-400" />
 
             <h3 className="mt-4 font-semibold text-white">
-              Loading activity logs
+              {tr("Loading activity logs")}
             </h3>
 
             <p className="mt-2 text-sm text-zinc-500">
-              Retrieving events from MultiStreams backend...
+              {tr("Retrieving events from MultiStreams backend...")}
             </p>
 
           </div>
@@ -797,13 +804,13 @@ export default function ActivityLogs() {
             <Activity className="mx-auto h-10 w-10 text-zinc-600" />
 
             <h3 className="mt-4 font-semibold text-white">
-              No activity found
+              {tr("No activity found")}
             </h3>
 
             <p className="mt-2 text-sm text-zinc-500">
               {logs.length === 0
-                ? "No activity logs have been recorded yet."
-                : "No logs match your current filters."}
+                ? tr("No activity logs have been recorded yet.")
+                : tr("No logs match your current filters.")}
             </p>
 
             {(search ||
@@ -814,7 +821,7 @@ export default function ActivityLogs() {
                 onClick={resetFilters}
                 className="mt-4 rounded-lg bg-indigo-500/10 px-4 py-2 text-sm text-indigo-400 transition hover:bg-indigo-500/20"
               >
-                Reset Filters
+                {tr("Reset Filters")}
               </button>
 
             )}
@@ -829,6 +836,7 @@ export default function ActivityLogs() {
               <LogItem
                 key={log.id}
                 log={log}
+                tr={tr}
               />
             ))}
           </div>
