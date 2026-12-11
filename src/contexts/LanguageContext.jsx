@@ -77,7 +77,8 @@ const translations = {
     streamingArchitecture: "Streaming Architecture", singleMulti: "Single input · Multi-output",
     networkConnection: "Network Connection", connectionMonitored: "Connection status monitored",
     systemHealth: "System Health", 
-     
+    paymentGateway: "Payment Gateway",
+    paymentGatewayDescription: "Duitku payment gateway configuration",
     checkingAuth: "Checking authentication...", creatingYoutube: "Creating YouTube Live",
     youtubeWait: "Please wait while your Live Control Room is being prepared.",
     creatingFacebook: "Creating Facebook Live", facebookWait: "Please wait while your Facebook Live Producer is being prepared."
@@ -127,7 +128,8 @@ const translations = {
     retryLabel: "Percobaan ulang", nextAttemptLabel: "Percobaan berikutnya:", outputBitrateLabel: "Bitrate output",
     uptimeLabel: "Durasi aktif", framesLabel: "Frame", outputSizeLabel: "Ukuran output",
     ffmpegSpeedLabel: "Kecepatan FFmpeg", streamQualityLabel: "Kualitas streaming",
-     
+    paymentGateway: "Gerbang Pembayaran",
+    paymentGatewayDescription: "Pengaturan Duitku dan konfigurasi gerbang pembayaran",
       destinationLabel: "Tujuan streaming",
     platformLabel: "PLATFORM",  loadingDashboard: "Memuat dashboard...",
     dashboardError: "Tidak dapat memuat data dashboard", retryAction: "Coba lagi",
