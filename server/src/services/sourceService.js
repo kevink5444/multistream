@@ -9,13 +9,13 @@ const crypto = require("crypto");
 
 const channelLimitGrantService = require("./channelLimitGrantService");
 const accountStreamKeyService = require("./accountStreamKeyService");
+const { appDataDirectory: dataDirectory, appDataPath } = require("../utils/dataPaths");
 
 /* =========================================================
    DATA STORAGE
    ========================================================= */
 
-const dataDirectory = path.join(__dirname, "../data");
-const dataPath = path.join(dataDirectory, "sources.json");
+const dataPath = appDataPath("sources.json");
 
 /* =========================================================
    STREAM KEY GENERATOR

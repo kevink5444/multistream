@@ -7,8 +7,9 @@ const path = require("path");
 const crypto = require("crypto");
 const authService = require("./authService");
 const channelLimitGrantService = require("./channelLimitGrantService");
+const { appDataPath } = require("../utils/dataPaths");
 
-const DATA_FILE = path.join(__dirname, "../data/payments_json");
+const DATA_FILE = appDataPath("payments_json");
 const PLAN = Object.freeze({
   id: "premium_3_channels",
   name: "MultiStreams Premium - 3 Additional Channels",

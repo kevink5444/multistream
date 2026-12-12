@@ -5,11 +5,12 @@
 const fs = require("fs");
 const path = require("path");
 const channelLimitGrantService = require("./channelLimitGrantService");
+const { appDataPath, ensureAppDataDirectory } = require("../utils/dataPaths");
 /* =========================================================
    DATA STORAGE
    ========================================================= */
 
-const dataPath = path.join(__dirname, "../data/destinations.json");
+const dataPath = appDataPath("destinations.json");
 
 /* =========================================================
    SUPPORTED PLATFORMS
@@ -39,6 +40,8 @@ const ALLOWED_CONNECTION_METHODS = [
    ========================================================= */
 
 const readDestinations = () => {
+  ensureAppDataDirectory();
+
   if (!fs.existsSync(dataPath)) {
     fs.writeFileSync(
       dataPath,
@@ -62,6 +65,8 @@ const readDestinations = () => {
    ========================================================= */
 
 const saveDestinations = (destinations) => {
+  ensureAppDataDirectory();
+
   fs.writeFileSync(
     dataPath,
     JSON.stringify(destinations, null, 2),

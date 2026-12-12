@@ -7,14 +7,12 @@ const path = require("path");
 const crypto = require("crypto");
 const authService = require("./authService");
 const notificationService = require("./notificationService");
+const { appDataPath } = require("../utils/dataPaths");
 /* =========================================================
    DATA FILE
    ========================================================= */
 
-const DATA_FILE = path.join(
-  __dirname,
-  "../data/channel_limit_grants.json"
-);
+const DATA_FILE = appDataPath("channel_limit_grants.json");
 
 /* =========================================================
    HELPERS

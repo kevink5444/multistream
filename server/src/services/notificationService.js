@@ -5,9 +5,9 @@
 
 const fs = require("fs");
 const path = require("path");
+const { appDataDirectory: dataDirectory, appDataPath } = require("../utils/dataPaths");
 
-const dataDirectory = path.join(__dirname, "../data");
-const dataPath = path.join(dataDirectory, "notifications.json");
+const dataPath = appDataPath("notifications.json");
 
 /* =========================================================
    INITIALIZE STORAGE

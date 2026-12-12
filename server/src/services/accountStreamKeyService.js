@@ -2,12 +2,12 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { EventEmitter } = require("events");
+const { appDataDirectory: dataDirectory, appDataPath } = require("../utils/dataPaths");
 
 const accountStreamKeyEvents = new EventEmitter();
 
-const dataDirectory = path.join(__dirname, "../data");
-const keysPath = path.join(dataDirectory, "account_stream_keys.json");
-const sourcesPath = path.join(dataDirectory, "sources.json");
+const keysPath = appDataPath("account_stream_keys.json");
+const sourcesPath = appDataPath("sources.json");
 
 const generateKey = () => `ms_live_${crypto.randomBytes(32).toString("hex")}`;
 

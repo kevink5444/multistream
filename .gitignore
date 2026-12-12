@@ -34,3 +34,7 @@ server/oauth-tokens.json
 server/tokens.json
 # Encrypted OAuth token storage
 server/src/data/oauth-tokens.enc
+# MultiStream runtime data (keep outside Git after verified migration)
+# These rules do not untrack files that are already committed.
+server/src/data/*
+server/data/*

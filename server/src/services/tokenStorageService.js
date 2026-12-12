@@ -1,10 +1,10 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { appDataDirectory: DATA_DIRECTORY, appDataPath } = require("../utils/dataPaths");
 
-const DATA_DIRECTORY = path.join(__dirname, "../data");
-const TOKEN_FILE = path.join(DATA_DIRECTORY, "oauth-tokens.enc");
-const LEGACY_BACKUP_FILE = path.join(DATA_DIRECTORY, "oauth-tokens.legacy.enc");
+const TOKEN_FILE = appDataPath("oauth-tokens.enc");
+const LEGACY_BACKUP_FILE = appDataPath("oauth-tokens.legacy.enc");
 const STORE_VERSION = 2;
 
 const getEncryptionKey = () => {

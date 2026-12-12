@@ -9,6 +9,7 @@ const session = require("express-session");
 const FileStoreFactory = require("session-file-store")(session);
 const fs = require("fs");
 const path = require("path");
+const { serverDataDirectory } = require("./utils/dataPaths");
 
 // ROUTES
 const sourceRoutes = require("./routes/sourceRoutes");
@@ -96,7 +97,7 @@ app.use(express.urlencoded({ extended: true }));
    SESSION CONFIGURATION
    ========================================================= */
 
-const sessionDirectory = path.join(__dirname, "..", "data", "sessions");
+const sessionDirectory = path.join(serverDataDirectory, "sessions");
 
 // Persist sessions across backend restarts. Keep this directory private
 // and writable by the Node.js process on the VPS.

@@ -9,15 +9,13 @@ const authService = require("./authService");
 const activityLogService = require("./activityLogService");
 const notificationService = require("./notificationService");
 const channelLimitGrantService = require("./channelLimitGrantService");
+const { appDataPath } = require("../utils/dataPaths");
 
 /* =========================================================
    DATA FILE
    ========================================================= */
 
-const REQUESTS_FILE = path.join(
-  __dirname,
-  "../data/channel_limit_requests.json"
-);
+const REQUESTS_FILE = appDataPath("channel_limit_requests.json");
 
 /* =========================================================
    ENSURE DATA FILE EXISTS

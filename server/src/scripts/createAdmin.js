@@ -5,6 +5,7 @@
 require("dotenv").config();
 
 const authService = require("../services/authService");
+const { appDataPath } = require("../utils/dataPaths");
 
 const bcrypt = require("bcryptjs");
 
@@ -74,12 +75,7 @@ const createAdmin = async () => {
   users.push(admin);
 
   const fs = require("fs");
-  const path = require("path");
-
-  const usersFile = path.join(
-    __dirname,
-    "../data/users.json"
-  );
+  const usersFile = appDataPath("users.json");
 
   fs.writeFileSync(
     usersFile,

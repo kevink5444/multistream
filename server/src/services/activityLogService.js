@@ -4,13 +4,13 @@
 
 const fs = require("fs");
 const path = require("path");
+const { appDataDirectory: dataDirectory, appDataPath } = require("../utils/dataPaths");
 
 /* =========================================================
    DATA STORAGE
    ========================================================= */
 
-const dataDirectory = path.join(__dirname, "../data");
-const dataPath = path.join(dataDirectory, "activity_logs.json");
+const dataPath = appDataPath("activity_logs.json");
 
 /* =========================================================
    INITIALIZE STORAGE

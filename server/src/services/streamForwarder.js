@@ -36,9 +36,10 @@ const MAX_QUALITY_EVENTS = Math.max(
     50,
     Number(process.env.FORWARDER_MAX_QUALITY_EVENTS) || 200
 );
+const { serverDataPath } = require("../utils/dataPaths");
 const QUALITY_INCIDENTS_FILE = process.env.FORWARDER_QUALITY_INCIDENTS_FILE
     ? path.resolve(process.env.FORWARDER_QUALITY_INCIDENTS_FILE)
-    : path.join(__dirname, "../../data/quality_incidents.json");
+    : serverDataPath("quality_incidents.json");
 
 function loadQualityEvents() {
     try {

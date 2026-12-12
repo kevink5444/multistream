@@ -7,15 +7,13 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const bcrypt = require("bcryptjs");
+const { appDataPath } = require("../utils/dataPaths");
 
 /* =========================================================
    USERS DATA FILE
    ========================================================= */
 
-const USERS_FILE = path.join(
-  __dirname,
-  "../data/users.json"
-);
+const USERS_FILE = appDataPath("users.json");
 const ENV_FILE = path.resolve(__dirname, "../../.env");
 /* =========================================================
    ENSURE USERS FILE EXISTS

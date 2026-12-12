@@ -6,13 +6,13 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { appDataDirectory: DATA_DIRECTORY, serverDataDirectory: LEGACY_DATA_DIRECTORY } = require("../utils/dataPaths");
 
 /* =========================================================
    CONFIGURATION
    ========================================================= */
 
-const DATA_DIRECTORY = path.join(__dirname, "../data");
-const LEGACY_DATA_DIRECTORY = path.join(__dirname, "../../data");
+
 
 const TOKEN_FILE = path.join(
   DATA_DIRECTORY,

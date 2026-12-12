@@ -5,12 +5,13 @@
 
 const fs = require("fs");
 const path = require("path");
+const { appDataPath, ensureAppDataDirectory } = require("../utils/dataPaths");
 
 /* =========================================================
    DATA STORAGE
    ========================================================= */
 
-const dataPath = path.join(__dirname, "../data/settings.json");
+const dataPath = appDataPath("settings.json");
 
 /* =========================================================
    DEFAULT SETTINGS
@@ -47,6 +48,8 @@ const defaultSettings = {
    ========================================================= */
 
 const readSettings = () => {
+  ensureAppDataDirectory();
+
   if (!fs.existsSync(dataPath)) {
     saveSettings(defaultSettings);
   }
@@ -65,6 +68,8 @@ const readSettings = () => {
    ========================================================= */
 
 const saveSettings = (settings) => {
+  ensureAppDataDirectory();
+
   fs.writeFileSync(
     dataPath,
     JSON.stringify(settings, null, 2),

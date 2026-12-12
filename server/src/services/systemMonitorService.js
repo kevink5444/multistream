@@ -7,13 +7,9 @@ const path = require("path");
 const os = require("os");
 
 const systemEventService = require("./systemEventService");
+const { appDataDirectory: dataDirectory, appDataPath } = require("../utils/dataPaths");
 
-const dataDirectory = path.join(__dirname, "../data");
-
-const statePath = path.join(
-  dataDirectory,
-  "system_state.json"
-);
+const statePath = appDataPath("system_state.json");
 
 /* =========================================================
    SERVER START TIME
