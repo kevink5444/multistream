@@ -238,16 +238,9 @@ export default function PublicLegalPage({ type }) {
 
   return (
     <main className="ms-site ms-legal-page">
-      <div className="ms-topline" aria-label="MultiStreams">
-        <span><i />{isEnglish ? "LIVE STREAMING MULTI-PLATFORM, MADE SIMPLER" : "LIVE STREAMING MULTI-PLATFORM, LEBIH SEDERHANA"}</span>
-        <span>{isEnglish ? "READY FOR YOUR NEXT LIVE SESSION" : "SIAP UNTUK SESI LIVE BERIKUTNYA"} ↗</span>
-      </div>
       <div className="ms-container">
         <header className="ms-legal-header">
-          <Link className="ms-brand ms-legal-brand" to="/">
-            <span className="ms-brand-mark" aria-hidden="true"><span /><span /><span /></span>
-            <span>multi<span>streams</span></span>
-          </Link>
+          <Link className="ms-legal-brand" to="/">MultiStreams</Link>
           <nav aria-label={isEnglish ? "Main navigation" : "Navigasi utama"}>
             <Link to="/">{isEnglish ? "Home" : "Beranda"}</Link>
             <Link to="/login">{isEnglish ? "Sign in" : "Masuk"}</Link>

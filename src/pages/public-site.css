@@ -92,3 +92,32 @@ html[data-theme="light"] .public-auth-card h2,
 html[data-theme="light"] .public-auth-card h3{color:#172b43!important}
 html[data-theme="light"] .public-auth-card a,
 html[data-theme="light"] .public-auth-card button:not([type="submit"]){color:#2563b9}
+
+
+/* Dedicated legal links in the public landing-page footer */
+.ms-footer-legal .ms-footer-legal-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 174px;
+  padding: 10px 12px;
+  border: 1px solid rgba(103, 190, 225, .22);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(30, 91, 130, .18), rgba(16, 31, 49, .42));
+  color: #c4d4e7;
+  font-size: 11px;
+  transition: border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease;
+}
+.ms-footer-legal .ms-footer-legal-link span { color: #65c9ed; }
+.ms-footer-legal .ms-footer-legal-link:hover {
+  border-color: rgba(101, 201, 237, .65);
+  background: rgba(44, 129, 166, .2);
+  color: #fff;
+  transform: translateY(-1px);
+}
+@media (max-width: 760px) {
+  .ms-footer-main { flex-direction: column; gap: 28px; }
+  .ms-footer-links { flex-wrap: wrap; gap: 28px; }
+  .ms-footer-legal .ms-footer-legal-link { min-width: 160px; }
+}
