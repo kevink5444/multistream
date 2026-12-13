@@ -1,69 +1,40 @@
 .ms-legal-page {
   min-height: 100vh;
-  padding: 28px 0 72px;
+  padding: 0 0 72px;
+  background: radial-gradient(ellipse at 78% 12%, rgba(25,91,164,.16), transparent 34%), linear-gradient(180deg,#08101d 0%,#070b13 42%,#070b13 100%);
+  color: #f3f7ff;
+  font-family: Manrope, Inter, system-ui, sans-serif;
 }
+.ms-legal-page .ms-topline { height: 32px; }
 .ms-legal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 10px 0 28px;
-  border-bottom: 1px solid var(--ms-border, rgba(128,128,128,.22));
+  min-height: 76px; display:flex; align-items:center; justify-content:space-between;
+  gap:24px; border-bottom:1px solid rgba(160,190,225,.13);
 }
-.ms-legal-brand {
-  color: inherit;
-  font-size: 1.15rem;
-  font-weight: 800;
-  text-decoration: none;
-  letter-spacing: -.03em;
+.ms-legal-brand { flex-shrink:0; text-decoration:none; }
+.ms-legal-brand > span:last-child { color:#f4f8ff; }
+.ms-legal-brand > span:last-child > span { color:#65c9ed; }
+.ms-legal-header nav,.ms-legal-footer { display:flex; flex-wrap:wrap; align-items:center; gap:24px; }
+.ms-legal-header nav a,.ms-legal-footer a {
+  color:#aab8ca; text-decoration:none; font-size:12px; font-weight:700; transition:color .2s ease;
 }
-.ms-legal-header nav,
-.ms-legal-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-.ms-legal-header nav a,
-.ms-legal-footer a {
-  color: inherit;
-  text-decoration: none;
-  opacity: .78;
-}
-.ms-legal-header nav a:hover,
-.ms-legal-footer a:hover { opacity: 1; text-decoration: underline; }
-.ms-legal-content {
-  width: min(100%, 860px);
-  margin: 0 auto;
-  padding: clamp(38px, 7vw, 76px) 0 0;
-}
-.ms-legal-eyebrow {
-  margin: 0 0 14px;
-  font-size: .76rem;
-  font-weight: 800;
-  letter-spacing: .14em;
-  opacity: .7;
-}
-.ms-legal-content h1 {
-  margin: 0;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  line-height: 1.08;
-  letter-spacing: -.045em;
-}
-.ms-legal-intro {
-  max-width: 760px;
-  margin: 22px 0 14px;
-  font-size: 1.08rem;
-  line-height: 1.8;
-  opacity: .84;
-}
-.ms-legal-date { margin: 0 0 42px; font-size: .88rem; opacity: .65; }
-.ms-legal-sections { display: grid; gap: 30px; }
-.ms-legal-sections section { padding-top: 22px; border-top: 1px solid var(--ms-border, rgba(128,128,128,.2)); }
-.ms-legal-sections h2 { margin: 0 0 12px; font-size: 1.16rem; letter-spacing: -.015em; }
-.ms-legal-sections p { margin: 0 0 12px; line-height: 1.8; opacity: .84; }
-.ms-legal-footer { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--ms-border, rgba(128,128,128,.2)); }
-@media (max-width: 600px) {
-  .ms-legal-page { padding-top: 16px; }
-  .ms-legal-header { align-items: flex-start; flex-direction: column; gap: 14px; }
-  .ms-legal-content { padding-top: 38px; }
+.ms-legal-header nav a:hover,.ms-legal-footer a:hover { color:#65c9ed; }
+.ms-legal-content { width:min(100%,900px); margin:0 auto; padding:clamp(48px,7vw,82px) 0 0; }
+.ms-legal-eyebrow { display:flex; align-items:center; gap:9px; margin:0 0 17px; color:#65c9e7; font:500 10px 'DM Mono',monospace; letter-spacing:.16em; }
+.ms-legal-content h1 { max-width:850px; margin:0; color:#f3f7ff; font-size:clamp(2.35rem,5.5vw,4.4rem); font-weight:800; line-height:1.04; letter-spacing:-.065em; }
+.ms-legal-intro { max-width:780px; margin:24px 0 15px; color:#9bacc1; font-size:clamp(.98rem,1.5vw,1.08rem); line-height:1.9; }
+.ms-legal-date { margin:0 0 44px; color:#7187a0; font:10px 'DM Mono',monospace; letter-spacing:.04em; }
+.ms-legal-sections { display:grid; gap:0; border-top:1px solid rgba(160,190,225,.13); }
+.ms-legal-sections section { padding:25px 0 27px; border-bottom:1px solid rgba(160,190,225,.13); }
+.ms-legal-sections h2 { margin:0 0 14px; color:#eaf2fc; font-size:1.16rem; font-weight:700; letter-spacing:-.025em; }
+.ms-legal-sections p { max-width:850px; margin:0 0 13px; color:#9bacc1; font-size:.94rem; line-height:1.9; }
+.ms-legal-sections p:last-child { margin-bottom:0; }
+.ms-legal-footer { margin-top:30px; padding-top:23px; border-top:1px solid rgba(160,190,225,.13); }
+@media (max-width:600px) {
+  .ms-legal-page .ms-topline { padding:0 16px; font-size:8px; letter-spacing:.06em; }
+  .ms-legal-page .ms-topline span:last-child { display:none; }
+  .ms-legal-header { min-height:68px; }
+  .ms-legal-header nav { gap:15px; }
+  .ms-legal-content { padding-top:42px; }
+  .ms-legal-content h1 { font-size:clamp(2.2rem,10vw,3.2rem); }
+  .ms-legal-sections p { font-size:.9rem; }
 }

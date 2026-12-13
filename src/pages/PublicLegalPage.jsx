@@ -13,7 +13,7 @@ const content = {
       sections: [
         ["1. Informasi yang kami tangani", [
           "Informasi akun seperti nama atau identitas profil, alamat email, serta informasi autentikasi yang diperlukan untuk mengelola akun.",
-          "Informasi integrasi platform, termasuk data otorisasi dan token yang diberikan ketika Anda menghubungkan akun Google/YouTube atau platform lain yang didukung.",
+          "Informasi integrasi platform yang Anda hubungkan. YouTube dan Facebook dapat melibatkan data otorisasi dan token apabila Anda menggunakan fitur koneksi akun yang tersedia. Tujuan Instagram dan TikTok dapat dikonfigurasi menggunakan URL RTMP dan stream key tujuan yang Anda masukkan sendiri.",
           "Informasi konfigurasi streaming, seperti sumber RTMP, URL dan stream key tujuan, pilihan platform, serta pengaturan distribusi yang Anda simpan.",
           "Informasi operasional seperti status koneksi, riwayat streaming, aktivitas akun, catatan kesalahan, dan data teknis perangkat atau koneksi yang tercatat ketika diperlukan untuk keamanan dan pemecahan masalah."
         ]],
@@ -23,10 +23,11 @@ const content = {
           "Mendiagnosis gangguan, menjaga keamanan layanan, mencegah penyalahgunaan, dan memberikan bantuan teknis.",
           "Memenuhi kewajiban hukum yang berlaku. Kami tidak menjual data pribadi Anda."
         ]],
-        ["3. Google API dan YouTube", [
-          "Jika Anda menghubungkan Google atau YouTube, MultiStreams menggunakan data yang diizinkan melalui proses OAuth hanya untuk menjalankan fitur yang Anda minta, seperti mengelola konfigurasi dan siaran YouTube Live.",
-          "Penggunaan dan pemrosesan data yang berasal dari Google API tunduk pada Google API Services User Data Policy, termasuk persyaratan Limited Use yang berlaku. Kami tidak menggunakan data Google untuk iklan, dan tidak mengizinkan manusia membaca data tersebut kecuali jika diperlukan untuk dukungan yang Anda minta, keamanan, kepatuhan hukum, atau keadaan lain yang secara tegas diizinkan oleh kebijakan Google.",
-          "Anda dapat mencabut akses aplikasi melalui pengaturan keamanan Akun Google. Pencabutan akses dapat menghentikan fitur yang memerlukan koneksi Google."
+        ["3. Integrasi platform pihak ketiga", [
+          "MultiStreams mendukung pengelolaan siaran ke YouTube, Facebook, Instagram, dan TikTok sesuai fitur yang tersedia pada akun dan versi layanan Anda. YouTube dan Facebook dapat menggunakan proses otorisasi akun apabila fitur koneksi tersebut tersedia dan Anda memilih untuk menggunakannya.",
+          "Untuk Instagram dan TikTok, konfigurasi tujuan streaming dapat dilakukan secara manual dengan memasukkan URL RTMP dan stream key yang diberikan oleh platform terkait. Kredensial tersebut digunakan untuk meneruskan siaran ke tujuan yang Anda pilih; konfigurasi manual tersebut bukan proses OAuth.",
+          "Jika Anda menghubungkan Google/YouTube melalui OAuth, akses dan penggunaan data Google API tunduk pada Google API Services User Data Policy, termasuk persyaratan Limited Use yang berlaku. Data Google hanya digunakan untuk menyediakan fitur yang Anda minta dan tidak digunakan untuk iklan. Akses manusia dibatasi pada keadaan yang diperlukan dan diizinkan oleh kebijakan Google, seperti dukungan yang Anda minta, keamanan, atau kepatuhan hukum.",
+          "Anda dapat mencabut otorisasi melalui pengaturan keamanan akun platform terkait. Pencabutan akses dapat menonaktifkan fitur yang memerlukan koneksi tersebut."
         ]],
         ["4. Kredensial streaming dan keamanan", [
           "URL dan stream key RTMP merupakan informasi sensitif. Simpan dan gunakan hanya pada perangkat serta layanan yang Anda percayai. Jangan membagikannya kepada pihak yang tidak berwenang.",
@@ -64,7 +65,7 @@ const content = {
       intro: "Dengan membuat akun atau menggunakan MultiStreams, Anda menyetujui ketentuan berikut. Jika Anda tidak menyetujuinya, jangan gunakan layanan.",
       sections: [
         ["1. Ruang lingkup layanan", [
-          "MultiStreams menyediakan perangkat lunak untuk mengelola sumber streaming dan meneruskan siaran langsung ke platform atau tujuan RTMP yang dipilih pengguna. Fitur yang tersedia dapat berbeda menurut versi aplikasi, platform pihak ketiga, dan konfigurasi akun."
+          "MultiStreams menyediakan perangkat lunak untuk mengelola sumber streaming dan meneruskan siaran langsung ke YouTube, Facebook, Instagram, TikTok, serta tujuan RTMP khusus yang dipilih pengguna. Metode koneksi berbeda menurut platform: fitur otorisasi akun tersedia pada integrasi tertentu, sedangkan Instagram dan TikTok dapat menggunakan URL RTMP serta stream key yang dimasukkan secara manual. Fitur yang tersedia dapat berbeda menurut versi aplikasi, platform pihak ketiga, dan konfigurasi akun."
         ]],
         ["2. Akun dan keamanan", [
           "Anda wajib memberikan informasi akun yang akurat, menjaga kerahasiaan kata sandi dan kredensial, serta bertanggung jawab atas aktivitas yang berlangsung melalui akun Anda.",
@@ -117,7 +118,7 @@ const content = {
       sections: [
         ["1. Information we handle", [
           "Account information such as your name or profile identifier, email address, and authentication information needed to manage your account.",
-          "Platform integration information, including authorization data and tokens granted when you connect Google/YouTube or another supported platform.",
+          "Information about the platform integrations you connect. YouTube and Facebook may involve authorization data and tokens when you use an available account-connection feature. Instagram and TikTok destinations may be configured using the RTMP URL and destination stream key that you enter.",
           "Streaming configuration information, such as source RTMP details, destination URLs and stream keys, selected platforms, and distribution settings you save.",
           "Operational information such as connection status, streaming history, account activity, error records, and technical device or connection data recorded when needed for security and troubleshooting."
         ]],
@@ -127,10 +128,11 @@ const content = {
           "To diagnose issues, secure the service, prevent abuse, and provide technical support.",
           "To comply with applicable legal obligations. We do not sell your personal data."
         ]],
-        ["3. Google APIs and YouTube", [
-          "If you connect Google or YouTube, MultiStreams uses data authorized through OAuth only to provide the features you request, such as managing YouTube Live configurations and broadcasts.",
-          "Our access to and use of Google API data is subject to the Google API Services User Data Policy, including applicable Limited Use requirements. We do not use Google data for advertising or allow human access unless needed for user-requested support, security, legal compliance, or another circumstance expressly permitted by Google's policy.",
-          "You can revoke the application's access through your Google Account security settings. Revoking access may disable features that require the Google connection."
+        ["3. Third-party platform integrations", [
+          "MultiStreams supports streaming management for YouTube, Facebook, Instagram, and TikTok, subject to the features available for your account and service version. YouTube and Facebook may use an account-authorization flow when that connection feature is available and you choose to use it.",
+          "For Instagram and TikTok, a streaming destination may be configured manually using the RTMP URL and stream key supplied by the relevant platform. These credentials forward your broadcast to the destination you select; a manual RTMP configuration is not an OAuth authorization flow.",
+          "If you connect Google/YouTube through OAuth, access to and use of Google API data is subject to the Google API Services User Data Policy, including applicable Limited Use requirements. Google data is used only to provide the features you request and is not used for advertising. Human access is limited to circumstances necessary and permitted by Google policy, such as user-requested support, security, or legal compliance.",
+          "You may revoke authorization through the relevant platform account settings. Revoking access may disable features that require that connection."
         ]],
         ["4. Streaming credentials and security", [
           "RTMP URLs and stream keys are sensitive information. Keep them on devices and services you trust and do not share them with unauthorized people.",
@@ -168,7 +170,7 @@ const content = {
       intro: "By creating an account or using MultiStreams, you agree to these Terms. If you do not agree, do not use the service.",
       sections: [
         ["1. Service scope", [
-          "MultiStreams provides software for managing streaming sources and forwarding live broadcasts to platforms or RTMP destinations selected by users. Available features may vary by application version, third-party platform, and account configuration."
+          "MultiStreams provides software for managing streaming sources and forwarding live broadcasts to YouTube, Facebook, Instagram, TikTok, and custom RTMP destinations selected by users. Connection methods vary by platform: account authorization is available for certain integrations, while Instagram and TikTok may use RTMP URLs and stream keys entered manually. Available features may vary by application version, third-party platform, and account configuration."
         ]],
         ["2. Accounts and security", [
           "You must provide accurate account information, keep your password and credentials confidential, and are responsible for activity carried out through your account.",
@@ -236,9 +238,16 @@ export default function PublicLegalPage({ type }) {
 
   return (
     <main className="ms-site ms-legal-page">
+      <div className="ms-topline" aria-label="MultiStreams">
+        <span><i />{isEnglish ? "LIVE STREAMING MULTI-PLATFORM, MADE SIMPLER" : "LIVE STREAMING MULTI-PLATFORM, LEBIH SEDERHANA"}</span>
+        <span>{isEnglish ? "READY FOR YOUR NEXT LIVE SESSION" : "SIAP UNTUK SESI LIVE BERIKUTNYA"} ↗</span>
+      </div>
       <div className="ms-container">
         <header className="ms-legal-header">
-          <Link className="ms-legal-brand" to="/">MultiStreams</Link>
+          <Link className="ms-brand ms-legal-brand" to="/">
+            <span className="ms-brand-mark" aria-hidden="true"><span /><span /><span /></span>
+            <span>multi<span>streams</span></span>
+          </Link>
           <nav aria-label={isEnglish ? "Main navigation" : "Navigasi utama"}>
             <Link to="/">{isEnglish ? "Home" : "Beranda"}</Link>
             <Link to="/login">{isEnglish ? "Sign in" : "Masuk"}</Link>
