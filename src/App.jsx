@@ -17,6 +17,7 @@ import DashboardLayout from "./layouts/DashboardLayout";
 import YouTubeOAuthCallback from "./pages/YouTubeOAuthCallback";
 import FacebookOAuthCallback from "./pages/FacebookOAuthCallback";
 import LandingPage from "./pages/LandingPage";
+import PublicLegalPage from "./pages/PublicLegalPage";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
@@ -338,7 +339,16 @@ function handleProfileUpdated(updatedUser) {
     location.pathname.startsWith("/oauth/youtube") ||
     location.pathname.startsWith("/oauth/facebook");
 
-  if (isLoading && !isOAuthPage && location.pathname !== "/") {
+  const isPublicLegalPage =
+    location.pathname === "/privacy-policy" ||
+    location.pathname === "/terms-of-service";
+
+  if (
+    isLoading &&
+    !isOAuthPage &&
+    !isPublicLegalPage &&
+    location.pathname !== "/"
+  ) {
     return <LoadingPage />;
   }
 
@@ -473,7 +483,18 @@ function handleProfileUpdated(updatedUser) {
       />
 
 
-            {/* PROTECTED ROUTES */}
+            {/* PUBLIC LEGAL PAGES */}
+
+      <Route
+        path="/privacy-policy"
+        element={<PublicLegalPage type="privacy" />}
+      />
+      <Route
+        path="/terms-of-service"
+        element={<PublicLegalPage type="terms" />}
+      />
+
+      {/* PROTECTED ROUTES */}
 
       <Route
         path="/*"
