@@ -22,6 +22,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import VerifyEmailChange from "./pages/VerifyEmailChange";
 import YouTubeOAuthConnecting from "./pages/YouTubeOAuthConnecting";
 import FacebookOAuthConnecting from "./pages/FacebookOAuthConnecting";
 import { getCurrentUser } from "./services/authService";
@@ -347,7 +348,8 @@ function handleProfileUpdated(updatedUser) {
     isLoading &&
     !isOAuthPage &&
     !isPublicLegalPage &&
-    location.pathname !== "/"
+    location.pathname !== "/" &&
+    location.pathname !== "/verify-email-change"
   ) {
     return <LoadingPage />;
   }
@@ -445,6 +447,8 @@ function handleProfileUpdated(updatedUser) {
           )
           }
       />
+
+      <Route path="/verify-email-change" element={<VerifyEmailChange />} />
 
       {/* RESET PASSWORD */}
 

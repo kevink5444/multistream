@@ -577,10 +577,12 @@ const handleCallback = (payload) => {
 
   // Apply the grant before marking payment paid. The grant service stores
   // merchantOrderId as an idempotency key, so callback retries are safe.
-  channelLimitGrantService.applyPaidSubscriptionGrant({
+  const appliedGrant = channelLimitGrantService.applyPaidSubscriptionGrant({
     userId: payment.userId,
     paymentId: merchantOrderId,
   });
+  const appliedPeriod = appliedGrant?.appliedPaymentPeriod ||
+    (appliedGrant?.paymentPeriods || []).find((item) => item.paymentId === merchantOrderId) || null;
 
   const latest = readPayments();
   const latestIndex = latest.findIndex((item) => item.merchantOrderId === merchantOrderId);
@@ -592,6 +594,8 @@ const handleCallback = (payload) => {
     providerReference: payload.reference || latest[latestIndex].providerReference,
     providerPaymentId: payload.publisherOrderId || latest[latestIndex].providerPaymentId || null,
     paidAt: latest[latestIndex].paidAt || now,
+    subscriptionPeriodStart: latest[latestIndex].subscriptionPeriodStart || appliedPeriod?.periodStart || null,
+    subscriptionPeriodEnd: latest[latestIndex].subscriptionPeriodEnd || appliedPeriod?.periodEnd || null,
     updatedAt: now,
   };
   savePayments(latest);

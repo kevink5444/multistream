@@ -11,6 +11,9 @@ const settingsService = require("../services/settingsService");
 
 const getSettings = (req, res) => {
   try {
+    if (req.session?.user?.role !== "admin") {
+      return res.status(403).json({ success: false, message: "Admin access required." });
+    }
     const settings = settingsService.getSettings();
 
     return res.status(200).json({
@@ -35,6 +38,9 @@ const getSettings = (req, res) => {
 
 const updateSettings = (req, res) => {
   try {
+    if (req.session?.user?.role !== "admin") {
+      return res.status(403).json({ success: false, message: "Admin access required." });
+    }
     const settingsData = req.body;
 
     if (
@@ -73,6 +79,9 @@ const updateSettings = (req, res) => {
 
 const resetSettings = (req, res) => {
   try {
+    if (req.session?.user?.role !== "admin") {
+      return res.status(403).json({ success: false, message: "Admin access required." });
+    }
     const settings = settingsService.resetSettings();
 
     return res.status(200).json({

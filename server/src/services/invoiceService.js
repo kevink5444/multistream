@@ -44,16 +44,15 @@ const getInvoiceData = (merchantOrderId) => {
 
   const user = authService.findUserById(payment.userId);
   const grants = channelLimitGrantService.getUserGrants(payment.userId);
+  const paymentId = String(payment.referenceId || payment.merchantOrderId);
   const grant = grants.find((item) =>
     item.subscriptionKey === payment.planId &&
-    Array.isArray(item.paymentIds) &&
-    item.paymentIds.includes(String(payment.referenceId || payment.merchantOrderId))
-  ) || grants.find((item) =>
-    item.subscriptionKey === payment.planId &&
-    item.lastPaymentId === String(payment.referenceId || payment.merchantOrderId)
-  ) || grants.find((item) =>
-    item.subscriptionKey === payment.planId && item.status !== "revoked"
+    ((Array.isArray(item.paymentIds) && item.paymentIds.includes(paymentId)) ||
+      item.lastPaymentId === paymentId)
   );
+  const grantPeriod = grant?.paymentPeriods?.find((item) => item.paymentId === paymentId) || null;
+  const periodStart = payment.subscriptionPeriodStart || grantPeriod?.periodStart || null;
+  const periodEnd = payment.subscriptionPeriodEnd || grantPeriod?.periodEnd || null;
 
   return {
     payment,
@@ -61,6 +60,8 @@ const getInvoiceData = (merchantOrderId) => {
       id: payment.userId, name: "Pelanggan", email: "",
     },
     grant,
+    periodStart,
+    periodEnd,
     invoiceNumber: makeInvoiceNumber(payment),
   };
 };
@@ -113,9 +114,10 @@ const buildPdf = (lines) => {
   text(`Metode pembayaran: ${lines.paymentMethod}`, 52, 360, 9);
   text(`Referensi penyedia: ${lines.providerReference}`, 52, 344, 9);
 
-  if (lines.expiresAt) {
+  if (lines.periodStart || lines.expiresAt) {
     text("PERIODE LANGGANAN", 52, 310, 9, true);
-    text(`Aktif sampai: ${lines.expiresAt}`, 52, 293, 10);
+    text(`Mulai: ${lines.periodStart || "Belum tercatat"}`, 52, 293, 10);
+    text(`Berakhir: ${lines.expiresAt || "Belum tercatat"}`, 52, 276, 10);
   }
 
   line(52, 70, 543, 70);
@@ -149,7 +151,7 @@ const buildPdf = (lines) => {
 
 const generateInvoicePdf = async (merchantOrderId) => {
   const data = getInvoiceData(merchantOrderId);
-  const { payment, user, grant, invoiceNumber } = data;
+  const { payment, user, periodStart, periodEnd, invoiceNumber } = data;
   const buffer = buildPdf({
     invoiceNumber,
     paidAt: formatDate(payment.paidAt),
@@ -161,16 +163,21 @@ const generateInvoicePdf = async (merchantOrderId) => {
     orderId: payment.referenceId || payment.merchantOrderId,
     paymentMethod: payment.paymentMethod || "Duitku",
     providerReference: payment.providerReference || "-",
-    expiresAt: grant?.expiresAt ? formatDate(grant.expiresAt) : null,
+    periodStart: periodStart ? formatDate(periodStart) : null,
+    expiresAt: periodEnd ? formatDate(periodEnd) : null,
   });
   return { buffer, ...data };
 };
 
+const invoiceEmailInFlight = new Map();
 const sendPaidInvoiceEmail = async (merchantOrderId) => {
-  const data = getInvoiceData(merchantOrderId);
+  const key = String(merchantOrderId);
+  if (invoiceEmailInFlight.has(key)) return invoiceEmailInFlight.get(key);
+  const task = (async () => {
+  const data = getInvoiceData(key);
   if (data.payment.invoiceEmailSentAt) return { alreadySent: true };
 
-  const generated = await generateInvoicePdf(merchantOrderId);
+  const generated = await generateInvoicePdf(key);
   if (!generated.user.email) throw new Error("Email pelanggan tidak tersedia.");
   await emailService.sendPaymentInvoiceEmail({
     email: generated.user.email,
@@ -180,8 +187,12 @@ const sendPaidInvoiceEmail = async (merchantOrderId) => {
     currency: generated.payment.currency,
     pdfBuffer: generated.buffer,
   });
-  paymentService.markInvoiceEmailSent(merchantOrderId);
+  paymentService.markInvoiceEmailSent(key);
   return { sent: true, invoiceNumber: generated.invoiceNumber };
+  })();
+  invoiceEmailInFlight.set(key, task);
+  try { return await task; }
+  finally { invoiceEmailInFlight.delete(key); }
 };
 
 const processPendingInvoiceEmails = async () => {

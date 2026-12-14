@@ -314,12 +314,31 @@ const sendPaymentInvoiceEmail = async ({
   });
 };
 
+
+/* =========================================================
+   EMAIL CHANGE VERIFICATION
+   ========================================================= */
+const sendEmailChangeVerification = async ({ email, name, verificationUrl }) => {
+  if (!email || !verificationUrl) throw new Error('Email and verification URL are required.');
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) throw new Error('SMTP configuration is incomplete.');
+  const safeName = escapeHtml(name || 'User');
+  const safeUrl = escapeHtml(verificationUrl);
+  return transporter.sendMail({
+    from: process.env.SMTP_FROM || process.env.SMTP_USER,
+    to: email,
+    subject: 'Verify your new MultiStream email address',
+    text: `Hello ${name || 'User'},\n\nConfirm your new MultiStream email address using this link:\n${verificationUrl}\n\nThis link expires in 30 minutes. If you did not request this change, you can ignore this email.`,
+    html: `<div style="font-family:Arial,sans-serif;background:#09090f;color:#fff;padding:32px"><div style="max-width:520px;margin:auto;background:#11111b;border:1px solid #272733;border-radius:16px;padding:32px"><h1>MultiStream</h1><h2>Verify your new email</h2><p>Hello ${safeName},</p><p>Click below to confirm this email address for your MultiStream account.</p><p><a href="${safeUrl}" style="display:inline-block;background:#635bff;color:#fff;text-decoration:none;padding:13px 20px;border-radius:9px">Verify Email Address</a></p><p style="color:#a1a1aa">This link expires in 30 minutes. Your current email remains unchanged until verification succeeds.</p><p style="color:#71717a;font-size:12px">If you did not request this change, you can ignore this message.</p></div></div>`,
+  });
+};
+
 /* =========================================================
    EXPORT
    ========================================================= */
 
 module.exports = {
   sendPasswordResetEmail,
+  sendEmailChangeVerification,
   sendSubscriptionReminderEmail,
   sendPaymentInvoiceEmail,
 };

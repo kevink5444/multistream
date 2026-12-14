@@ -7,13 +7,14 @@ const router = express.Router();
 
 const settingsController = require("../controllers/settingsController");
 const { requireAuth } = require("../middleware/authMiddleware");
+const { requireAdmin } = require("../middleware/adminMiddleware");
 
 /* =========================================================
    AUTHENTICATION
    ========================================================= */
 
-// Semua endpoint Settings wajib login
-router.use(requireAuth);
+// Seluruh konfigurasi aplikasi hanya dapat diakses Admin.
+router.use(requireAuth, requireAdmin);
 
 /* =========================================================
    GET SETTINGS

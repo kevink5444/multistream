@@ -786,6 +786,56 @@ const resetPassword = async ({
   return true;
 };
 
+
+/* =========================================================
+   EMAIL CHANGE VERIFICATION
+   ========================================================= */
+const createEmailChangeRequest = async ({ id, newEmail, currentPassword, tokenHash, expiresAt }) => {
+  if (!id || !newEmail || !currentPassword || !tokenHash || !expiresAt) throw new Error('All email change fields are required.');
+  const normalizedEmail = String(newEmail).trim().toLowerCase();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(normalizedEmail)) throw new Error('Invalid email address.');
+  const users = getAllUsers();
+  const index = users.findIndex(user => user.id === id);
+  if (index < 0) throw new Error('User not found.');
+  const user = users[index];
+  if (!(await bcrypt.compare(currentPassword, user.passwordHash))) throw new Error('Current password is incorrect.');
+  if (normalizedEmail === String(user.email).toLowerCase()) throw new Error('The new email is the same as your current email.');
+  if (users.some((item, i) => i !== index && String(item.email).toLowerCase() === normalizedEmail)) throw new Error('Email is already registered.');
+  users[index] = { ...user, pendingEmailChange: { email: normalizedEmail, tokenHash, expiresAt, requestedAt: new Date().toISOString() } };
+  saveUsers(users);
+  return { id: user.id, name: user.name, email: user.email, pendingEmail: normalizedEmail };
+};
+
+const cancelEmailChangeRequest = (id) => {
+  const users = getAllUsers();
+  const index = users.findIndex(user => user.id === id);
+  if (index < 0) return false;
+  delete users[index].pendingEmailChange;
+  saveUsers(users);
+  return true;
+};
+
+const confirmEmailChange = ({ tokenHash }) => {
+  const users = getAllUsers();
+  const index = users.findIndex(user => user.pendingEmailChange?.tokenHash === tokenHash);
+  if (index < 0) throw new Error('Verification link is invalid or has already been used.');
+  const user = users[index];
+  const pending = user.pendingEmailChange;
+  if (!pending.expiresAt || new Date(pending.expiresAt).getTime() <= Date.now()) {
+    delete users[index].pendingEmailChange;
+    saveUsers(users);
+    throw new Error('Verification link has expired. Please request a new one.');
+  }
+  const conflict = users.some((item, i) => i !== index && String(item.email).toLowerCase() === String(pending.email).toLowerCase());
+  if (conflict) throw new Error('This email address is no longer available.');
+  users[index] = { ...user, email: pending.email, updatedAt: new Date().toISOString() };
+  delete users[index].pendingEmailChange;
+  saveUsers(users);
+  const updated = users[index];
+  return { id: updated.id, name: updated.name, email: updated.email, role: updated.role, channelLimit: updated.channelLimit, status: updated.status, createdAt: updated.createdAt, updatedAt: updated.updatedAt };
+};
+
 /* =========================================================
    EXPORT SERVICE
    ========================================================= */
@@ -799,6 +849,9 @@ module.exports = {
   verifyPassword,
   syncAdminFromEnv,
   updatePassword,
+  createEmailChangeRequest,
+  cancelEmailChangeRequest,
+  confirmEmailChange,
   createPasswordResetToken,
   resetPassword,
 };

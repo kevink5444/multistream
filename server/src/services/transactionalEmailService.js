@@ -23,9 +23,11 @@ const write = (rows) => {
   catch (e) { if (fs.existsSync(temp)) fs.unlinkSync(temp); throw e; }
 };
 const enqueue = ({ eventId, event, payment, user }) => {
-  if (!eventId || !event || !payment || !user?.email) return false;
+  if (!eventId || !event || !payment || !user) return false;
+  // Successful-payment customer email is sent by invoiceService with the PDF.
+  // Keep the durable outbox event for Admin only to avoid duplicate customer mail.
   const recipients = [
-    { role: "customer", email: String(user.email).trim(), name: user.name || "Pelanggan" },
+    ...(event === "payment_paid" ? [] : [{ role: "customer", email: String(user.email).trim(), name: user.name || "Pelanggan" }]),
     { role: "admin", email: ADMIN_EMAIL, name: "Administrator MultiStream" },
   ].filter(x => x.email);
   const rows = read(); let changed = false;

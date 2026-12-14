@@ -237,137 +237,69 @@ const getCurrentUser = (req, res) => {
 
 const updateProfile = async (req, res) => {
   try {
-    const {
-      name,
-      currentPassword,
-      newPassword,
-      confirmPassword,
-    } = req.body;
-
+    const { currentPassword, newPassword, confirmPassword } = req.body || {};
     const userId = req.session.user?.id;
-
-    if (!userId) {
-      return res.status(401).json({
-        success: false,
-        message: "Unauthorized.",
-      });
+    if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized.' });
+    if (Object.keys(req.body || {}).some(key => !['currentPassword', 'newPassword', 'confirmPassword'].includes(key))) {
+      return res.status(400).json({ success: false, message: 'Only password changes are allowed through this endpoint.' });
     }
-
-    if (
-      typeof name !== "string" ||
-      !name.trim()
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "Name is required.",
-      });
+    if (typeof currentPassword !== 'string' || !currentPassword || typeof newPassword !== 'string' || !newPassword || typeof confirmPassword !== 'string' || !confirmPassword) {
+      return res.status(400).json({ success: false, message: 'All password fields are required.' });
     }
-
-    const trimmedName = name.trim();
-
-    if (trimmedName.length < 2) {
-      return res.status(400).json({
-        success: false,
-        message: "Name must be at least 2 characters.",
-      });
-    }
-
-    if (trimmedName.length > 50) {
-      return res.status(400).json({
-        success: false,
-        message: "Name cannot exceed 50 characters.",
-      });
-    }
-
-    const passwordChangeRequested =
-      currentPassword !== undefined ||
-      newPassword !== undefined ||
-      confirmPassword !== undefined;
-
-    if (passwordChangeRequested) {
-      if (
-        typeof currentPassword !== "string" ||
-        !currentPassword ||
-        typeof newPassword !== "string" ||
-        !newPassword ||
-        typeof confirmPassword !== "string" ||
-        !confirmPassword
-      ) {
-        return res.status(400).json({
-          success: false,
-          message: "All password fields are required.",
-        });
-      }
-
-      if (newPassword.length < 8) {
-        return res.status(400).json({
-          success: false,
-          message:
-            "New password must be at least 8 characters.",
-        });
-      }
-
-      if (newPassword !== confirmPassword) {
-        return res.status(400).json({
-          success: false,
-          message:
-            "New password and confirmation do not match.",
-        });
-      }
-    }
-
-    // Verify and update password first.
-    if (passwordChangeRequested) {
-      await authService.updatePassword({
-        id: userId,
-        currentPassword,
-        newPassword,
-      });
-    }
-
-    // Update profile name.
-    const updatedUser =
-      authService.updateUserProfile({
-        id: userId,
-        name: trimmedName,
-      });
-
-    req.session.user = updatedUser;
-
-    req.session.save((error) => {
-      if (error) {
-        console.error(
-          "Update Profile Session Error:",
-          error
-        );
-
-        return res.status(500).json({
-          success: false,
-          message:
-            "Profile updated, but session could not be saved.",
-        });
-      }
-
-      return res.status(200).json({
-        success: true,
-        message: passwordChangeRequested
-          ? "Profile and password updated successfully."
-          : "Profile updated successfully.",
-        data: {
-          user: updatedUser,
-        },
-      });
-    });
+    if (newPassword.length < 8) return res.status(400).json({ success: false, message: 'New password must be at least 8 characters.' });
+    if (newPassword !== confirmPassword) return res.status(400).json({ success: false, message: 'New password and confirmation do not match.' });
+    await authService.updatePassword({ id: userId, currentPassword, newPassword });
+    return res.status(200).json({ success: true, message: 'Password updated successfully.', data: { user: req.session.user } });
   } catch (error) {
-    console.error("Update Profile Error:", error);
-
-    return res.status(400).json({
-      success: false,
-      message: error.message,
-    });
+    console.error('Update Password Error:', error);
+    return res.status(400).json({ success: false, message: error.message });
   }
 };
 
+const requestEmailChange = async (req, res) => {
+  try {
+    const { newEmail, currentPassword } = req.body || {};
+    if (req.session.user?.role === "admin") {
+      return res.status(403).json({ success: false, message: "Administrator email is managed through server configuration." });
+    }
+    if (typeof newEmail !== 'string' || typeof currentPassword !== 'string' || !newEmail.trim() || !currentPassword) {
+      return res.status(400).json({ success: false, message: 'New email and current password are required.' });
+    }
+    const token = require('crypto').randomBytes(32).toString('hex');
+    const tokenHash = require('crypto').createHash('sha256').update(token).digest('hex');
+    const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+    const pending = await authService.createEmailChangeRequest({ id: req.session.user.id, newEmail, currentPassword, tokenHash, expiresAt });
+    const frontendUrl = String(process.env.FRONTEND_URL || process.env.APP_URL || 'https://multistreams.id').replace(/\/+$/, '');
+    const verificationUrl = `${frontendUrl}/verify-email-change?token=${encodeURIComponent(token)}`;
+    try {
+      await emailService.sendEmailChangeVerification({ email: pending.pendingEmail, name: pending.name, verificationUrl });
+    } catch (mailError) {
+      console.error('Email Change Verification Delivery Error:', mailError);
+      // Invalidate the pending request if delivery fails.
+      authService.cancelEmailChangeRequest?.(req.session.user.id);
+      return res.status(503).json({ success: false, message: 'Verification email could not be sent. Please check email service configuration and try again.' });
+    }
+    return res.status(200).json({ success: true, message: 'Verification link sent to your new email address. Your account email has not changed yet.' });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message });
+  }
+};
+
+const verifyEmailChange = async (req, res) => {
+  try {
+    const { token } = req.body || {};
+    if (typeof token !== 'string' || token.length < 32 || token.length > 256) return res.status(400).json({ success: false, message: 'Invalid verification token.' });
+    const tokenHash = require('crypto').createHash('sha256').update(token).digest('hex');
+    const updatedUser = authService.confirmEmailChange({ tokenHash });
+    if (req.session?.user?.id === updatedUser.id) {
+      req.session.user = updatedUser;
+      await new Promise((resolve, reject) => req.session.save(error => error ? reject(error) : resolve()));
+    }
+    return res.status(200).json({ success: true, message: 'Email address verified and updated successfully.', data: { user: updatedUser } });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message });
+  }
+};
 
 /* =========================================================
    LOGOUT
@@ -550,6 +482,8 @@ module.exports = {
   login,
   getCurrentUser,
   updateProfile,
+  requestEmailChange,
+  verifyEmailChange,
   logout,
   forgotPassword,
   resetPassword,

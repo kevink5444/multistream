@@ -64,6 +64,14 @@ export const api = {
     });
   },
 
+  async requestEmailChange(data) {
+    return apiRequest("/api/auth/email-change/request", { method: "POST", body: JSON.stringify(data) });
+  },
+
+  async verifyEmailChange(token) {
+    return apiRequest("/api/auth/email-change/verify", { method: "POST", body: JSON.stringify({ token }) });
+  },
+
   /* =========================================================
      DESTINATIONS API
      ========================================================= */

@@ -124,6 +124,9 @@ router.put(
   requireAuth,
   authController.updateProfile
 );
+
+router.post("/email-change/request", requireAuth, passwordResetLimiter, authController.requestEmailChange);
+router.post("/email-change/verify", passwordResetLimiter, authController.verifyEmailChange);
 /* =========================================================
    LOGOUT
    POST /api/auth/logout

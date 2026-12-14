@@ -53,21 +53,31 @@ let shuttingDown = false;
    SAFE BACKGROUND MAINTENANCE
 ========================================================= */
 
+let grantMaintenanceInFlight = false;
+let invoiceRetryInFlight = false;
 const runGrantMaintenanceSafely = async () => {
+  if (grantMaintenanceInFlight) return;
+  grantMaintenanceInFlight = true;
   try {
     await channelLimitGrantService.runGrantMaintenance();
   } catch (error) {
     // Keep the HTTP/RTMP services alive if an auxiliary maintenance pass fails.
     console.error("[Channel Limit Grant] Maintenance invocation failed:", error.message);
+  } finally {
+    grantMaintenanceInFlight = false;
   }
 };
 
 const runInvoiceEmailRetrySafely = async () => {
+  if (invoiceRetryInFlight) return;
+  invoiceRetryInFlight = true;
   try {
     await invoiceService.processPendingInvoiceEmails();
     await transactionalEmailService.processOutbox();
   } catch (error) {
     console.error("[Invoice Email] Retry worker failed:", error.message);
+  } finally {
+    invoiceRetryInFlight = false;
   }
 };
 

@@ -459,7 +459,10 @@ const applyPaidSubscriptionGrant = ({ userId, paymentId }) => {
       Array.isArray(grant.paymentIds) &&
       grant.paymentIds.includes(paymentReference)
   );
-  if (alreadyApplied) return alreadyApplied;
+  if (alreadyApplied) {
+    const period = (alreadyApplied.paymentPeriods || []).find((item) => item.paymentId === paymentReference);
+    return period ? { ...alreadyApplied, appliedPaymentPeriod: period } : alreadyApplied;
+  }
 
   const paidGrantIndex = grants.findIndex(
     (grant) =>
@@ -485,9 +488,16 @@ const applyPaidSubscriptionGrant = ({ userId, paymentId }) => {
   const extensionBase = Number.isFinite(existingExpiry) && existingExpiry > now.getTime()
     ? existingExpiry
     : now.getTime();
+  const periodStart = new Date(extensionBase).toISOString();
   const nextExpiry = new Date(
     extensionBase + 30 * 24 * 60 * 60 * 1000
   ).toISOString();
+  const paymentPeriod = {
+    paymentId: paymentReference,
+    periodStart,
+    periodEnd: nextExpiry,
+    recordedAt: nowIso,
+  };
 
   if (existing) {
     const updated = {
@@ -503,6 +513,10 @@ const applyPaidSubscriptionGrant = ({ userId, paymentId }) => {
         ...(Array.isArray(existing.paymentIds) ? existing.paymentIds : []),
         paymentReference,
       ],
+      paymentPeriods: [
+        ...(Array.isArray(existing.paymentPeriods) ? existing.paymentPeriods : []),
+        paymentPeriod,
+      ],
       lastPaymentId: paymentReference,
       lastPaidAt: nowIso,
       expirationRemindersSent: [],
@@ -512,7 +526,7 @@ const applyPaidSubscriptionGrant = ({ userId, paymentId }) => {
     };
     grants[paidGrantIndex] = updated;
     saveGrants(grants);
-    return updated;
+    return { ...updated, appliedPaymentPeriod: paymentPeriod };
   }
 
   const grant = {
@@ -529,6 +543,7 @@ const applyPaidSubscriptionGrant = ({ userId, paymentId }) => {
     billingProvider: "duitku",
     subscriptionKey,
     paymentIds: [paymentReference],
+    paymentPeriods: [paymentPeriod],
     lastPaymentId: paymentReference,
     lastPaidAt: nowIso,
     expirationRemindersSent: [],
@@ -540,7 +555,7 @@ const applyPaidSubscriptionGrant = ({ userId, paymentId }) => {
 
   grants.push(grant);
   saveGrants(grants);
-  return grant;
+  return { ...grant, appliedPaymentPeriod: paymentPeriod };
 };
 
 /* =========================================================
@@ -587,7 +602,11 @@ const updateExpiredGrants = () => {
    ========================================================= */
 
 
+let grantReminderProcessing = false;
 const processGrantExpirationReminders = async () => {
+  if (grantReminderProcessing) return readGrants();
+  grantReminderProcessing = true;
+  try {
   const grants = readGrants();
   const now = Date.now();
 
@@ -734,10 +753,31 @@ const processGrantExpirationReminders = async () => {
   }));
 
   if (changed) {
-    saveGrants(updatedGrants);
+    // Merge reminder metadata into the latest persisted grants. A payment may
+    // have extended the subscription while SMTP was awaiting a response.
+    const latestGrants = readGrants();
+    const mergedGrants = latestGrants.map((latest) => {
+      const reminderVersion = updatedGrants.find((item) => item.id === latest.id);
+      if (!reminderVersion || reminderVersion === grants.find((item) => item.id === latest.id)) return latest;
+      const sameExpiry = latest.expiresAt === reminderVersion.expiresAt;
+      return {
+        ...latest,
+        expirationRemindersSent: sameExpiry
+          ? reminderVersion.expirationRemindersSent
+          : (latest.expirationRemindersSent || []),
+        expirationReminderSentFor: sameExpiry
+          ? reminderVersion.expirationReminderSentFor
+          : latest.expirationReminderSentFor,
+        updatedAt: new Date().toISOString(),
+      };
+    });
+    saveGrants(mergedGrants);
   }
 
-  return updatedGrants;
+  return readGrants();
+  } finally {
+    grantReminderProcessing = false;
+  }
 };
 
 
