@@ -13,8 +13,8 @@ const { requireAdmin } = require("../middleware/adminMiddleware");
    AUTHENTICATION
    ========================================================= */
 
-// Seluruh konfigurasi aplikasi hanya dapat diakses Admin.
-router.use(requireAuth, requireAdmin);
+// Semua pengguna yang login boleh membaca konfigurasi.
+router.use(requireAuth);
 
 /* =========================================================
    GET SETTINGS
@@ -28,14 +28,14 @@ router.get("/", settingsController.getSettings);
    PUT /api/settings
    ========================================================= */
 
-router.put("/", settingsController.updateSettings);
+router.put("/", requireAdmin, settingsController.updateSettings);
 
 /* =========================================================
    RESET SETTINGS
    POST /api/settings/reset
    ========================================================= */
 
-router.post("/reset", settingsController.resetSettings);
+router.post("/reset", requireAdmin, settingsController.resetSettings);
 
 /* =========================================================
    EXPORT ROUTER

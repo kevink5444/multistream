@@ -45,7 +45,7 @@ const navigationItems = [
     title: "System", translationKey: "system",
     items: [
       { name: "Channel Limit Request", translationKey: "channelLimitRequest", icon: Layers3, id: "channel-limit-request" },
-      { name: "Settings", translationKey: "settings", icon: Settings, id: "settings", adminOnly: true },
+      { name: "Settings", translationKey: "settings", icon: Settings, id: "settings" },
       { name: "Help Center", translationKey: "helpCenter", icon: CircleHelp, id: "help" },
     ],
   },

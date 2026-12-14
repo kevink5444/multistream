@@ -135,8 +135,7 @@ function DashboardLayout({
         return <ActivityLogs />;
 
       case "settings":
-        if (user?.role !== "admin") return <Navigate to="/dashboard" replace />;
-        return <Settings />;
+        return <Settings isAdmin={user?.role === "admin"} />;
 
       case "help":
         return <HelpCenter />;

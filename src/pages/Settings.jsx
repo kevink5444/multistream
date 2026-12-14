@@ -131,6 +131,7 @@ function InputField({
   placeholder,
   min,
   max,
+  disabled = false,
 }) {
   return (
     <div>
@@ -151,7 +152,8 @@ function InputField({
         placeholder={placeholder}
         min={min}
         max={max}
-        className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-500/50"
+        disabled={disabled}
+        className={`w-full rounded-xl ${disabled ? "cursor-not-allowed opacity-60" : ""} border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-500/50`}
       />
     </div>
   );
@@ -167,6 +169,7 @@ function SelectField({
   value,
   onChange,
   options,
+  disabled = false,
 }) {
   return (
     <div>
@@ -183,7 +186,8 @@ function SelectField({
       <select
         value={value ?? ""}
         onChange={onChange}
-        className="w-full rounded-xl border border-white/10 bg-[#1a1a22] px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-500/50"
+        disabled={disabled}
+        className={`w-full rounded-xl border border-white/10 bg-[#1a1a22] px-4 py-3 text-sm text-white outline-none transition focus:border-indigo-500/50 ${disabled ? "cursor-not-allowed opacity-60" : ""}`}
       >
         {options.map((option) => (
           <option
@@ -255,12 +259,15 @@ function ToggleSetting({
    SETTINGS PAGE
    ========================================================= */
 
-export default function Settings() {
+export default function Settings({ isAdmin = false }) {
   const { language } = useLanguage();
   const tr = (value) => {
     if (language !== "id") return value;
     const translations = {
       "Settings": "Pengaturan",
+      "Read-only mode": "Mode hanya baca",
+      "You can view system settings, but only an administrator can make changes.": "Anda dapat melihat pengaturan sistem, tetapi hanya Admin yang dapat mengubahnya.",
+      "Administrator access required": "Hanya Admin yang dapat mengubah pengaturan",
       "Configure application preferences and streaming options.": "Atur preferensi aplikasi dan opsi streaming.",
       "Reset": "Atur Ulang",
       "Save Changes": "Simpan Perubahan",
@@ -274,10 +281,6 @@ export default function Settings() {
       "Application": "Aplikasi",
       "Customize general application behavior.": "Sesuaikan perilaku umum aplikasi.",
       "Application Name": "Nama Aplikasi",
-      "Appearance": "Tampilan",
-      "Dark": "Gelap",
-      "Light": "Terang",
-      "System Default": "Bawaan Sistem",
       "Startup & Behavior": "Startup & Perilaku",
       "Configure how MultiStreams behaves.": "Atur cara kerja MultiStreams.",
       "Launch at Startup": "Jalankan saat Komputer Dinyalakan",
@@ -508,7 +511,8 @@ export default function Settings() {
           <button
             type="button"
             onClick={resetSettings}
-            disabled={saving}
+            disabled={saving || !isAdmin}
+            title={!isAdmin ? tr("Administrator access required") : undefined}
             className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#111118] px-4 py-2.5 text-sm text-zinc-400 transition hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? (
@@ -525,7 +529,8 @@ export default function Settings() {
           <button
             type="button"
             onClick={saveSettings}
-            disabled={saving}
+            disabled={saving || !isAdmin}
+            title={!isAdmin ? tr("Administrator access required") : undefined}
             className="flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? (
@@ -545,6 +550,20 @@ export default function Settings() {
 
         </div>
       </div>
+
+      {!isAdmin && (
+        <div className="flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
+          <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+          <div>
+            <p className="text-sm font-medium text-amber-300">
+              {tr("Read-only mode")}
+            </p>
+            <p className="mt-1 text-sm text-amber-200/70">
+              {tr("You can view system settings, but only an administrator can make changes.")}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* ================================================== */}
       {/* STATUS MESSAGE */}
@@ -633,31 +652,7 @@ export default function Settings() {
                     e.target.value
                   )
                 }
-              />
-
-              <SelectField
-                label={tr("Appearance")}
-                value={settings.theme}
-                onChange={(e) =>
-                  updateSetting(
-                    "theme",
-                    e.target.value
-                  )
-                }
-                options={[
-                  {
-                    value: "dark",
-                    label: tr("Dark"),
-                  },
-                  {
-                    value: "light",
-                    label: tr("Light"),
-                  },
-                  {
-                    value: "system",
-                    label: tr("System Default"),
-                  },
-                ]}
+                disabled={!isAdmin}
               />
 
             </div>
@@ -678,6 +673,7 @@ export default function Settings() {
                 onChange={(value) =>
                   updateSetting("startup", value)
                 }
+                disabled={!isAdmin}
               />
 
               <ToggleSetting
@@ -690,6 +686,7 @@ export default function Settings() {
                     value
                   )
                 }
+                disabled={!isAdmin}
               />
 
               <ToggleSetting
@@ -702,6 +699,7 @@ export default function Settings() {
                     value
                   )
                 }
+                disabled={!isAdmin}
               />
 
             </div>
@@ -735,6 +733,7 @@ export default function Settings() {
                     value
                   )
                 }
+                disabled={!isAdmin}
               />
 
               <ToggleSetting
@@ -747,6 +746,7 @@ export default function Settings() {
                     value
                   )
                 }
+                disabled={!isAdmin}
               />
 
               <ToggleSetting
@@ -759,6 +759,7 @@ export default function Settings() {
                     value
                   )
                 }
+                disabled={!isAdmin}
               />
 
             </div>
@@ -782,6 +783,7 @@ export default function Settings() {
                   e.target.value
                 )
               }
+              disabled={!isAdmin}
             />
 
           </SettingsCard>
