@@ -27,6 +27,8 @@ const {
 } = require("./src/services/rtmpServer");
 const systemMonitorService = require("./src/services/systemMonitorService");
 const channelLimitGrantService = require("./src/services/channelLimitGrantService");
+const invoiceService = require("./src/services/invoiceService");
+const transactionalEmailService = require("./src/services/transactionalEmailService");
 
 const PORT = Number(process.env.PORT) || 5000;
 const HOST = process.env.HOST || "0.0.0.0";
@@ -38,10 +40,12 @@ const PUBLIC_APP_URL = (
   "https://multistreams.id"
 ).replace(/\/+$/, "");
 
-const GRANT_MAINTENANCE_INTERVAL = 6 * 60 * 60 * 1000;
+const GRANT_MAINTENANCE_INTERVAL = 60 * 60 * 1000;
 
 let httpServer = null;
 let grantMaintenanceTimer = null;
+let invoiceEmailRetryTimer = null;
+let transactionalEmailRetryTimer = null;
 let shutdownPromise = null;
 let shuttingDown = false;
 
@@ -49,12 +53,21 @@ let shuttingDown = false;
    SAFE BACKGROUND MAINTENANCE
 ========================================================= */
 
-const runGrantMaintenanceSafely = () => {
+const runGrantMaintenanceSafely = async () => {
   try {
-    channelLimitGrantService.runGrantMaintenance();
+    await channelLimitGrantService.runGrantMaintenance();
   } catch (error) {
     // Keep the HTTP/RTMP services alive if an auxiliary maintenance pass fails.
     console.error("[Channel Limit Grant] Maintenance invocation failed:", error.message);
+  }
+};
+
+const runInvoiceEmailRetrySafely = async () => {
+  try {
+    await invoiceService.processPendingInvoiceEmails();
+    await transactionalEmailService.processOutbox();
+  } catch (error) {
+    console.error("[Invoice Email] Retry worker failed:", error.message);
   }
 };
 
@@ -90,6 +103,14 @@ const shutdown = (signal = "shutdown", exitCode = 0) => {
     if (grantMaintenanceTimer) {
       clearInterval(grantMaintenanceTimer);
       grantMaintenanceTimer = null;
+    }
+    if (invoiceEmailRetryTimer) {
+      clearInterval(invoiceEmailRetryTimer);
+      invoiceEmailRetryTimer = null;
+    }
+    if (transactionalEmailRetryTimer) {
+      clearInterval(transactionalEmailRetryTimer);
+      transactionalEmailRetryTimer = null;
     }
 
     const shutdownErrors = [];
@@ -159,13 +180,26 @@ const startBackend = async () => {
       console.error("[System Monitor] Initialization failed:", error.message);
     }
 
-    runGrantMaintenanceSafely();
+    await runGrantMaintenanceSafely();
     grantMaintenanceTimer = setInterval(
-      runGrantMaintenanceSafely,
+      () => { void runGrantMaintenanceSafely(); },
       GRANT_MAINTENANCE_INTERVAL
     );
 
+    // Retry invoice emails that could not be delivered during the payment callback.
+    await runInvoiceEmailRetrySafely();
+    invoiceEmailRetryTimer = setInterval(
+      () => { void runInvoiceEmailRetrySafely(); },
+      60 * 60 * 1000
+    );
+    transactionalEmailRetryTimer = setInterval(
+      () => { void transactionalEmailService.processOutbox().catch(error => console.error("[Transactional Email] Worker failed:", error.message)); },
+      60 * 1000
+    );
+
     console.log("[Channel Limit Grant] Automatic expiration monitoring started.");
+    console.log("[Invoice Email] Automatic delivery retry worker started.");
+    console.log("[Transactional Email] Outbox retry worker started.");
 
     // RTMP startup is awaited so startup failures are not silently swallowed.
     await startRTMPServer();

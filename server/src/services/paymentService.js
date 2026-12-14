@@ -8,6 +8,7 @@ const crypto = require("crypto");
 const authService = require("./authService");
 const channelLimitGrantService = require("./channelLimitGrantService");
 const { appDataPath } = require("../utils/dataPaths");
+const transactionalEmailService = require("./transactionalEmailService");
 
 const DATA_FILE = appDataPath("payments_json");
 const PLAN = Object.freeze({
@@ -20,6 +21,11 @@ const PLAN = Object.freeze({
 });
 const DEFAULT_EXPIRY_MINUTES = 60;
 const CREATING_TIMEOUT_MS = 2 * 60 * 1000;
+
+const enqueueTransactionEmail = (payload) => {
+  try { return transactionalEmailService.enqueue(payload); }
+  catch (error) { console.error("[Transactional Email] Failed to enqueue event:", error.message); return false; }
+};
 
 const ensureFile = () => {
   fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
@@ -154,7 +160,10 @@ const markExpiredPayments = (payments, nowMs = Date.now()) => {
       new Date(payment.expiresAt).getTime() <= nowMs
     ) {
       changed = true;
-      return { ...payment, status: "expired", updatedAt: new Date(nowMs).toISOString() };
+      const expired = { ...payment, status: "expired", updatedAt: new Date(nowMs).toISOString() };
+      const user = authService.findUserById(payment.userId);
+      if (user?.email) enqueueTransactionEmail({ eventId: `${payment.merchantOrderId}:expired`, event: "payment_expired", payment: expired, user });
+      return expired;
     }
     if (
       payment.status === "creating" &&
@@ -327,6 +336,7 @@ const createCheckout = async ({ userId }) => {
       updatedAt: new Date().toISOString(),
     };
     savePayments(latest);
+    enqueueTransactionEmail({ eventId: `${merchantOrderId}:created`, event: "order_created", payment: latest[index], user });
     return safePayment(latest[index]);
   } catch (error) {
     const latest = readPayments();
@@ -339,10 +349,43 @@ const createCheckout = async ({ userId }) => {
         updatedAt: new Date().toISOString(),
       };
       savePayments(latest);
+      enqueueTransactionEmail({ eventId: `${merchantOrderId}:failed`, event: "payment_failed", payment: latest[index], user });
     }
     throw error;
   }
 };
+
+
+const getPaymentByOrderId = (merchantOrderId) => {
+  if (!merchantOrderId) return null;
+  const payment = readPayments().find(
+    (item) => item.merchantOrderId === String(merchantOrderId)
+  );
+  return payment ? { ...payment } : null;
+};
+
+const markInvoiceEmailSent = (merchantOrderId) => {
+  const payments = readPayments();
+  const index = payments.findIndex(
+    (item) => item.merchantOrderId === String(merchantOrderId)
+  );
+  if (index < 0) throw new Error("Payment record not found.");
+  if (payments[index].status !== "paid") {
+    throw new Error("Invoice email can only be marked for paid transactions.");
+  }
+  payments[index] = {
+    ...payments[index],
+    invoiceEmailSentAt: payments[index].invoiceEmailSentAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+  savePayments(payments);
+  return true;
+};
+
+const getPaidPaymentsWithoutInvoiceEmail = () =>
+  readPayments().filter((item) =>
+    item.status === "paid" && !item.invoiceEmailSentAt
+  );
 
 const getUserPayments = (userId) => {
   const result = markExpiredPayments(readPayments());
@@ -522,6 +565,8 @@ const handleCallback = (payload) => {
       updatedAt: now,
     };
     savePayments(payments);
+    const user = authService.findUserById(payment.userId);
+    if (user?.email) enqueueTransactionEmail({ eventId: `${merchantOrderId}:failed`, event: "payment_failed", payment: payments[index], user });
     return { processed: true, status: "failed", merchantOrderId };
   }
 
@@ -550,6 +595,8 @@ const handleCallback = (payload) => {
     updatedAt: now,
   };
   savePayments(latest);
+  const user = authService.findUserById(payment.userId);
+  if (user?.email) enqueueTransactionEmail({ eventId: `${merchantOrderId}:paid`, event: "payment_paid", payment: latest[latestIndex], user });
   return { processed: true, status: "paid", merchantOrderId };
 };
 
@@ -557,6 +604,9 @@ module.exports = {
   PLAN,
   createCheckout,
   getUserPayments,
+  getPaymentByOrderId,
+  markInvoiceEmailSent,
+  getPaidPaymentsWithoutInvoiceEmail,
   getUserBillingStatus,
   getAdminPayments,
   getGatewayStatus,
