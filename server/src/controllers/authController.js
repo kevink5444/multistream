@@ -473,6 +473,28 @@ const resetPassword = async (req, res) => {
     });
   }
 };
+
+const getPreferences = (req, res) => {
+  try {
+    const preferences = authService.getUserPreferences(req.session.user.id);
+    return res.json({ success: true, data: preferences });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message });
+  }
+};
+
+const updatePreferences = (req, res) => {
+  try {
+    if (Object.keys(req.body || {}).some((key) => key !== "theme")) {
+      return res.status(400).json({ success: false, message: "Only personal theme preference can be changed." });
+    }
+    const preferences = authService.updateUserPreferences({ id: req.session.user.id, theme: req.body?.theme });
+    return res.json({ success: true, data: preferences });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message });
+  }
+};
+
 /* =========================================================
    EXPORT CONTROLLER
    ========================================================= */
@@ -481,6 +503,8 @@ module.exports = {
   register,
   login,
   getCurrentUser,
+  getPreferences,
+  updatePreferences,
   updateProfile,
   requestEmailChange,
   verifyEmailChange,

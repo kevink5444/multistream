@@ -57,6 +57,14 @@ export const api = {
      UPDATE USER PROFILE
      ========================================================= */
 
+  async getUserPreferences() {
+    return apiRequest("/api/auth/preferences");
+  },
+
+  async updateUserPreferences(preferences) {
+    return apiRequest("/api/auth/preferences", { method: "PUT", body: JSON.stringify(preferences) });
+  },
+
   async updateProfile(profileData) {
     return apiRequest("/api/auth/profile", {
       method: "PUT",

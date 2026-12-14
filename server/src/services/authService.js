@@ -836,6 +836,23 @@ const confirmEmailChange = ({ tokenHash }) => {
   return { id: updated.id, name: updated.name, email: updated.email, role: updated.role, channelLimit: updated.channelLimit, status: updated.status, createdAt: updated.createdAt, updatedAt: updated.updatedAt };
 };
 
+
+const getUserPreferences = (id) => {
+  const user = getAllUsers().find((item) => item.id === id);
+  if (!user) throw new Error("User not found.");
+  return { theme: ["dark", "light"].includes(user.preferences?.theme) ? user.preferences.theme : "dark" };
+};
+
+const updateUserPreferences = ({ id, theme }) => {
+  if (!["dark", "light"].includes(theme)) throw new Error("Invalid theme preference.");
+  const users = getAllUsers();
+  const index = users.findIndex((item) => item.id === id);
+  if (index < 0) throw new Error("User not found.");
+  users[index] = { ...users[index], preferences: { ...(users[index].preferences || {}), theme }, updatedAt: new Date().toISOString() };
+  saveUsers(users);
+  return { theme };
+};
+
 /* =========================================================
    EXPORT SERVICE
    ========================================================= */
@@ -852,6 +869,8 @@ module.exports = {
   createEmailChangeRequest,
   cancelEmailChangeRequest,
   confirmEmailChange,
+  getUserPreferences,
+  updateUserPreferences,
   createPasswordResetToken,
   resetPassword,
 };

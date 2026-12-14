@@ -12,7 +12,7 @@ import {
   LanguageProvider,
   useLanguage,
 } from "./contexts/LanguageContext";
-import { ThemeProvider } from "./contexts/ThemeContext";
+import { ThemeProvider, useTheme } from "./contexts/ThemeContext";
 import DashboardLayout from "./layouts/DashboardLayout";
 import YouTubeOAuthCallback from "./pages/YouTubeOAuthCallback";
 import FacebookOAuthCallback from "./pages/FacebookOAuthCallback";
@@ -26,32 +26,6 @@ import VerifyEmailChange from "./pages/VerifyEmailChange";
 import YouTubeOAuthConnecting from "./pages/YouTubeOAuthConnecting";
 import FacebookOAuthConnecting from "./pages/FacebookOAuthConnecting";
 import { getCurrentUser } from "./services/authService";
-
-// =====================================
-// THEME HELPER
-// =====================================
-
-function applyTheme(theme) {
-  let selectedTheme = theme;
-
-  if (theme === "system") {
-    selectedTheme = window.matchMedia(
-      "(prefers-color-scheme: light)"
-    ).matches
-      ? "light"
-      : "dark";
-  }
-
-  document.documentElement.setAttribute(
-    "data-theme",
-    selectedTheme
-  );
-
-  document.documentElement.style.colorScheme =
-    selectedTheme;
-
-  return selectedTheme;
-}
 
 // =====================================
 // LOADING PAGE
@@ -123,12 +97,9 @@ function FacebookLiveLoading() {
 // =====================================
 
 function AppRoutes() {
-  const cachedTheme =
-    localStorage.getItem("multistream-theme") || "dark";
-
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [theme, setTheme] = useState(cachedTheme);
+  const { setAccount } = useTheme();
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -145,17 +116,9 @@ function AppRoutes() {
   const isFacebookLiveCreating =
     queryParams.get("facebook-live-creating") === "1";
 
-  // =====================================
-  // APPLY CACHED THEME
-  // =====================================
-
   useEffect(() => {
-    const savedTheme =
-      localStorage.getItem("multistream-theme") || "dark";
-
-    setTheme(savedTheme);
-    applyTheme(savedTheme);
-  }, []);
+    setAccount(user);
+  }, [user, setAccount]);
 
   // =====================================
   // CHECK SESSION
@@ -178,119 +141,6 @@ function AppRoutes() {
 
     checkSession();
   }, []);
-
-  // =====================================
-  // LOAD APPLICATION THEME
-  // =====================================
-
-  useEffect(() => {
-    if (isLoading || !user) return;
-
-    async function loadTheme() {
-      try {
-        const response = await fetch("/api/settings", {
-          method: "GET",
-          credentials: "include",
-          headers: {
-            Accept: "application/json",
-          },
-        });
-
-        if (!response.ok) {
-          return;
-        }
-
-        const result = await response.json();
-
-        if (result.success && result.data?.theme) {
-          const savedTheme = result.data.theme;
-
-          setTheme(savedTheme);
-
-          localStorage.setItem(
-            "multistream-theme",
-            savedTheme
-          );
-
-          applyTheme(savedTheme);
-        }
-      } catch (error) {
-        console.error(
-          "Failed to load application theme:",
-          error
-        );
-
-        // Keep the cached theme.
-        const cachedTheme =
-          localStorage.getItem("multistream-theme") || "dark";
-
-        applyTheme(cachedTheme);
-      }
-    }
-
-    loadTheme();
-  }, [isLoading, user]);
-
-  // =====================================
-  // THEME CHANGE LISTENER
-  // =====================================
-
-  useEffect(() => {
-    const handleThemeChange = (event) => {
-      const newTheme = event.detail;
-
-      if (!newTheme) return;
-
-      setTheme(newTheme);
-
-      localStorage.setItem(
-        "multistream-theme",
-        newTheme
-      );
-
-      applyTheme(newTheme);
-    };
-
-    window.addEventListener(
-      "multistream-theme-change",
-      handleThemeChange
-    );
-
-    return () => {
-      window.removeEventListener(
-        "multistream-theme-change",
-        handleThemeChange
-      );
-    };
-  }, []);
-
-  // =====================================
-  // SYSTEM THEME LISTENER
-  // =====================================
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      "(prefers-color-scheme: light)"
-    );
-
-    const handleSystemThemeChange = () => {
-      if (theme === "system") {
-        applyTheme("system");
-      }
-    };
-
-    mediaQuery.addEventListener(
-      "change",
-      handleSystemThemeChange
-    );
-
-    return () => {
-      mediaQuery.removeEventListener(
-        "change",
-        handleSystemThemeChange
-      );
-    };
-  }, [theme]);
 
   // =====================================
   // AUTH HANDLERS

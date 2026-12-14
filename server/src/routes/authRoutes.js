@@ -114,6 +114,9 @@ router.get(
   requireAuth,
   authController.getCurrentUser
 );
+
+router.get("/preferences", requireAuth, authController.getPreferences);
+router.put("/preferences", requireAuth, authController.updatePreferences);
 /* =========================================================
    UPDATE PROFILE
    PUT /api/auth/profile

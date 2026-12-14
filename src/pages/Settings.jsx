@@ -35,7 +35,6 @@ const defaultSettings = {
   startup: false,
   minimizeToTray: true,
   notifications: true,
-  theme: "dark",
 
   resolution: "1920x1080",
   fps: "60",
@@ -405,12 +404,6 @@ export default function Settings() {
       const nextSettings = { ...defaultSettings, ...result.data };
       setSettings(nextSettings);
 
-      window.dispatchEvent(
-        new CustomEvent("multistream-theme-change", {
-          detail: nextSettings.theme,
-        })
-      );
-
       setSaved(true);
       setMessage("Settings saved successfully.");
     } catch (err) {
@@ -440,12 +433,6 @@ export default function Settings() {
 
       const nextSettings = { ...defaultSettings, ...result.data };
       setSettings(nextSettings);
-
-      window.dispatchEvent(
-        new CustomEvent("multistream-theme-change", {
-          detail: nextSettings.theme,
-        })
-      );
 
       setSaved(true);
       setMessage("Settings reset successfully.");

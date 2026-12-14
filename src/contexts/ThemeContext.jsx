@@ -1,54 +1,68 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { api } from "../services/api";
 
 const ThemeContext = createContext(null);
-const STORAGE_KEY = "multistream-theme";
-
-function resolveTheme(theme) {
-  if (theme !== "system") return theme === "light" ? "light" : "dark";
-  return window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
-}
+const validThemes = ["dark", "light"];
+const storageKey = (userId) => `multistream-theme:${userId}`;
 
 function applyTheme(theme) {
-  const resolved = resolveTheme(theme);
+  const resolved = validThemes.includes(theme) ? theme : "dark";
   document.documentElement.dataset.theme = resolved;
   document.documentElement.style.colorScheme = resolved;
 }
 
 export function ThemeProvider({ children }) {
-  const [theme, setThemeState] = useState(() => {
-    if (typeof window === "undefined") return "dark";
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    return ["dark", "light", "system"].includes(saved) ? saved : "dark";
-  });
+  const [theme, setThemeState] = useState("dark");
+  const [accountId, setAccountId] = useState(null);
 
-  const setTheme = useCallback((nextTheme) => {
-    const normalized = ["dark", "light", "system"].includes(nextTheme) ? nextTheme : "dark";
-    setThemeState(normalized);
-    window.localStorage.setItem(STORAGE_KEY, normalized);
-    applyTheme(normalized);
-    window.dispatchEvent(new CustomEvent("multistream-theme-change", { detail: normalized }));
+  const setAccount = useCallback(async (user) => {
+    const id = user?.id ? String(user.id) : null;
+    setAccountId(id);
+    if (!id) {
+      setThemeState("dark");
+      applyTheme("dark");
+      return;
+    }
+
+    const cached = window.localStorage.getItem(storageKey(id));
+    const initial = validThemes.includes(cached) ? cached : "dark";
+    setThemeState(initial);
+    applyTheme(initial);
+
+    try {
+      const response = await api.getUserPreferences();
+      const saved = response?.data?.theme;
+      const resolved = validThemes.includes(saved) ? saved : initial;
+      window.localStorage.setItem(storageKey(id), resolved);
+      // Ignore a late response if another account has since logged in.
+      setAccountId((currentId) => {
+        if (currentId === id) {
+          setThemeState(resolved);
+          applyTheme(resolved);
+        }
+        return currentId;
+      });
+    } catch (error) {
+      console.error("Failed to load account theme preference:", error);
+    }
   }, []);
 
-  useEffect(() => {
-    applyTheme(theme);
-    const media = window.matchMedia?.("(prefers-color-scheme: light)");
-    const onSystemChange = () => { if (theme === "system") applyTheme("system"); };
-    media?.addEventListener?.("change", onSystemChange);
-    const onExternalChange = (event) => {
-      if (["dark", "light", "system"].includes(event.detail)) {
-        setThemeState(event.detail);
-        window.localStorage.setItem(STORAGE_KEY, event.detail);
-        applyTheme(event.detail);
-      }
-    };
-    window.addEventListener("multistream-theme-change", onExternalChange);
-    return () => {
-      media?.removeEventListener?.("change", onSystemChange);
-      window.removeEventListener("multistream-theme-change", onExternalChange);
-    };
-  }, [theme]);
+  const setTheme = useCallback(async (nextTheme) => {
+    if (!validThemes.includes(nextTheme)) return;
+    setThemeState(nextTheme);
+    applyTheme(nextTheme);
+    if (!accountId) return;
+    window.localStorage.setItem(storageKey(accountId), nextTheme);
+    try {
+      await api.updateUserPreferences({ theme: nextTheme });
+    } catch (error) {
+      console.error("Failed to save account theme preference:", error);
+    }
+  }, [accountId]);
 
-  const value = useMemo(() => ({ theme, resolvedTheme: resolveTheme(theme), setTheme }), [theme, setTheme]);
+  useEffect(() => { applyTheme(theme); }, [theme]);
+
+  const value = useMemo(() => ({ theme, setTheme, setAccount }), [theme, setTheme, setAccount]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
