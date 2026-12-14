@@ -3,6 +3,7 @@
    ========================================================= */
 
 const paymentService = require("../services/paymentService");
+const invoiceService = require("../services/invoiceService");
 
 const createCheckout = async (req, res) => {
   try {
@@ -35,6 +36,7 @@ const getMyBilling = (req, res) => {
       data: {
         billing: paymentService.getUserBillingStatus(userId),
         payments: paymentService.getUserPayments(userId),
+        gateway: paymentService.getGatewayStatus(),
       },
     });
   } catch (error) {
@@ -72,13 +74,46 @@ const getAdminGatewayStatus = (req, res) => {
   return res.json({ success: true, data: paymentService.getGatewayStatus() });
 };
 
-const handleDuitkuCallback = (req, res) => {
+const handleDuitkuCallback = async (req, res) => {
   try {
-    paymentService.handleCallback(req.body || {});
+    const result = paymentService.handleCallback(req.body || {});
+    if (result?.status === "paid" && result.merchantOrderId) {
+      try {
+        await invoiceService.sendPaidInvoiceEmail(result.merchantOrderId);
+      } catch (emailError) {
+        // Callback must still be acknowledged: payment is already verified.
+        // Background retry will send the invoice later.
+        console.error("[Invoice Email] Initial delivery failed:", emailError.message);
+      }
+    }
     return res.status(200).type("text/plain").send("SUCCESS");
   } catch (error) {
     console.error("[Duitku Callback] Processing failed:", error.message);
     return res.status(error.statusCode || 500).type("text/plain").send("FAILED");
+  }
+};
+
+const downloadInvoice = async (req, res) => {
+  try {
+    const userId = req.session?.user?.id;
+    if (!userId) return res.status(401).json({ success: false, message: "Authentication required." });
+
+    const data = invoiceService.getInvoiceData(req.params.referenceId);
+    if (req.session.user.role !== "admin" && String(data.payment.userId) !== String(userId)) {
+      return res.status(403).json({ success: false, message: "Akses nota ditolak." });
+    }
+
+    const generated = await invoiceService.generateInvoicePdf(req.params.referenceId);
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", `attachment; filename="${generated.invoiceNumber}.pdf"`);
+    res.setHeader("Cache-Control", "private, no-store");
+    return res.status(200).send(generated.buffer);
+  } catch (error) {
+    const status = error.statusCode || 500;
+    return res.status(status).json({
+      success: false,
+      message: error.message || "Gagal membuat nota PDF.",
+    });
   }
 };
 
@@ -88,4 +123,5 @@ module.exports = {
   getAdminPayments,
   getAdminGatewayStatus,
   handleDuitkuCallback,
+  downloadInvoice,
 };

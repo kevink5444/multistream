@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertCircle, CheckCircle2, Clock3, CreditCard, ExternalLink, LoaderCircle, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock3, CreditCard, ExternalLink, FileText, LoaderCircle, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import { api } from "../services/api";
 import { useLanguage } from "../contexts/LanguageContext";
 
@@ -26,6 +26,7 @@ export default function Billing() {
   const { language } = useLanguage();
   const id = language === "id";
   const [billing, setBilling] = useState(null);
+  const [gateway, setGateway] = useState(null);
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
@@ -39,6 +40,7 @@ export default function Billing() {
       const response = await api.getMyBilling();
       if (!response?.success || !response?.data) throw new Error(response?.message || (id ? "Data tagihan tidak dapat dimuat." : "Unable to load billing information."));
       setBilling(response.data.billing || null);
+      setGateway(response.data.gateway || null);
       setPayments(Array.isArray(response.data.payments) ? response.data.payments : []);
     } catch (err) {
       setError(err.message || (id ? "Terjadi kesalahan saat memuat tagihan." : "Failed to load billing."));
@@ -60,8 +62,15 @@ export default function Billing() {
   const activePending = useMemo(() => payments.find((item) => item.status === "pending" && item.checkoutUrl), [payments]);
   const subscription = billing?.paidSubscription;
   const isActive = subscription?.status === "active";
+  const gatewayConfigured = gateway?.configured === true;
 
   const startCheckout = async () => {
+    if (!gatewayConfigured) {
+      setError(id
+        ? "Pembayaran Duitku belum dikonfigurasi. Silakan coba kembali setelah gateway pembayaran diaktifkan."
+        : "Duitku payments are not configured yet. Please try again after the payment gateway is enabled.");
+      return;
+    }
     if (activePending?.checkoutUrl) {
       window.location.assign(activePending.checkoutUrl);
       return;
@@ -87,6 +96,22 @@ export default function Billing() {
     try { await navigator.clipboard.writeText(value); } catch { /* Clipboard may be unavailable in insecure contexts. */ }
   };
 
+  const downloadInvoice = async (referenceId) => {
+    try {
+      const blob = await api.downloadPaymentInvoice(referenceId);
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `MultiStreams-Invoice-${referenceId}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err.message || (id ? "Nota PDF gagal diunduh." : "Unable to download invoice PDF."));
+    }
+  };
+
   if (loading) return <div className="flex min-h-[360px] items-center justify-center text-slate-400"><LoaderCircle className="mr-2 h-5 w-5 animate-spin" />{id ? "Memuat informasi tagihan..." : "Loading billing information..."}</div>;
 
   return (
@@ -106,7 +131,7 @@ export default function Billing() {
             <p className="text-sm text-slate-300">{id ? "Harga Premium" : "Premium price"}</p>
             <p className="mt-1 text-3xl font-bold">Rp200.000</p>
             <p className="mt-1 text-xs text-slate-400">/{id ? "30 hari" : "30 days"}</p>
-            <button type="button" onClick={startCheckout} disabled={checkoutLoading} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="button" onClick={startCheckout} disabled={checkoutLoading || !gatewayConfigured} title={!gatewayConfigured ? (id ? "Gateway Duitku belum dikonfigurasi" : "Duitku gateway is not configured") : undefined} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50">
               {checkoutLoading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <CreditCard className="h-4 w-4" />}
               {activePending ? (id ? "Lanjutkan Pembayaran" : "Continue Payment") : isActive ? (id ? "Perpanjang Premium" : "Renew Premium") : (id ? "Upgrade Premium" : "Upgrade to Premium")}
             </button>
@@ -114,6 +139,7 @@ export default function Billing() {
         </div>
       </section>
 
+      {!gatewayConfigured && <div role="status" className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/10 p-4 text-sm text-amber-200"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /><span>{id ? "Gateway Duitku belum dikonfigurasi. Checkout dinonaktifkan sementara agar tidak membuat transaksi gagal. Riwayat pembayaran yang sudah ada tetap tersimpan." : "Duitku gateway is not configured. Checkout is temporarily disabled to prevent failed transactions. Existing payment history is preserved."}</span></div>}
       {error && <div role="alert" className="flex items-start gap-3 rounded-xl border border-rose-500/20 bg-rose-500/10 p-4 text-sm text-rose-300"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{error}</div>}
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -125,7 +151,7 @@ export default function Billing() {
 
       <section className="rounded-xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-lg font-semibold text-white">{id ? "Riwayat pembayaran" : "Payment history"}</h3><p className="mt-1 text-sm text-slate-400">{id ? "Status transaksi diperbarui berdasarkan konfirmasi resmi Duitku." : "Transaction status is updated from Duitku's verified callback."}</p></div><button type="button" onClick={() => loadBilling(true)} disabled={refreshing} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-300 hover:bg-white/5 disabled:opacity-50"><RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />{id ? "Perbarui" : "Refresh"}</button></div>
-        {payments.length === 0 ? <div className="mt-6 rounded-lg border border-dashed border-white/10 px-4 py-10 text-center"><ShieldCheck className="mx-auto h-8 w-8 text-slate-500" /><p className="mt-3 text-sm font-medium text-slate-300">{id ? "Belum ada transaksi pembayaran" : "No payment transactions yet"}</p><p className="mt-1 text-xs text-slate-500">{id ? "Transaksi Premium Anda akan muncul di sini." : "Your Premium transactions will appear here."}</p></div> : <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[720px] text-left text-sm"><thead className="text-xs uppercase tracking-wide text-slate-500"><tr><th className="pb-3 pr-4">{id ? "Pesanan" : "Order"}</th><th className="pb-3 pr-4">{id ? "Tanggal" : "Date"}</th><th className="pb-3 pr-4">{id ? "Metode" : "Method"}</th><th className="pb-3 pr-4">{id ? "Jumlah" : "Amount"}</th><th className="pb-3">{id ? "Status" : "Status"}</th></tr></thead><tbody className="divide-y divide-white/[0.07]">{payments.map((payment) => <tr key={payment.id} className="text-slate-300"><td className="py-4 pr-4"><button type="button" onClick={() => copyOrder(payment.referenceId)} className="font-mono text-xs text-cyan-300 hover:text-cyan-200" title={id ? "Salin nomor pesanan" : "Copy order ID"}>{payment.referenceId}</button></td><td className="py-4 pr-4 whitespace-nowrap">{dateTime(payment.createdAt, language)}</td><td className="py-4 pr-4">{payment.paymentMethod || "Duitku"}</td><td className="py-4 pr-4 whitespace-nowrap">{money(payment.amount)}</td><td className="py-4"><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${payment.status === "paid" ? "bg-emerald-400/10 text-emerald-300" : payment.status === "pending" || payment.status === "creating" ? "bg-amber-400/10 text-amber-300" : "bg-rose-400/10 text-rose-300"}`}>{statusMeta(payment.status, language)}</span>{payment.status === "pending" && payment.checkoutUrl && <a href={payment.checkoutUrl} className="ml-2 inline-flex items-center gap-1 text-xs text-cyan-300 hover:underline">{id ? "Bayar" : "Pay"}<ExternalLink className="h-3 w-3" /></a>}</td></tr>)}</tbody></table></div>}
+        {payments.length === 0 ? <div className="mt-6 rounded-lg border border-dashed border-white/10 px-4 py-10 text-center"><ShieldCheck className="mx-auto h-8 w-8 text-slate-500" /><p className="mt-3 text-sm font-medium text-slate-300">{id ? "Belum ada transaksi pembayaran" : "No payment transactions yet"}</p><p className="mt-1 text-xs text-slate-500">{id ? "Transaksi Premium Anda akan muncul di sini." : "Your Premium transactions will appear here."}</p></div> : <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[720px] text-left text-sm"><thead className="text-xs uppercase tracking-wide text-slate-500"><tr><th className="pb-3 pr-4">{id ? "Pesanan" : "Order"}</th><th className="pb-3 pr-4">{id ? "Tanggal" : "Date"}</th><th className="pb-3 pr-4">{id ? "Metode" : "Method"}</th><th className="pb-3 pr-4">{id ? "Jumlah" : "Amount"}</th><th className="pb-3">{id ? "Status" : "Status"}</th></tr></thead><tbody className="divide-y divide-white/[0.07]">{payments.map((payment) => <tr key={payment.id} className="text-slate-300"><td className="py-4 pr-4"><button type="button" onClick={() => copyOrder(payment.referenceId)} className="font-mono text-xs text-cyan-300 hover:text-cyan-200" title={id ? "Salin nomor pesanan" : "Copy order ID"}>{payment.referenceId}</button></td><td className="py-4 pr-4 whitespace-nowrap">{dateTime(payment.createdAt, language)}</td><td className="py-4 pr-4">{payment.paymentMethod || "Duitku"}</td><td className="py-4 pr-4 whitespace-nowrap">{money(payment.amount)}</td><td className="py-4"><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${payment.status === "paid" ? "bg-emerald-400/10 text-emerald-300" : payment.status === "pending" || payment.status === "creating" ? "bg-amber-400/10 text-amber-300" : "bg-rose-400/10 text-rose-300"}`}>{statusMeta(payment.status, language)}</span>{payment.status === "pending" && payment.checkoutUrl && <a href={payment.checkoutUrl} className="ml-2 inline-flex items-center gap-1 text-xs text-cyan-300 hover:underline">{id ? "Bayar" : "Pay"}<ExternalLink className="h-3 w-3" /></a>}{payment.status === "paid" && <button type="button" onClick={() => downloadInvoice(payment.referenceId)} className="ml-2 inline-flex items-center gap-1 text-xs text-cyan-300 hover:text-cyan-200"><FileText className="h-3 w-3" />{id ? "Nota PDF" : "Invoice PDF"}</button>}</td></tr>)}</tbody></table></div>}
       </section>
       <p className="flex items-start gap-2 text-xs leading-5 text-slate-500"><Clock3 className="mt-0.5 h-4 w-4 shrink-0" />{id ? "Pembayaran diproses melalui Duitku. Paket Premium hanya diaktifkan setelah server menerima dan memverifikasi callback pembayaran." : "Payments are processed by Duitku. Premium is activated only after the server receives and verifies the payment callback."}</p>
     </div>

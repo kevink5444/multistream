@@ -7,6 +7,7 @@ const path = require("path");
 const crypto = require("crypto");
 const authService = require("./authService");
 const notificationService = require("./notificationService");
+const emailService = require("./emailService");
 const { appDataPath } = require("../utils/dataPaths");
 /* =========================================================
    DATA FILE
@@ -504,6 +505,9 @@ const applyPaidSubscriptionGrant = ({ userId, paymentId }) => {
       ],
       lastPaymentId: paymentReference,
       lastPaidAt: nowIso,
+      expirationRemindersSent: [],
+      expirationReminderSentFor: null,
+      expirationReminderPeriodEndsAt: nextExpiry,
       updatedAt: nowIso,
     };
     grants[paidGrantIndex] = updated;
@@ -527,6 +531,9 @@ const applyPaidSubscriptionGrant = ({ userId, paymentId }) => {
     paymentIds: [paymentReference],
     lastPaymentId: paymentReference,
     lastPaidAt: nowIso,
+    expirationRemindersSent: [],
+    expirationReminderSentFor: null,
+    expirationReminderPeriodEndsAt: nextExpiry,
     createdAt: nowIso,
     updatedAt: nowIso,
   };
@@ -580,16 +587,16 @@ const updateExpiredGrants = () => {
    ========================================================= */
 
 
-const processGrantExpirationReminders = () => {
+const processGrantExpirationReminders = async () => {
   const grants = readGrants();
   const now = Date.now();
 
   const DAY_IN_MS = 24 * 60 * 60 * 1000;
-  const REMINDER_DAYS = [7, 3, 1];
+  const REMINDER_DAYS = [14, 7, 3, 1];
 
   let changed = false;
 
-  const updatedGrants = grants.map((grant) => {
+  const updatedGrants = await Promise.all(grants.map(async (grant) => {
     if (
       grant.status !== "active" ||
       !grant.expiresAt
@@ -641,9 +648,32 @@ const processGrantExpirationReminders = () => {
   });
 
     let updatedReminders = false;
+    let emailReminderSentFor = grant.expirationReminderSentFor || null;
 
     for (const reminderDay of dueReminders) {
       try {
+        // Kirim email terlebih dahulu agar kegagalan SMTP tidak membuat
+        // notifikasi internal H-14 berulang kali.
+        if (
+          reminderDay === 14 &&
+          grant.subscriptionKey === "premium_3_channels" &&
+          ["duitku", "xendit"].includes(grant.billingProvider) &&
+          emailReminderSentFor !== grant.expiresAt
+        ) {
+          const customer = authService.findUserById(grant.userId);
+          if (!customer?.email) {
+            throw new Error("Email pelanggan tidak tersedia.");
+          }
+          await emailService.sendSubscriptionReminderEmail({
+            email: customer.email,
+            name: customer.name,
+            planName: "MultiStreams Premium",
+            expiresAt: grant.expiresAt,
+            remainingDays: 14,
+          });
+          emailReminderSentFor = grant.expiresAt;
+        }
+
         notificationService.createNotification({
         type: "warning",
         category: "channel_limit",
@@ -670,12 +700,12 @@ const processGrantExpirationReminders = () => {
         },
 });
 
-        // Tandai hanya setelah notifikasi berhasil dibuat.
+        // Tandai hanya setelah notifikasi dan (untuk paid H-14) email berhasil.
         remindersSent.push(reminderDay);
         updatedReminders = true;
 
         console.log(
-          `[Channel Limit Grant] H-${reminderDay} reminder sent:`,
+          `[Channel Limit Grant] H-${reminderDay} reminder processed:`,
           grant.id
         );
       } catch (error) {
@@ -686,7 +716,10 @@ const processGrantExpirationReminders = () => {
       }
     }
 
-    if (!updatedReminders) {
+    if (
+      !updatedReminders &&
+      emailReminderSentFor === (grant.expirationReminderSentFor || null)
+    ) {
       return grant;
     }
 
@@ -695,9 +728,10 @@ const processGrantExpirationReminders = () => {
     return {
       ...grant,
       expirationRemindersSent: remindersSent,
+      expirationReminderSentFor: emailReminderSentFor,
       updatedAt: new Date().toISOString(),
     };
-  });
+  }));
 
   if (changed) {
     saveGrants(updatedGrants);
@@ -711,9 +745,9 @@ const processGrantExpirationReminders = () => {
    GRANT MAINTENANCE
    ========================================================= */
 
-const runGrantMaintenance = () => {
+const runGrantMaintenance = async () => {
   try {
-    processGrantExpirationReminders();
+    await processGrantExpirationReminders();
     updateExpiredGrants();
 
     console.log(

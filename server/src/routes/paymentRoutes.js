@@ -16,6 +16,7 @@ const checkoutLimiter = rateLimit({
 });
 
 router.get("/me", requireAuth, paymentController.getMyBilling);
+router.get("/invoice/:referenceId", requireAuth, paymentController.downloadInvoice);
 router.get("/admin/transactions", requireAuth, paymentController.getAdminPayments);
 router.get("/admin/gateway-status", requireAuth, paymentController.getAdminGatewayStatus);
 router.post("/checkout", requireAuth, checkoutLimiter, paymentController.createCheckout);

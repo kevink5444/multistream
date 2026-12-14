@@ -369,6 +369,23 @@ export const api = {
     return apiRequest("/api/payments/checkout", { method: "POST", body: JSON.stringify({}) });
   },
 
+  async downloadPaymentInvoice(referenceId) {
+    if (!referenceId) throw new Error("Nomor transaksi tidak valid.");
+    const response = await fetch(
+      `${API_BASE_URL}/api/payments/invoice/${encodeURIComponent(referenceId)}`,
+      { credentials: "include" }
+    );
+    if (!response.ok) {
+      let message = "Nota pembayaran tidak dapat diunduh.";
+      try {
+        const payload = await response.json();
+        message = payload.message || message;
+      } catch { /* Response may be a PDF or an empty error body. */ }
+      throw new Error(message);
+    }
+    return response.blob();
+  },
+
   async getAdminPaymentTransactions() {
     return apiRequest("/api/payments/admin/transactions");
   },
