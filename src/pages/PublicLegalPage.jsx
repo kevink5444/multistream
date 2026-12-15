@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
+import PublicPreferences from "../components/PublicPreferences";
 import "./public-site.css";
 import "./public-legal.css";
 
@@ -241,10 +242,13 @@ export default function PublicLegalPage({ type }) {
       <div className="ms-container">
         <header className="ms-legal-header">
           <Link className="ms-legal-brand" to="/">MultiStreams</Link>
-          <nav aria-label={isEnglish ? "Main navigation" : "Navigasi utama"}>
-            <Link to="/">{isEnglish ? "Home" : "Beranda"}</Link>
-            <Link to="/login">{isEnglish ? "Sign in" : "Masuk"}</Link>
-          </nav>
+          <div className="ms-legal-header-actions">
+            <nav aria-label={isEnglish ? "Main navigation" : "Navigasi utama"}>
+              <Link to="/">{isEnglish ? "Home" : "Beranda"}</Link>
+              <Link to="/login">{isEnglish ? "Sign in" : "Masuk"}</Link>
+            </nav>
+            <PublicPreferences />
+          </div>
         </header>
 
         <article className="ms-legal-content">

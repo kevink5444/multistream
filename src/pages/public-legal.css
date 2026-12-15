@@ -47,3 +47,44 @@
   .ms-legal-content h1 { font-size: clamp(2.2rem, 10vw, 3.2rem); }
   .ms-legal-sections p { font-size: .9rem; }
 }
+
+
+/* Theme-aware legal pages: follow the public theme control used on the welcome page. */
+.ms-legal-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+}
+.ms-legal-page {
+  transition: background .2s ease, color .2s ease;
+}
+html[data-theme="light"] .ms-legal-page {
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(67, 139, 220, .10), transparent 34%),
+    linear-gradient(180deg, #f8fbff 0%, #f2f6fc 42%, #f2f6fc 100%);
+  color: #142238;
+}
+html[data-theme="light"] .ms-legal-page .ms-legal-brand { color: #142238; }
+html[data-theme="light"] .ms-legal-page .ms-legal-header {
+  border-bottom-color: rgba(27, 54, 86, .13);
+}
+html[data-theme="light"] .ms-legal-page .ms-legal-header nav a,
+html[data-theme="light"] .ms-legal-page .ms-legal-footer a { color: #52657d; }
+html[data-theme="light"] .ms-legal-page .ms-legal-header nav a:hover,
+html[data-theme="light"] .ms-legal-page .ms-legal-footer a:hover { color: #087eae; }
+html[data-theme="light"] .ms-legal-page .ms-legal-eyebrow { color: #087eae; }
+html[data-theme="light"] .ms-legal-page .ms-legal-content h1,
+html[data-theme="light"] .ms-legal-page .ms-legal-sections h2 { color: #142238; }
+html[data-theme="light"] .ms-legal-page .ms-legal-intro,
+html[data-theme="light"] .ms-legal-page .ms-legal-sections p { color: #52657d; }
+html[data-theme="light"] .ms-legal-page .ms-legal-date { color: #71839a; }
+html[data-theme="light"] .ms-legal-page .ms-legal-sections,
+html[data-theme="light"] .ms-legal-page .ms-legal-sections section,
+html[data-theme="light"] .ms-legal-page .ms-legal-footer {
+  border-color: rgba(27, 54, 86, .13);
+}
+@media (max-width: 700px) {
+  .ms-legal-header-actions { gap: 10px; flex-wrap: wrap; }
+  .ms-legal-header-actions nav { gap: 12px; }
+}
