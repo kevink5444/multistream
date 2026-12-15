@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon --ext js,mjs,cjs server.js"
+    "dev": "nodemon --ext js,mjs,cjs server.js",
+    "postinstall": "node scripts/apply-node-media-server-patch.js"
   },
   "keywords": [],
   "author": "",
