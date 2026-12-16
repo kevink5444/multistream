@@ -62,6 +62,8 @@ function Dashboard() {
 
   const [forwarders, setForwarders] = useState([]);
 
+  const [uptimeNow, setUptimeNow] = useState(() => Date.now());
+
   const [qualityEvents, setQualityEvents] = useState([]);
 
   const [destinationLoading, setDestinationLoading] = useState(true);
@@ -72,6 +74,30 @@ function Dashboard() {
 
   const [forwarderError, setForwarderError] = useState(null);
   const { t, language } = useLanguage();
+
+  /* =======================================================
+     LOCAL UPTIME CLOCK
+     Update the display every second without waiting for API polling.
+  ======================================================= */
+
+  useEffect(() => {
+    const interval = setInterval(() => setUptimeNow(Date.now()), 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const getForwarderUptime = (forwarder) => {
+    if (String(forwarder.status || "").toLowerCase() !== "connected") {
+      return null;
+    }
+
+    const connectedAtMs = forwarder.connectedAt
+      ? Date.parse(forwarder.connectedAt)
+      : NaN;
+
+    if (!Number.isFinite(connectedAtMs)) return null;
+
+    return Math.max(0, Math.floor((uptimeNow - connectedAtMs) / 1000));
+  };
 
   /* =======================================================
      BACKEND CONNECTION
@@ -636,7 +662,9 @@ function Dashboard() {
                     <div>
                       <p className="text-[10px] text-gray-600">{t("uptimeLabel")}</p>
                       <p className="mt-0.5 font-medium text-gray-300">
-                        {status === "connected" ? formatDuration(forwarder.uptimeSeconds, language) : "—"}
+                        {status === "connected"
+                          ? formatDuration(getForwarderUptime(forwarder), language)
+                          : "—"}
                       </p>
                     </div>
                     <div>

@@ -395,9 +395,11 @@ function clearQualityMonitor(streamId) {
 function updateProgressMetrics(streamId, metrics) {
     const previous = forwarderStatuses.get(streamId) || {};
     const now = Date.now();
-    const connectedAt = previous.connectedAt;
-    const uptimeSeconds = connectedAt
-        ? Math.max(0, Math.floor((now - new Date(connectedAt).getTime()) / 1000))
+    const connectedAtMs = previous.connectedAt
+        ? Date.parse(previous.connectedAt)
+        : NaN;
+    const uptimeSeconds = previous.status === "connected" && Number.isFinite(connectedAtMs)
+        ? Math.max(0, Math.floor((now - connectedAtMs) / 1000))
         : null;
     const frameAdvanced = Number.isFinite(metrics.frame) &&
         (!Number.isFinite(previous.frame) || metrics.frame > previous.frame);
@@ -1617,7 +1619,27 @@ function getForwarderStatus(streamId) {
 }
 
 function getForwarderStatuses() {
-    return Array.from(forwarderStatuses.values());
+    const now = Date.now();
+
+    return Array.from(forwarderStatuses.values(), (forwarder) => {
+        if (forwarder.status !== "connected") {
+            return {
+                ...forwarder,
+                uptimeSeconds: null,
+            };
+        }
+
+        const connectedAtMs = forwarder.connectedAt
+            ? Date.parse(forwarder.connectedAt)
+            : NaN;
+
+        return {
+            ...forwarder,
+            uptimeSeconds: Number.isFinite(connectedAtMs)
+                ? Math.max(0, Math.floor((now - connectedAtMs) / 1000))
+                : null,
+        };
+    });
 }
 
 /* =========================================================
