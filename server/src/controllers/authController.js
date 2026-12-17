@@ -3,6 +3,7 @@
    ========================================================= */
 const emailService = require("../services/emailService");
 const authService = require("../services/authService");
+const presenceService = require("../services/userPresenceService");
 
 /* =========================================================
    REGISTER
@@ -306,6 +307,10 @@ const verifyEmailChange = async (req, res) => {
    ========================================================= */
 
 const logout = (req, res) => {
+  // Remove only this browser session; another active session can keep the
+  // same account online.
+  presenceService.markOffline(req.sessionID);
+
   req.session.destroy((error) => {
     if (error) {
       console.error("Logout Error:", error);

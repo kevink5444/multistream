@@ -28,6 +28,7 @@ const facebookLiveRoutes = require("./routes/facebookLiveRoutes");
 const tiktokLiveMonitorRoutes = require("./routes/tiktokLiveMonitorRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const paymentWebhookRoutes = require("./routes/paymentWebHookRoutes");
+const adminUserRoutes = require("./routes/adminUserRoutes");
 
 /* =========================================================
    ENVIRONMENT
@@ -175,6 +176,9 @@ app.use("/api/payments", paymentRoutes);
    ========================================================= */
 
 app.use("/api/auth", authRoutes);
+
+// Administrator-only user monitoring.
+app.use("/api/admin/users", adminUserRoutes);
 
 /* =========================================================
    DESTINATION ROUTES

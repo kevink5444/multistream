@@ -15,6 +15,7 @@ import {
   CreditCard,
   ReceiptText,
   WalletCards,
+  Users,
 } from "lucide-react";
 
 import multistreamLogo from "../assets/multistreams-logo.webp";
@@ -60,6 +61,7 @@ const navigationItems = [
       },
       { name: "Payment Transactions", translationKey: "paymentTransactions", icon: ReceiptText, id: "admin-payments" },
       { name: "Payment Gateway", translationKey: "paymentGateway", icon: WalletCards, id: "admin-payment-gateway" },
+      { name: "User Monitoring", translationKey: "userMonitoring", icon: Users, id: "admin-users" },
     ],
   },
 ];

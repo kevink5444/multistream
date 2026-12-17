@@ -26,6 +26,7 @@ import VerifyEmailChange from "./pages/VerifyEmailChange";
 import YouTubeOAuthConnecting from "./pages/YouTubeOAuthConnecting";
 import FacebookOAuthConnecting from "./pages/FacebookOAuthConnecting";
 import { getCurrentUser } from "./services/authService";
+import { api } from "./services/api";
 
 // =====================================
 // LOADING PAGE
@@ -119,6 +120,28 @@ function AppRoutes() {
   useEffect(() => {
     setAccount(user);
   }, [user, setAccount]);
+
+  // Keep presence fresh while this authenticated app is open.
+  // The backend marks the account offline after the heartbeat expires.
+  useEffect(() => {
+    if (!user?.id) return undefined;
+
+    let active = true;
+    const sendHeartbeat = () => {
+      if (!active) return;
+      api.sendPresenceHeartbeat().catch((error) => {
+        console.warn("Presence heartbeat failed:", error.message);
+      });
+    };
+
+    sendHeartbeat();
+    const heartbeatTimer = window.setInterval(sendHeartbeat, 25000);
+
+    return () => {
+      active = false;
+      window.clearInterval(heartbeatTimer);
+    };
+  }, [user?.id]);
 
   // =====================================
   // CHECK SESSION

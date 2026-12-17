@@ -22,6 +22,7 @@ import AdminPaymentTransactions from "../pages/AdminPaymentTransactions";
 import AdminPaymentGateway from "../pages/AdminPaymentGateway";
 
 import AdminChannelLimitRequests from "../pages/AdminChannelLimitRequests";
+import AdminUserMonitoring from "../pages/AdminUserMonitoring";
 import { useLanguage } from "../contexts/LanguageContext";
 
 /* =========================================================
@@ -42,6 +43,7 @@ const pageConfig = {
   "admin-payments": { titleKey: "paymentTransactions", descriptionKey: "paymentTransactions" },
   "admin-payment-gateway": { titleKey: "paymentGateway", descriptionKey: "paymentGatewayDescription" },
   "admin-channel-limit-requests": { titleKey: "channelLimitRequests", descriptionKey: "reviewRequests" },
+  "admin-users": { titleKey: "userMonitoring", descriptionKey: "monitorUsers" },
 };
 
 /* =========================================================
@@ -178,6 +180,10 @@ function DashboardLayout({
         }
 
         return <AdminChannelLimitRequests />;
+
+      case "admin-users":
+        if (user?.role !== "admin") return <Navigate to="/dashboard" replace />;
+        return <AdminUserMonitoring />;
 
       default:
         return <Dashboard />;

@@ -7,6 +7,7 @@ const express = require("express");
 const router = express.Router();
 
 const authController = require("../controllers/authController");
+const userPresenceController = require("../controllers/userPresenceController");
 
 const { requireAuth } = require("../middleware/authMiddleware");
 
@@ -114,6 +115,9 @@ router.get(
   requireAuth,
   authController.getCurrentUser
 );
+
+// Authenticated user presence heartbeat.
+router.post("/heartbeat", requireAuth, userPresenceController.heartbeat);
 
 router.get("/preferences", requireAuth, authController.getPreferences);
 router.put("/preferences", requireAuth, authController.updatePreferences);

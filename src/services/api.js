@@ -53,6 +53,14 @@ export const api = {
     return apiRequest("/api/status");
   },
 
+  async sendPresenceHeartbeat() {
+    return apiRequest("/api/auth/heartbeat", { method: "POST" });
+  },
+
+  async getAdminUsers() {
+    return apiRequest("/api/admin/users");
+  },
+
   /* =========================================================
      UPDATE USER PROFILE
      ========================================================= */
