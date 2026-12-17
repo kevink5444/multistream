@@ -109,9 +109,20 @@ const resetKeyForUser = (userId) => {
   return keys[normalizedId].key;
 };
 
+const deleteKeyForUser = (userId) => {
+  const normalizedId = String(userId || "").trim();
+  if (!normalizedId) throw new Error("User ID is required");
+  const keys = readKeys();
+  if (!Object.prototype.hasOwnProperty.call(keys, normalizedId)) return false;
+  delete keys[normalizedId];
+  writeKeys(keys);
+  return true;
+};
+
 module.exports = {
   synchronizeSources,
   getKeyForUser,
+  deleteKeyForUser,
   resetKeyForUser,
   onKeyReset: (listener) => accountStreamKeyEvents.on("reset", listener),
 };

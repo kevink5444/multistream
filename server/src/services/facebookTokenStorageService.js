@@ -244,18 +244,11 @@ const deleteTokens = (userId = null) => {
   const nextUsers = { ...(store.users || {}) };
   delete nextUsers[String(userId)];
 
-  if (Object.keys(nextUsers).length === 0) {
-    if (fs.existsSync(TOKEN_FILE)) {
-      fs.unlinkSync(TOKEN_FILE);
-    }
-    if (fs.existsSync(LEGACY_TOKEN_FILE)) {
-      fs.unlinkSync(LEGACY_TOKEN_FILE);
-    }
-    return;
-  }
-
+  // Removing one account must never erase an unassigned legacy token
+  // belonging to an unknown owner. Keep legacy data isolated and untouched.
   writeTokenStore({
     version: 2,
+    ...(store.legacy ? { legacy: store.legacy } : {}),
     users: nextUsers,
   });
 };

@@ -112,6 +112,9 @@ const sessionStore = new FileStoreFactory({
   logFn: () => {},
 });
 
+// Expose the configured store for administrator-initiated session revocation.
+app.locals.sessionStore = sessionStore;
+
 app.use(
   session({
     name: "multistream.sid",

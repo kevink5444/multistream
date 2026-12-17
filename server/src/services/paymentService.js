@@ -433,7 +433,13 @@ const getAdminPayments = () => {
           name: user.name || "",
           email: user.email || "",
           role: user.role || "user",
-        } : null,
+        } : (payment.customerSnapshot ? {
+          id: payment.userId,
+          name: payment.customerSnapshot.name || "",
+          email: payment.customerSnapshot.email || "",
+          role: payment.customerSnapshot.role || "user",
+          deleted: true,
+        } : null),
       };
     });
 };
@@ -604,8 +610,39 @@ const handleCallback = (payload) => {
   return { processed: true, status: "paid", merchantOrderId };
 };
 
+/**
+ * Preserve the account identity attached to existing financial records before
+ * the account row is permanently removed. Amounts, provider references,
+ * statuses, timestamps, and invoice identifiers remain unchanged.
+ */
+const snapshotDeletedAccount = ({ userId, name, email, role = "user", deletedAt }) => {
+  const normalizedId = String(userId || "").trim();
+  if (!normalizedId) throw new Error("User ID is required for payment snapshot.");
+
+  const payments = readPayments();
+  let changed = false;
+  const updated = payments.map((payment) => {
+    if (String(payment.userId) !== normalizedId) return payment;
+    if (payment.customerSnapshot) return payment;
+    changed = true;
+    return {
+      ...payment,
+      customerSnapshot: {
+        name: String(name || ""),
+        email: String(email || ""),
+        role: String(role || "user"),
+        accountDeletedAt: deletedAt || new Date().toISOString(),
+      },
+    };
+  });
+
+  if (changed) savePayments(updated);
+  return updated.filter((payment) => String(payment.userId) === normalizedId).length;
+};
+
 module.exports = {
   PLAN,
+  snapshotDeletedAccount,
   createCheckout,
   getUserPayments,
   getPaymentByOrderId,

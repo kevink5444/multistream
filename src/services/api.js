@@ -61,6 +61,13 @@ export const api = {
     return apiRequest("/api/admin/users");
   },
 
+  async deleteAdminUser(userId) {
+    if (!userId) throw new Error("User ID tidak valid.");
+    return apiRequest(`/api/admin/users/${encodeURIComponent(userId)}`, {
+      method: "DELETE",
+    });
+  },
+
   /* =========================================================
      UPDATE USER PROFILE
      ========================================================= */

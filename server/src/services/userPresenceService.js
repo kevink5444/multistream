@@ -19,6 +19,13 @@ const markOffline = (sessionId) => {
   if (sessionId) sessions.delete(String(sessionId));
 };
 
+const clearUser = (userId) => {
+  const targetId = String(userId);
+  for (const [sessionId, presence] of sessions.entries()) {
+    if (String(presence.userId) === targetId) sessions.delete(sessionId);
+  }
+};
+
 const getPresenceByUser = () => {
   const now = Date.now();
   const result = new Map();
@@ -51,6 +58,7 @@ const getUserPresence = (userId) => {
 module.exports = {
   markOnline,
   markOffline,
+  clearUser,
   getPresenceByUser,
   getUserPresence,
   PRESENCE_TIMEOUT_MS,

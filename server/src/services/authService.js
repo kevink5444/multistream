@@ -856,8 +856,46 @@ const updateUserPreferences = ({ id, theme }) => {
 /* =========================================================
    EXPORT SERVICE
    ========================================================= */
+/**
+ * Permanently remove a non-administrator account from the users store.
+ * Payment and audit history are intentionally stored elsewhere and are not
+ * modified by this operation.
+ */
+const deleteUserById = (id) => {
+  if (id === undefined || id === null || String(id).trim() === "") {
+    throw new Error("User ID is required.");
+  }
+
+  const users = getAllUsers();
+  const index = users.findIndex((user) => String(user.id) === String(id));
+
+  if (index < 0) {
+    throw new Error("User not found.");
+  }
+
+  const target = users[index];
+
+  if (String(target.role || "").toLowerCase() === "admin") {
+    throw new Error("Administrator accounts cannot be deleted from User Monitoring.");
+  }
+
+  const deletedUser = {
+    id: String(target.id),
+    name: String(target.name || ""),
+    email: String(target.email || ""),
+    role: String(target.role || "user"),
+    createdAt: target.createdAt || null,
+  };
+
+  users.splice(index, 1);
+  saveUsers(users);
+
+  return deletedUser;
+};
+
 module.exports = {
   getAllUsers,
+  deleteUserById,
   findUserByEmail,
   findUserById,
   registerUser,
